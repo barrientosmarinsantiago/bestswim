@@ -18,20 +18,46 @@ import { inflateRawSync } from "node:zlib";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { normalizeContent } from "./lib/normalize-content.mjs";
+import zones from "../src/content/zones.json" with { type: "json" };
 
 const ROOT = process.cwd();
 const JSON_PATH = join(ROOT, "src", "content", "imported-content.json");
-const SECTION_ID = "entrenamiento";
-const BASE_REL = "content-import/Natacion/Entrenamiento";
 const DRY = process.argv.includes("--dry-run");
+const ZONE_COLORS = new Set(
+  [...Object.values(zones.codeColors), ...Object.keys(zones.colorAliases)].map((c) => c.replace("#", "").toUpperCase())
+);
 
-// Carpetas nuevas a importar (relativas a BASE_REL). Cada subcarpeta con .docx = un grupo.
-const TOP_FOLDERS = [
-  "SESIONES DE ENTRENAMIENTO AEL",
-  "SESIONES DE ENTRENAMIENTO AEM",
-  "SESIONES DE ENTRENAMIENTO AEI",
-  "SESIONES COMBINADAS AEL-AEM-AEI",
-  "TEST DE RENDIMIENTO EN PISCINA"
+// Secciones gestionadas. En cada una, `folders` son las carpetas a importar (relativas a
+// `base`); cada subcarpeta con .docx = un grupo, y una carpeta sin subcarpetas = un grupo.
+const SECTIONS = [
+  {
+    id: "entrenamiento",
+    base: "content-import/Natacion/Entrenamiento",
+    folders: [
+      "SESIONES DE ENTRENAMIENTO AEL",
+      "SESIONES DE ENTRENAMIENTO AEM",
+      "SESIONES DE ENTRENAMIENTO AEI",
+      "SESIONES COMBINADAS AEL-AEM-AEI",
+      "TEST DE RENDIMIENTO EN PISCINA"
+    ]
+  },
+  {
+    // Documentos de referencia (tanda 6). A diferencia de las sesiones, aquí el color del
+    // Word ES contenido: cada zona del cuadro y de la definición va en su color, y eso es
+    // lo que el lector usa para leerlos. El nombre de fichero no sirve de título.
+    id: "bases-del-entrenamiento",
+    base: "content-import/Natacion/Bases del entrenamiento",
+    folders: ["ZONAS DE ENTRENAMIENTO", "GLOSARIO BASICO  PARA ENTRENAMIENTO", "VOLUMEN DE ENTRENAMIENTO"],
+    keepColor: true,
+    // La página lista también los documentos sueltos: son los de todos sus grupos.
+    listDocuments: true,
+    titles: {
+      "DEFINICIÓN ZONAS DE ENTRENAMIENTO": "Definición de las zonas de entrenamiento",
+      "TABLA  ZONAS ENTRENAMIENTO": "Cuadro de zonas de entrenamiento",
+      "GLOSARIO TÉRMINOS DE NATACIÓN": "Glosario de términos de natación",
+      "VOLUMENES SESIONES": "Volumen de entrenamiento por sesión según el nivel"
+    }
+  }
 ];
 
 // ---------- ZIP mínimo ----------
@@ -90,14 +116,18 @@ function parseRuns(pXml, { keepColor = false } = {}) {
     }
     if (!text) continue;
     const run = { text };
-    if (/<w:b\/>/.test(rPr) || /<w:b\b[^>]*\bw:val="(?:1|true|on)"/.test(rPr)) run.bold = true;
+    // Word escribe <w:b/> o <w:b /> según la versión: la tanda 6 llegó con el espacio y el
+    // glosario perdía todas sus negritas.
+    if (/<w:b\s*\/>/.test(rPr) || /<w:b\b[^>]*\bw:val="(?:1|true|on)"/.test(rPr)) run.bold = true;
     if (/<w:b\b[^>]*\bw:val="(?:0|false|off)"/.test(rPr)) delete run.bold;
-    if (/<w:i\/>/.test(rPr) || /<w:i\b[^>]*\bw:val="(?:1|true|on)"/.test(rPr)) run.italic = true;
+    if (/<w:i\s*\/>/.test(rPr) || /<w:i\b[^>]*\bw:val="(?:1|true|on)"/.test(rPr)) run.italic = true;
     const u = rPr.match(/<w:u\b[^>]*\bw:val="([^"]+)"/);
     if (u && u[1] !== "none") run.underline = true;
     if (keepColor) {
       const color = rPr.match(/<w:color\b[^>]*\bw:val="([0-9A-Fa-f]{6})"/);
-      if (color && color[1].toLowerCase() !== "000000") run.color = "#" + color[1].toUpperCase();
+      // Solo los colores de zona (y sus tonos alternativos): un gris casi negro del Word no
+      // es contenido, y sobre el fondo oscuro de la web dejaría el texto ilegible.
+      if (color && ZONE_COLORS.has(color[1].toUpperCase())) run.color = "#" + color[1].toUpperCase();
     }
     runs.push(run);
   }
@@ -136,7 +166,7 @@ function findMatchingTbl(body, start) {
   return body.length;
 }
 
-function parseDocxBlocks(documentXml) {
+function parseDocxBlocks(documentXml, { keepColor = false } = {}) {
   const body = (documentXml.match(/<w:body>([\s\S]*)<\/w:body>/) || [, documentXml])[1];
   const blocks = [];
   let i = 0;
@@ -158,17 +188,19 @@ function parseDocxBlocks(documentXml) {
         while ((cm = cellRe.exec(rm[1]))) {
           const cXml = cm[1];
           const cShd = cXml.match(/<w:tcPr>[\s\S]*?<w:shd\b[^>]*\bw:fill="([0-9A-Fa-f]{6})"/);
-          const cellRuns = [];
           const lines = [];
           const cpRe = /<w:p\b[^>]*>([\s\S]*?)<\/w:p>/g;
           let cp;
           while ((cp = cpRe.exec(cXml))) {
-            const rs = parseRuns(cp[1]);
+            const rs = parseRuns(cp[1], { keepColor });
             const lineText = rs.map((r) => r.text).join("");
             lines.push({ runs: rs, text: lineText });
-            cellRuns.push(...rs);
           }
-          const cell = { text: lines.map((l) => l.text).join("\n"), runs: cellRuns.length ? cellRuns : [{ text: "" }], _lines: lines };
+          // Cada párrafo de la celda es una línea. Sin el salto entre ellas en los runs, la web
+          // pegaba las líneas ("PRINCIPIANTENivel técnico bajo…").
+          const filled = lines.filter((l) => l.text.trim());
+          const joinedRuns = filled.flatMap((l, k) => (k ? [{ text: "\n" }, ...l.runs] : l.runs));
+          const cell = { text: filled.map((l) => l.text).join("\n"), runs: joinedRuns.length ? joinedRuns : [{ text: "" }], _lines: lines };
           if (cShd && !["ffffff", "auto"].includes(cShd[1].toLowerCase())) cell.background = "#" + cShd[1].toUpperCase();
           cells.push(cell);
         }
@@ -180,7 +212,7 @@ function parseDocxBlocks(documentXml) {
       const pEnd = body.indexOf("</w:p>", pIdx);
       const end = pEnd === -1 ? body.length : pEnd + 6;
       const pXml = body.slice(pIdx, end);
-      const runs = parseRuns(pXml);
+      const runs = parseRuns(pXml, { keepColor });
       const text = runs.map((r) => r.text).join("");
       blocks.push({ type: "paragraph", text, runs });
       i = end;
@@ -267,10 +299,10 @@ function deriveTotal(summary) {
   return m ? m[1].replace(/\s+/g, "") : undefined;
 }
 
-function buildDocument(filePath, relPath, categoryPath, groupId, fileBase) {
+function buildDocument(filePath, relPath, categoryPath, groupId, fileBase, section) {
   const buf = readFileSync(filePath);
   const xml = readZipEntry(buf, "word/document.xml").toString("utf8");
-  let blocks = parseDocxBlocks(xml);
+  let blocks = parseDocxBlocks(xml, { keepColor: Boolean(section.keepColor) });
   blocks = unwrapSingleColumnTables(blocks);
   // primer párrafo no vacío = title
   let titled = false;
@@ -279,7 +311,7 @@ function buildDocument(filePath, relPath, categoryPath, groupId, fileBase) {
     return b;
   });
   blocks = cleanBlocks(blocks).map(({ _lines, ...b }) => b);
-  const title = prettifyTitle(fileBase);
+  const title = section.titles?.[fileBase.replace(/\.docx$/i, "")] ?? prettifyTitle(fileBase);
   const summary = deriveSummary(blocks);
   const total = deriveTotal(summary);
   const id = `${groupId}-${slug(fileBase.replace(/\.docx$/i, ""))}`;
@@ -306,7 +338,7 @@ function listSubdirs(dir) {
 }
 
 // ---------- Construcción de grupos ----------
-function buildGroupFrom(absFolder, relFolder, groupTitle) {
+function buildGroupFrom(section, absFolder, relFolder, groupTitle) {
   const groupId = slug(relFolder);
   const documents = [];
   const seen = new Map();
@@ -314,9 +346,9 @@ function buildGroupFrom(absFolder, relFolder, groupTitle) {
   const skipped = [];
   for (const file of listDocx(absFolder)) {
     const abs = join(absFolder, file);
-    const rel = `${BASE_REL}/${relFolder}/${file}`.replace(/\\/g, "/");
+    const rel = `${section.base}/${relFolder}/${file}`.replace(/\\/g, "/");
     let doc;
-    try { doc = buildDocument(abs, rel, [groupTitle], groupId, file); }
+    try { doc = buildDocument(abs, rel, [groupTitle], groupId, file, section); }
     catch (e) { skipped.push({ file, reason: "error: " + e.message }); continue; }
     const h = contentHash(doc);
     if (seen.has(h)) { skipped.push({ file, reason: "duplicado de " + seen.get(h) }); continue; }
@@ -331,20 +363,20 @@ function buildGroupFrom(absFolder, relFolder, groupTitle) {
   return { id: groupId, title: groupTitle, documents, skipped };
 }
 
-function collectGroups() {
+function collectGroups(section) {
   const groups = [];
   const report = [];
-  for (const top of TOP_FOLDERS) {
-    const topAbs = join(ROOT, BASE_REL.replace(/\//g, "\\"), top);
+  for (const top of section.folders) {
+    const topAbs = join(ROOT, section.base, top);
     const subs = listSubdirs(topAbs);
     if (subs.length) {
       for (const sub of subs) {
-        const g = buildGroupFrom(join(topAbs, sub), `${top}/${sub}`, sub);
+        const g = buildGroupFrom(section, join(topAbs, sub), `${top}/${sub}`, sub);
         groups.push(g);
         report.push({ group: `${top} / ${sub}`, imported: g.documents.length, skipped: g.skipped });
       }
     } else {
-      const g = buildGroupFrom(topAbs, top, top);
+      const g = buildGroupFrom(section, topAbs, top, top);
       groups.push(g);
       report.push({ group: top, imported: g.documents.length, skipped: g.skipped });
     }
@@ -353,12 +385,11 @@ function collectGroups() {
 }
 
 // ---------- Merge + escritura ----------
-function main() {
-  const json = JSON.parse(readFileSync(JSON_PATH, "utf8"));
-  const section = json.natacionSections.find((s) => s.id === SECTION_ID);
-  if (!section) throw new Error(`sección ${SECTION_ID} no encontrada`);
+function importSection(json, config) {
+  const section = json.natacionSections.find((s) => s.id === config.id);
+  if (!section) throw new Error(`sección ${config.id} no encontrada`);
 
-  const { groups, report } = collectGroups();
+  const { groups, report } = collectGroups(config);
 
   console.log(`\n=== PLAN DE IMPORTACIÓN (sección "${section.title}") ===`);
   let totalImported = 0, totalSkipped = 0;
@@ -368,21 +399,21 @@ function main() {
     console.log(`   importadas: ${r.imported}  |  descartadas: ${r.skipped.length}`);
     for (const s of r.skipped) console.log(`     - ${s.file}  (${s.reason})`);
   }
-  console.log(`\nTOTAL: ${totalImported} sesiones en ${groups.length} grupos nuevos  |  ${totalSkipped} descartadas`);
+  console.log(`\nTOTAL: ${totalImported} documentos en ${groups.length} grupos  |  ${totalSkipped} descartados`);
 
   const existingIds = new Set(section.groups.map((g) => g.id));
   const willReplace = groups.filter((g) => existingIds.has(g.id)).map((g) => g.id);
   if (willReplace.length) console.log(`\nGrupos que se REEMPLAZAN por id: ${willReplace.join(", ")}`);
 
   // Reemplazo real, no merge. Un grupo "gestionado" es el que cuelga de una de las
-  // TOP_FOLDERS (su id empieza por el slug de la carpeta). Si esta pasada no lo ha
-  // producido, el material nuevo ya no lo contiene y se retira: mergeando solo por id,
+  // carpetas de `folders` (su id empieza por el slug de la carpeta). Si esta pasada no lo
+  // ha producido, el material nuevo ya no lo contiene y se retira: mergeando solo por id,
   // un renombrado de carpeta dejaría el grupo viejo huérfano y el sitio serviría a la
   // vez el contenido nuevo y el que vino a sustituirlo.
   //
   // El plan de poda se calcula ANTES de salir por --dry-run: retirar grupos es la parte
   // destructiva, así que es justo lo que hay que poder revisar sin escribir nada.
-  const managedPrefixes = TOP_FOLDERS.map((t) => slug(t));
+  const managedPrefixes = config.folders.map((t) => slug(t));
   const isManaged = (id) => managedPrefixes.some((pre) => id === pre || id.startsWith(pre + "-"));
   const producedIds = new Set(groups.map((g) => g.id));
   const prunedIds = new Set(
@@ -393,19 +424,27 @@ function main() {
   if (prunedIds.size) {
     console.log(`\nGrupos RETIRADOS (gestionados y ya no presentes en content-import):`);
     for (const g of section.groups) {
-      if (prunedIds.has(g.id)) console.log(`   - ${g.id}  (${g.documents.length} sesiones)`);
+      if (prunedIds.has(g.id)) console.log(`   - ${g.id}  (${g.documents.length} documentos)`);
     }
   }
   if (kept.length) {
     console.log(`\nGrupos NO gestionados que se conservan intactos:`);
-    for (const g of kept) console.log(`   · ${g.id}  (${g.documents.length} sesiones)`);
+    for (const g of kept) console.log(`   · ${g.id}  (${g.documents.length} documentos)`);
   }
 
-  if (DRY) { console.log("\n[dry-run] No se ha escrito nada.\n"); return; }
+  if (DRY) return;
 
   const byId = new Map(section.groups.filter((g) => !prunedIds.has(g.id)).map((g) => [g.id, g]));
   for (const g of groups) byId.set(g.id, { id: g.id, title: g.title, documents: g.documents });
   section.groups = Array.from(byId.values());
+  if (config.listDocuments) section.documents = section.groups.flatMap((g) => g.documents);
+}
+
+function main() {
+  const json = JSON.parse(readFileSync(JSON_PATH, "utf8"));
+  for (const config of SECTIONS) importSection(json, config);
+
+  if (DRY) { console.log("\n[dry-run] No se ha escrito nada.\n"); return; }
 
   // Cabeceras en tabla y codigos de zona partidos: ver scripts/lib/normalize-content.mjs.
   const { tree, stats } = normalizeContent(json);

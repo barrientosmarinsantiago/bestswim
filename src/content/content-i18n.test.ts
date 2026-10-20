@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeRuns, encodeRuns, formatNumber, templateKey, translatePlain, translateRuns } from "./content-i18n.mjs";
+import { decodeRuns, encodeRuns, formatNumber, templateKey, translatePlain, translateRunLines, translateRuns } from "./content-i18n.mjs";
 
 describe("encodeRuns / decodeRuns", () => {
   it("ida y vuelta conserva texto y formato", () => {
@@ -58,5 +58,27 @@ describe("translateRuns", () => {
 
   it("devuelve null si no está en el diccionario", () => {
     expect(translatePlain("Texto sin traducir", en, "en")).toBeNull();
+  });
+});
+
+describe("translateRunLines", () => {
+  const en = {
+    PRINCIPIANTE: "BEGINNER",
+    "⟦1⟧PRINCIPIANTE⟦/1⟧": "⟦1⟧BEGINNER⟦/1⟧",
+    "Nivel técnico bajo en natación": "Low technical level in swimming"
+  };
+
+  it("traduce cada línea de la celda y conserva los saltos", () => {
+    const out = translateRunLines([{ text: "PRINCIPIANTE", bold: true }, { text: "\n" }, { text: "Nivel técnico bajo en natación" }], en, "en");
+    expect(out).toEqual([{ text: "BEGINNER", bold: true }, { text: "\n" }, { text: "Low technical level in swimming" }]);
+  });
+
+  it("deja en español la línea que falte, sin perder las demás", () => {
+    const out = translateRunLines([{ text: "PRINCIPIANTE\nSin traducir" }], en, "en");
+    expect(out?.map((r) => r.text).join("")).toBe("BEGINNER\nSin traducir");
+  });
+
+  it("null si ninguna línea está en el diccionario", () => {
+    expect(translateRunLines([{ text: "Uno\nDos" }], en, "en")).toBeNull();
   });
 });

@@ -11,3 +11,5 @@ export function fillTemplate(template: string, numbers: string[], locale: string
 export function templateKey(text: string): string;
 export function translateRuns(runs: RichRun[], dictionary: ContentDictionary, locale: string): RichRun[] | null;
 export function translatePlain(text: string, dictionary: ContentDictionary, locale: string): string | null;
+export function splitRunLines(runs: RichRun[]): RichRun[][];
+export function translateRunLines(runs: RichRun[], dictionary: ContentDictionary, locale: string): RichRun[] | null;

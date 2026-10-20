@@ -83,18 +83,25 @@ con lo que sobra.
 
 ### Tests (uno por descarga)
 
-`training_sessions.source_key` es único en toda la tabla, así que cada test genérico solo
-puede servirlo un nivel:
-
 | Nivel | Semana 4 | Semana 8 | Semana 12 |
 |---|---|---|---|
 | Principiante | Velocidad crítica 200 m | 8x50 m | Rendimiento VO2max |
 | Intermedio | Velocidad crítica 400 + 200 m | 10x50 m | Rendimiento VO2max |
-| Avanzado | 100 m crol | 20x50 + 14x50 m | Rendimiento VO2max |
+| Avanzado | Velocidad crítica 400 + 200 m | 20x50 + 14x50 m | Rendimiento VO2max |
 
-Velocidad crítica en principiante e intermedio porque de ahí salen los ritmos AEI de sus
-sesiones ("ritmo obtenido en tu test de 400 m"); el avanzado ya los mide con su test
-VO2max y gana más con la referencia de velocidad del 100 m.
+El de la semana 4 es el que fija ritmos y zonas según el glosario del entrenador (tanda 6):
+el 200 m crol para principiante y el 400 m para intermedio y avanzado. Como
+`training_sessions.source_key` es único en toda la tabla, los tests genéricos (los que no
+son de un nivel) llevan el nivel como sufijo: `<id del documento>::avanzado`. La web lo
+quita al resolver el contenido (`getPortalTrainingDocumentBySourceKey`); el permiso sigue
+siendo por fila.
+
+### Volumen máximo por sesión
+
+Del documento "Volumen de entrenamiento por sesión según el nivel" (Bases del
+entrenamiento, tanda 6): principiante hasta ~2.000 m, intermedio hasta ~5.000 m, avanzado
+hasta ~8.000 m. Una sesión que supere el tope de su nivel no entra en el plan
+(`VOLUME_CAP_M` en el generador, que lista las excluidas). Hoy ninguna lo supera.
 
 ## Volumen resultante (km por semana)
 

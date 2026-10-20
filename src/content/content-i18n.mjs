@@ -128,6 +128,38 @@ export function translateRuns(runs, dictionary, locale) {
   return decodeRuns(fillTemplate(target, numbers, locale), styles);
 }
 
+/**
+ * Runs partidos en líneas por los saltos "\n" (las celdas de tabla con varios párrafos).
+ * Cada línea es una entrada del diccionario: así la traducción conserva los saltos, que
+ * con una sola clave por celda se perderían al normalizar los espacios.
+ */
+export function splitRunLines(runs) {
+  const lines = [[]];
+  for (const run of runs || []) {
+    (run.text || "").split("\n").forEach((part, i) => {
+      if (i) lines.push([]);
+      if (part) lines[lines.length - 1].push({ ...run, text: part });
+    });
+  }
+  return lines;
+}
+
+/** Como translateRuns, línea a línea. null si ninguna línea está en el diccionario. */
+export function translateRunLines(runs, dictionary, locale) {
+  const lines = splitRunLines(runs);
+  if (lines.length === 1) return translateRuns(runs, dictionary, locale);
+  let translatedAny = false;
+  const out = [];
+  lines.forEach((line, i) => {
+    if (i) out.push({ text: "\n" });
+    if (!line.length) return;
+    const translated = translateRuns(line, dictionary, locale);
+    if (translated) translatedAny = true;
+    out.push(...(translated ?? line));
+  });
+  return translatedAny ? out : null;
+}
+
 /** Traduce un texto plano (títulos, resúmenes). null si no está en el diccionario. */
 export function translatePlain(text, dictionary, locale) {
   if (!text) return null;

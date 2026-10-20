@@ -114,22 +114,41 @@ const SLOTS = [
   }
 ];
 
-const poolFor = (level) => catalog.filter((s) => (s.level === level || s.level === "todos") && !s.isTest);
+/**
+ * Volumen máximo aproximado por sesión según el nivel, del documento del entrenador
+ * "Volumen de entrenamiento por sesión según el nivel" (Bases del entrenamiento, tanda 6).
+ * Una sesión que lo supere no entra en el plan de ese nivel; las que no declaran volumen
+ * sí, porque no hay con qué medirlas.
+ */
+const VOLUME_CAP_M = { principiante: 2000, intermedio: 5000, avanzado: 8000 };
+const withinCap = (level, s) => s.volumeM == null || s.volumeM <= VOLUME_CAP_M[level];
+
+const poolFor = (level) =>
+  catalog.filter((s) => (s.level === level || s.level === "todos") && !s.isTest && withinCap(level, s));
+const overCap = (level) =>
+  catalog.filter((s) => (s.level === level || s.level === "todos") && !s.isTest && !withinCap(level, s));
 
 /**
- * Tres tests por nivel, uno por descarga: el genérico de referencia en el primer
- * mesociclo y los dos propios del nivel después.
+ * Tres tests por nivel, uno por descarga: el de referencia en el primer mesociclo y los
+ * dos propios del nivel después.
  *
- * `training_sessions.source_key` es único en toda la tabla, así que un test genérico
- * solo puede servirlo un nivel. Velocidad crítica para principiante (200m) e intermedio
- * (400m y 200m), que es de donde salen los ritmos AEI de sus sesiones; el avanzado ya
- * los mide con su test VO2max y gana más con la referencia de velocidad del 100m.
+ * El de referencia es el que dice el glosario del entrenador: el 200m crol fija los
+ * ritmos y zonas del principiante, y el 400m los de intermedio y avanzado (velocidad
+ * crítica 400 + 200 m). Que dos niveles compartan test choca con el índice único de
+ * `source_key`; por eso la fila lleva el nivel como sufijo (ver sourceKeyFor).
  */
 const GENERIC_TEST = {
   principiante: "test-de-rendimiento-en-piscina-test-de-velocidad-critica-test-velocidad-critica-200m",
   intermedio: "test-de-rendimiento-en-piscina-test-de-velocidad-critica-test-velocidad-critica-400m-y-200m",
-  avanzado: "test-de-rendimiento-en-piscina-test-100m-test-100m-crol"
+  avanzado: "test-de-rendimiento-en-piscina-test-de-velocidad-critica-test-velocidad-critica-400m-y-200m"
 };
+
+/**
+ * `source_key` de la fila: el id del documento, y para lo que es de todos los niveles (los
+ * tests genéricos) "<id>::<nivel>", porque varios niveles pueden usarlo a la vez. La web
+ * quita el sufijo al resolver el contenido (getPortalTrainingDocumentBySourceKey).
+ */
+const sourceKeyFor = (level, s) => (s.level === "todos" ? `${s.id}::${level}` : s.id);
 const testsFor = (level) => {
   const generic = catalog.find((s) => s.id === GENERIC_TEST[level]);
   // Primero la serie de 50m del nivel, después el test VO2max, el más exigente.
@@ -272,6 +291,10 @@ function main() {
   const plans = Object.fromEntries(LEVELS.map((l) => [l, buildLevel(l)]));
 
   for (const level of LEVELS) {
+    const excluded = overCap(level);
+    if (excluded.length) {
+      console.log("\n" + level + ": " + excluded.length + " sesiones fuera por superar " + VOLUME_CAP_M[level] + " m: " + excluded.map((s) => s.title + " (" + s.volumeM + " m)").join(", "));
+    }
     const rows = plans[level];
     console.log("\n" + "=".repeat(86));
     console.log("NIVEL " + level.toUpperCase() + "  ·  " + WEEKS + " semanas x 4 sesiones = " + rows.length + " slots");
@@ -315,7 +338,7 @@ function main() {
         problems.push(`hueco: semana ${r.week}, día ${r.day}, nivel ${level}`);
         continue;
       }
-      const key = r.session.id;
+      const key = sourceKeyFor(level, r.session);
       if (seen.has(key)) problems.push(`repetida: ${key}  (sem ${seen.get(key)} y sem ${r.week}, nivel ${level})`);
       else seen.set(key, r.week);
     }
@@ -340,11 +363,11 @@ function main() {
       ];
       const { title, body } = localizedTexts(r);
       records.push({
-        source_key: r.session.id, program_slug: "entrenamiento", session_date: date, difficulty: level,
+        source_key: sourceKeyFor(level, r.session), program_slug: "entrenamiento", session_date: date, difficulty: level,
         title, body, tags, access_scope: "group", published: true
       });
       values.push(
-        "  (" + sq(r.session.id) + ", 'entrenamiento', " + sq(date) + "::date, " + sq(level) + ", " +
+        "  (" + sq(sourceKeyFor(level, r.session)) + ", 'entrenamiento', " + sq(date) + "::date, " + sq(level) + ", " +
           sq(JSON.stringify(title)) + "::jsonb, " + sq(JSON.stringify(body)) + "::jsonb, " +
           "array[" + tags.map(sq).join(",") + "], 'group', true)"
       );

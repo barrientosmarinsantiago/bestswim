@@ -240,7 +240,8 @@ function Cell({ cell, header, light = false }: { cell: TableCell; header: boolea
   return (
     <Tag
       className={cn(
-        "min-w-36 border px-4 py-3 text-left align-top text-sm leading-6",
+        // pre-line: cada párrafo de la celda del Word llega como una línea separada por "\n".
+        "min-w-36 whitespace-pre-line border px-4 py-3 text-left align-top text-sm leading-6",
         light ? "border-swim-ink/10" : "border-white/10",
         header
           ? light

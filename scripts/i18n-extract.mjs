@@ -1,6 +1,7 @@
 // Lista los textos del contenido de sesiones que aún no tienen traducción.
 //
 // Uso:  node scripts/i18n-extract.mjs              (resumen por idioma)
+//       node scripts/i18n-extract.mjs --prune      (retira entradas que ya no se usan)
 //       node scripts/i18n-extract.mjs --chunks 120 (escribe .dev-logs/i18n/pending-NNN.json)
 //
 // Recorre lo mismo que traduce la web (src/content/imported-content.ts): títulos, resúmenes,
@@ -9,7 +10,7 @@
 // "COOL DOWN: 200m" y "COOL DOWN: 500m" cuentan una sola vez.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { encodeRuns, toTemplate } from "../src/content/content-i18n.mjs";
+import { encodeRuns, splitRunLines, toTemplate } from "../src/content/content-i18n.mjs";
 
 const ROOT = process.cwd();
 const content = JSON.parse(readFileSync(join(ROOT, "src/content/imported-content.json"), "utf8"));
@@ -20,7 +21,12 @@ const dictionaries = Object.fromEntries(
 
 const keys = new Map(); // plantilla -> nº de apariciones
 
+// Una entrada por línea, igual que traduce la web (translateRunLines).
 function addRuns(runs) {
+  splitRunLines(runs).forEach(addLine);
+}
+
+function addLine(runs) {
   const { markup } = encodeRuns(runs);
   const normalized = markup.replace(/\s+/g, " ").trim();
   if (!normalized || !/\p{L}/u.test(normalized)) return;
@@ -66,6 +72,16 @@ for (const locale of LOCALES) {
   missing.forEach((k) => pendingAll.add(k));
   const unused = Object.keys(dictionaries[locale]).filter((k) => !keys.has(k)).length;
   console.log(`  ${locale}: ${all.length - missing.length} traducidos · ${missing.length} pendientes · ${unused} entradas que ya no se usan`);
+}
+
+// --prune: quita del diccionario lo que el contenido ya no usa (documentos sustituidos,
+// celdas que antes eran una sola entrada y ahora van por líneas…).
+if (process.argv.includes("--prune")) {
+  for (const locale of LOCALES) {
+    const kept = Object.fromEntries(Object.entries(dictionaries[locale]).filter(([k]) => keys.has(k)));
+    writeFileSync(join(ROOT, `src/content/i18n/${locale}.json`), JSON.stringify(kept, null, 1) + "\n");
+    console.log(`  ${locale}: ${Object.keys(dictionaries[locale]).length - Object.keys(kept).length} entradas retiradas`);
+  }
 }
 
 const chunkArg = process.argv.indexOf("--chunks");

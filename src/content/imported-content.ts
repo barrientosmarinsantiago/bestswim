@@ -1,7 +1,7 @@
 import rawContent from "./imported-content.json";
 import enDictionary from "./i18n/en.json";
 import ptDictionary from "./i18n/pt.json";
-import { translatePlain, translateRuns, type ContentDictionary } from "./content-i18n.mjs";
+import { translatePlain, translateRunLines, type ContentDictionary } from "./content-i18n.mjs";
 import type { ContentBlock, ImportedChallenge, ImportedDocument, ImportedSection, RichRun } from "./types";
 import type { Locale } from "@/i18n/config";
 
@@ -45,7 +45,7 @@ function translateText(text: string, locale: Locale) {
 
 function translateRichText<T extends { text: string; runs: RichRun[] }>(item: T, locale: Locale): T {
   const dictionary = dictionaries[locale];
-  const runs = dictionary ? translateRuns(item.runs.length ? item.runs : [{ text: item.text }], dictionary, locale) : null;
+  const runs = dictionary ? translateRunLines(item.runs.length ? item.runs : [{ text: item.text }], dictionary, locale) : null;
 
   return runs ? { ...item, text: runs.map((run) => run.text).join(""), runs } : item;
 }
@@ -175,7 +175,13 @@ export function getNatacionSectionByHref(href: string, locale: Locale = "es") {
   return section ? localizeSection(section, locale) : undefined;
 }
 
-export function getPortalTrainingDocumentBySourceKey(sourceKey: string | null | undefined, locale: Locale = "es") {
+// `source_key` es único en training_sessions, así que un documento que sirven varios niveles
+// (el test de velocidad crítica 400 + 200 m, en intermedio y avanzado) lleva el nivel como
+// sufijo: "<id del documento>::avanzado". El contenido es el mismo; el permiso, por fila.
+export const SOURCE_KEY_VARIANT_SEPARATOR = "::";
+
+export function getPortalTrainingDocumentBySourceKey(rawSourceKey: string | null | undefined, locale: Locale = "es") {
+  const sourceKey = rawSourceKey?.split(SOURCE_KEY_VARIANT_SEPARATOR)[0];
   const triathlonMatch = sourceKey?.match(/^preparacion-triatlon-olimpico.*session-(\d+)$/);
 
   if (triathlonMatch) {
