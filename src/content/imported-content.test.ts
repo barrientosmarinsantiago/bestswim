@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getNatacionSectionByHref, getPortalTrainingDocumentBySourceKey } from "./imported-content";
+import { getSectionIntro } from "./section-copy";
 
 const CSS_TEST = "test-de-rendimiento-en-piscina-test-de-velocidad-critica-test-velocidad-critica-400m-y-200m";
 
@@ -25,5 +26,15 @@ describe("Bases del entrenamiento (tanda 6)", () => {
     const cell = table?.type === "table" ? table.rows[1][0] : undefined;
     expect(cell?.text.split("\n")[0]).toBe("BEGINNER");
     expect(cell?.text.split("\n")[1]).toBe("Low technical level in swimming");
+  });
+});
+
+describe("presentación de los apartados de Natación (tanda 7)", () => {
+  it("usa el texto escrito a mano en los tres idiomas, no el del importador", () => {
+    for (const locale of ["es", "en", "pt"] as const) {
+      const section = getNatacionSectionByHref("/natacion/entrenamiento", locale);
+      expect(section?.description).toBe(getSectionIntro("/natacion/entrenamiento", locale));
+      expect(section?.description).not.toMatch(/importad|imported|Word/i);
+    }
   });
 });

@@ -4,6 +4,7 @@ import ptDictionary from "./i18n/pt.json";
 import { translatePlain, translateRunLines, type ContentDictionary } from "./content-i18n.mjs";
 import type { ContentBlock, ImportedChallenge, ImportedDocument, ImportedSection, RichRun } from "./types";
 import type { Locale } from "@/i18n/config";
+import { getSectionIntro } from "./section-copy";
 
 type ImportedContent = {
   natacionSections: ImportedSection[];
@@ -172,7 +173,15 @@ export function getAliasTarget(href: string) {
 export function getNatacionSectionByHref(href: string, locale: Locale = "es") {
   const normalizedHref = hrefAliases[href] || href;
   const section = natacionSections.find((item) => item.href === normalizedHref);
-  return section ? localizeSection(section, locale) : undefined;
+  if (!section) {
+    return undefined;
+  }
+
+  // La presentación del apartado se escribe a mano (section-copy.ts) en los tres idiomas;
+  // la del JSON es la que dejó el importador.
+  const localized = localizeSection(section, locale);
+  const intro = getSectionIntro(normalizedHref, locale);
+  return intro ? { ...localized, description: intro } : localized;
 }
 
 // `source_key` es único en training_sessions, así que un documento que sirven varios niveles

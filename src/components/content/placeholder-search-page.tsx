@@ -26,11 +26,13 @@ const labels = {
 export function PlaceholderSearchPage({
   locale,
   title,
+  description,
   body,
   footer
 }: {
   locale: Locale;
   title: string;
+  description?: string;
   body: string;
   footer: string;
 }) {
@@ -51,6 +53,7 @@ export function PlaceholderSearchPage({
             <div>
               <Waves className="mb-4 h-8 w-8 text-swim-cyan" />
               <CardTitle className="text-4xl">{title}</CardTitle>
+              {description ? <p className="mt-4 max-w-3xl text-lg leading-8 text-swim-steel">{description}</p> : null}
             </div>
             <label className="relative lg:mt-2">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-swim-cyan" />

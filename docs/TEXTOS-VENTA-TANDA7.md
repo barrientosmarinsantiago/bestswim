@@ -1,0 +1,58 @@
+# Textos de venta — tanda 7 (podcast de copywriting)
+
+Reescritura de los textos de la web con el enfoque del podcast de Isra Bravo en "Las
+historias del Mago More" y las notas del cliente (`TANDA 7 (POD CAST)/POD - CAST.pdf`).
+
+## Estrella norte
+
+1. **Entrar en la cabeza del cliente.** Hablar de él, no de nosotros: su miedo al agua, su
+   reto, cómo se va a sentir. "Fresas con nata o gusanos": el anzuelo es lo que quiere el
+   pez, no lo que nos gusta a nosotros.
+2. **Componente emocional.** Te ayudamos a aprender y mejorar, a superar tus miedos, a
+   conseguir tus retos y a disfrutar de tu cuerpo en el agua.
+3. **Dibujar en la mente.** Imágenes concretas: no hay pared ni línea en el fondo, cruzar
+   la meta, salir del agua sintiéndote bien.
+4. **Decir la verdad y dar la razón.** Por qué Best Swim es tu sitio, con los defectos
+   encima de la mesa ("no es para todo el mundo, y está bien que sea así").
+5. **No mostrar necesidad ni competir por precio.** Nada de "sin compromiso" ni súplicas:
+   manda el criterio del entrenador y el plan.
+6. **Historias.** Mejor una historia real que una lista de títulos. Los títulos van al
+   final de la bio, como respaldo, no como presentación.
+
+## Qué se ha cambiado
+
+| Parte | Dónde |
+|---|---|
+| Banner de la landing (antetítulo, subtítulo, botones) | `src/i18n/dictionaries.ts` → `hero` |
+| Cinta bajo el banner: de servicios a beneficios | `src/components/landing/landing-content.ts` → `landingServiceTicker` |
+| Sección Natación de la landing (título, entradilla, 6 tarjetas) | `src/i18n/dictionaries.ts` → `programs` |
+| Presentación de cada apartado (página de Técnica, Bases, Entrenamiento, Aguas abiertas, Oposiciones, Multimedia) | `src/content/section-copy.ts` |
+| Retos, solo en la landing (título, entradilla y texto de cada tarjeta) | `src/i18n/dictionaries.ts` → `challenges` |
+| Bio del entrenador | `src/i18n/dictionaries.ts` → `coach` |
+
+Todo en español, inglés y portugués. Las páginas de cada reto, la membresía, las
+historias y el portal no se han tocado.
+
+**No se ha inventado ninguna anécdota.** La bio solo usa datos ciertos (años en el agua,
+titulación, podios). Las historias reales —un viaje, una travesía, un alumno que perdió el
+miedo— las tiene que contar el entrenador; cuando las haya, son lo que más valor añadiría.
+
+## Rollback
+
+Antes del cambio se dejó la etiqueta `backup/pre-tanda7-copy` en GitHub (la versión que
+estaba en producción, `f6becad`).
+
+Deshacer solo los textos, conservando cualquier cosa posterior:
+
+```bash
+git revert <commit de la tanda 7>
+git push origin main
+```
+
+Volver exactamente a la versión anterior en una rama aparte, para comparar:
+
+```bash
+git switch -c revisar-textos-antiguos backup/pre-tanda7-copy
+```
+
+Después, desplegar desde Hostinger como siempre.

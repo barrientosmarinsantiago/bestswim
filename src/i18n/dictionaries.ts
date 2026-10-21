@@ -57,11 +57,12 @@ const baseDictionaries = {
       portal: "Portal"
     },
     hero: {
-      eyebrow: "TECHNIQUE, TRAINING AND OPEN WATER SKILLS",
+      eyebrow: "Aprende · Mejora · Disfruta del agua",
       title: "Best Swim",
-      subtitle: "",
-      primaryCta: "Unirme a la membresía",
-      secondaryCta: "Ver desafíos",
+      subtitle:
+        "Te ayudamos a perderle el miedo al agua, a nadar con técnica y a cruzar la meta que hoy te parece lejana. Y, sobre todo, a disfrutar: de tu cuerpo en el agua y de cómo vas a salir de cada sesión.",
+      primaryCta: "Empezar mi plan",
+      secondaryCta: "Elegir mi reto",
       dashboardLabel: "",
       progress: "72% completado",
       metricLabel: "Ritmo objetivo",
@@ -91,52 +92,59 @@ const baseDictionaries = {
     },
     programs: {
       eyebrow: "Entrenamiento",
-      title: "Elige tu plan de entrenamiento",
-      description: "",
+      title: "¿Dónde estás hoy en el agua?",
+      description:
+        "Empieza por donde estás, no por donde crees que deberías estar. Cada apartado está pensado para un momento distinto de tu historia como nadador.",
       items: [
         {
           title: "Técnica y aprendizaje",
-          description: "Mejora tu técnica y aprendizaje en el agua.",
+          description:
+            "Para quien traga agua, se agota en dos largos o nunca aprendió del todo. Aquí empiezas a sentir que el agua te sostiene en vez de pelearte con ella.",
           href: "/natacion/tecnica"
         },
         {
           title: "Bases del entrenamiento",
-          description: "Comprende los conceptos clave para tus sesiones de entrenamiento.",
+          description:
+            "Por qué hoy toca suave y mañana fuerte. Entender tu entrenamiento es la diferencia entre hacer largos y avanzar de verdad.",
           href: "/natacion/bases-entrenamiento"
         },
         {
           title: "Entrenamiento",
-          description: "Librería de sesiones de entrenamiento según tu nivel.",
+          description:
+            "Sesiones a tu nivel, escritas por un entrenador y no por un algoritmo. Sabes qué toca cada día y por qué, y notas cómo cada semana nadas un poco mejor.",
           href: "/natacion/entrenamiento"
         },
         {
           title: "Aguas abiertas y triatlón",
-          description: "Mejora tu técnica, condición física y habilidades acuáticas para tus competiciones.",
+          description:
+            "Para el día en que te pongas el neopreno y no haya corcheras ni pared donde parar. Llegas a la salida sabiendo orientarte, nadar entre gente y llegar entero a la orilla.",
           href: "/natacion/aguas-abiertas-y-triatlon"
         },
         {
           title: "Oposiciones",
-          description: "Preparación específica para las pruebas de natación en las oposiciones de Policía y Bomberos.",
+          description:
+            "La prueba de natación no debería ser lo que te separe de tu plaza. Entrenas el día del examen: el tiempo, la salida y los nervios.",
           href: "/natacion/oposiciones"
         },
         {
           title: "Multimedia",
-          description: "Acceso a librería de ejercicios técnicos de crol.",
+          description:
+            "Ver un ejercicio bien hecho vale más que leerlo diez veces. Vídeos de técnica de crol para que sepas qué buscar en cada largo.",
           href: "/natacion/multimedia"
         }
       ]
     },
     challenges: {
       eyebrow: "Desafíos",
-      title: "Retos con una narrativa clara y preparación progresiva",
+      title: "Ese reto que llevas tiempo pensando",
       description:
-        "Cada reto funciona como una meta de entrenamiento: distancia, nivel, foco mental y sesiones asociadas.",
+        "Todos tenemos uno: la travesía que viste en un vídeo, la distancia que nunca te atreviste a nadar. Elige el tuyo y te damos el plan, sesión a sesión, para que el día de la prueba solo tengas que disfrutarlo.",
       items: [
         {
           title: "Alcatraz 7K",
           level: "Principiante a avanzado",
           distance: "7 km",
-          goal: "Tu primera gran travesía: base aeróbica y control de ritmo.",
+          goal: "Inspirado en la travesía de Alcatraz: 7 km repartidos en sesiones a tu nivel. Tu primer gran reto, para comprobar de lo que eres capaz.",
           image: "",
           href: "/reto-alcatraz-7km-principiante"
         },
@@ -144,7 +152,7 @@ const baseDictionaries = {
           title: "Triple Corona Extremadura",
           level: "Principiante a avanzado",
           distance: "3 etapas",
-          goal: "Tres etapas de aguas abiertas para construir continuidad.",
+          goal: "Un homenaje a las tres travesías de aguas abiertas de Extremadura. Tres etapas para descubrir que nadar varios días seguidos también es cosa tuya.",
           image: "",
           href: "/reto-triple-corona-principiante"
         },
@@ -152,7 +160,7 @@ const baseDictionaries = {
           title: "Estrecho de Gibraltar 14K",
           level: "Principiante",
           distance: "14 km",
-          goal: "14 km de resistencia y orientación en el Estrecho.",
+          goal: "14 km con el nombre de una travesía mítica. Para principiantes que quieren demostrarse que la constancia llega más lejos que el talento.",
           image: "",
           href: "/reto-gibraltar-14km-principiante"
         },
@@ -160,7 +168,7 @@ const baseDictionaries = {
           title: "Memorial Mike",
           level: "Intermedio y avanzado",
           distance: "28-42 km",
-          goal: "El gran reto de volumen: 28 km o 42 km en sesiones de 4-6 km.",
+          goal: "28 o 42 km en sesiones de 4 a 6 km. No es para todo el mundo, y está bien que sea así: es para quien ya nada con soltura y quiere saber hasta dónde llega.",
           image: "",
           href: "/reto-memorial-mike-28km-intermedio"
         }
@@ -280,11 +288,12 @@ const baseDictionaries = {
     coach: {
       eyebrow: "Entrenador",
       title: "Iván Santa Cruz",
-      description: "",
+      description: "Su trabajo no es nadar rápido. Es que tú llegues.",
       paragraphs: [
-        "Iván Santa Cruz es licenciado en Ciencias de la Actividad Física y del Deporte (INEF), maestro en Educación Física, entrenador superior de natación y especialista en aguas abiertas por la Federación Española de Natación, además de entrenador personal.",
-        "Con más de 15 años de experiencia en natación competitiva y aguas abiertas, ha competido en pruebas de 2,6 km a 6 km, incluyendo Copa de España, Oceanman, Best Fest Open Water y travesías nacionales de referencia.",
-        "Su palmarés suma más de 15 podios y medallas, con resultados destacados como oro en Oceanman Perú, plata en Oceanman Brasil y Triple Corona de Extremadura, bronces en Oceanman Brasil, victorias absolutas en Patacona, Buitrago y SwimStrong La Granja, y podios máster y absolutos en pruebas de larga distancia."
+        "Podríamos empezar contándote lo rápido que nada Iván, pero eso no te va a hacer nadar mejor a ti. Lo que importa es que lleva más de 15 años en el agua y sabe lo que se siente antes de una salida en aguas abiertas: los nervios, el agua fría y la duda de si llegarás.",
+        "Por eso entrena personas, no marcas. Al que nunca aprendió a nadar bien, a quien prepara su primera travesía, al opositor al que solo le queda la prueba de natación. A cada uno con sus defectos y desde donde está hoy, sin juzgar y sin prisas, pero con un plan.",
+        "Es licenciado en Ciencias de la Actividad Física y del Deporte (INEF), maestro de Educación Física, entrenador superior de natación y especialista en aguas abiertas por la Real Federación Española de Natación, además de entrenador personal.",
+        "Y sí, también ha competido mucho: más de 15 podios en pruebas como Oceanman (oro en Perú, plata y bronce en Brasil) o la Triple Corona de Extremadura. Todo eso le sirve para una sola cosa: saber qué necesitas tú para llegar a tu meta."
       ]
     },
     contact: {
@@ -360,11 +369,12 @@ const baseDictionaries = {
       portal: "Portal"
     },
     hero: {
-      eyebrow: "TECHNIQUE, TRAINING AND OPEN WATER SKILLS",
+      eyebrow: "Learn · Improve · Enjoy the water",
       title: "Best Swim",
-      subtitle: "",
-      primaryCta: "Join membership",
-      secondaryCta: "View challenges",
+      subtitle:
+        "We help you lose your fear of the water, swim with good technique and cross the finish line that feels so far away today. And, above all, enjoy it: your body in the water and how you'll feel after every session.",
+      primaryCta: "Start my plan",
+      secondaryCta: "Choose my challenge",
       dashboardLabel: "",
       progress: "72% complete",
       metricLabel: "Target pace",
@@ -394,52 +404,59 @@ const baseDictionaries = {
     },
     programs: {
       eyebrow: "Training",
-      title: "Choose your training plan",
-      description: "",
+      title: "Where are you in the water today?",
+      description:
+        "Start where you are, not where you think you should be. Each area is designed for a different moment in your story as a swimmer.",
       items: [
         {
           title: "Technique and learning",
-          description: "Improve your technique and learning in the water.",
+          description:
+            "For anyone who swallows water, runs out of breath after two lengths or never quite learned. Here the water starts to hold you up instead of fighting you.",
           href: "/natacion/tecnica"
         },
         {
           title: "Training foundations",
-          description: "Understand the key concepts behind your training sessions.",
+          description:
+            "Why today is easy and tomorrow is hard. Understanding your training is the difference between swimming lengths and actually improving.",
           href: "/natacion/bases-entrenamiento"
         },
         {
           title: "Training",
-          description: "A training session library matched to your level.",
+          description:
+            "Sessions at your level, written by a coach, not an algorithm. You know what each day is for and why, and you feel yourself swim a little better every week.",
           href: "/natacion/entrenamiento"
         },
         {
           title: "Open water and triathlon",
-          description: "Improve your technique, fitness and water skills for your competitions.",
+          description:
+            "For the day you put on your wetsuit and there are no lane ropes or walls to stop at. You reach the start knowing how to sight, swim in a pack and get to shore in one piece.",
           href: "/natacion/aguas-abiertas-y-triatlon"
         },
         {
           title: "Public-service tests",
-          description: "Specific preparation for police and firefighter swimming tests.",
+          description:
+            "The swimming test shouldn't be what stands between you and your place. You train for exam day: the time, the start and the nerves.",
           href: "/natacion/oposiciones"
         },
         {
           title: "Multimedia",
-          description: "Access to a freestyle technical exercise library.",
+          description:
+            "Seeing a drill done well is worth more than reading about it ten times. Freestyle technique videos so you know what to look for on every length.",
           href: "/natacion/multimedia"
         }
       ]
     },
     challenges: {
       eyebrow: "Challenges",
-      title: "Challenge pages with clear goals and progressive preparation",
+      title: "That challenge you've been thinking about for a while",
       description:
-        "Each challenge works as a training target: distance, level, mindset and linked sessions.",
+        "We all have one: the crossing you saw in a video, the distance you never dared to swim. Choose yours and we'll give you the plan, session by session, so that on the day all you have to do is enjoy it.",
       items: [
         {
           title: "Alcatraz 7K",
           level: "Beginner to advanced",
           distance: "7 km",
-          goal: "Your first major open-water swim: aerobic base and pacing control.",
+          goal: "Inspired by the Alcatraz crossing: 7 km spread over sessions at your level. Your first big challenge, to find out what you're capable of.",
           image: "",
           href: "/reto-alcatraz-7km-principiante"
         },
@@ -447,7 +464,7 @@ const baseDictionaries = {
           title: "Extremadura Triple Crown",
           level: "Beginner to advanced",
           distance: "3 stages",
-          goal: "Three open-water stages to build continuity.",
+          goal: "A tribute to Extremadura's three open-water crossings. Three stages to discover that swimming several days in a row is something you can do too.",
           image: "",
           href: "/reto-triple-corona-principiante"
         },
@@ -455,7 +472,7 @@ const baseDictionaries = {
           title: "Strait of Gibraltar 14K",
           level: "Beginner",
           distance: "14 km",
-          goal: "14 km of endurance and orientation across the Strait.",
+          goal: "14 km named after a legendary crossing. For beginners who want to prove to themselves that consistency goes further than talent.",
           image: "",
           href: "/reto-gibraltar-14km-principiante"
         },
@@ -463,7 +480,7 @@ const baseDictionaries = {
           title: "Memorial Mike",
           level: "Intermediate and advanced",
           distance: "28-42 km",
-          goal: "The big volume challenge: 28 km or 42 km across 4-6 km sessions.",
+          goal: "28 or 42 km in 4 to 6 km sessions. It's not for everyone, and that's fine: it's for those who already swim comfortably and want to see how far they can go.",
           image: "",
           href: "/reto-memorial-mike-28km-intermedio"
         }
@@ -583,11 +600,12 @@ const baseDictionaries = {
     coach: {
       eyebrow: "Coach",
       title: "Iván Santa Cruz",
-      description: "",
+      description: "His job isn't to swim fast. It's to get you there.",
       paragraphs: [
-        "Iván Santa Cruz holds a degree in Physical Activity and Sport Sciences (INEF), is a Physical Education teacher, senior swimming coach and open-water specialist certified by the Spanish Swimming Federation, as well as a personal trainer.",
-        "With more than 15 years of experience in competitive swimming and open water, he has raced distances from 2.6 km to 6 km, including the Copa de España, Oceanman, Best Fest Open Water and leading national open-water events.",
-        "His record includes more than 15 podiums and medals, with highlights such as gold at Oceanman Peru, silver at Oceanman Brazil and Triple Corona de Extremadura, bronze medals at Oceanman Brazil, overall wins at Patacona, Buitrago and SwimStrong La Granja, plus master and overall podiums in long-distance events."
+        "We could start by telling you how fast Iván swims, but that won't make you a better swimmer. What matters is that he has spent more than 15 years in the water and knows how it feels before an open-water start: the nerves, the cold water and the doubt about whether you'll make it.",
+        "That's why he coaches people, not times. The person who never learned to swim properly, someone preparing their first open-water swim, the candidate who only has the swimming test left. Each of them with their flaws and from where they are today, without judgement and without rushing, but with a plan.",
+        "He holds a degree in Physical Activity and Sport Sciences (INEF), is a Physical Education teacher, senior swimming coach and open-water specialist certified by the Royal Spanish Swimming Federation, as well as a personal trainer.",
+        "And yes, he has raced a lot too: more than 15 podiums in events such as Oceanman (gold in Peru, silver and bronze in Brazil) and the Extremadura Triple Crown. All of it serves one purpose: knowing what you need to reach your goal."
       ]
     },
     contact: {
@@ -669,8 +687,11 @@ export const dictionaries = {
     },
     hero: {
       ...baseDictionaries.es.hero,
-      primaryCta: "Entrar na assinatura",
-      secondaryCta: "Ver desafios",
+      eyebrow: "Aprende · Melhora · Desfruta da água",
+      subtitle:
+        "Ajudamos-te a perder o medo da água, a nadar com técnica e a cruzar a meta que hoje te parece longe. E, acima de tudo, a desfrutar: do teu corpo na água e de como vais sair de cada sessão.",
+      primaryCta: "Começar o meu plano",
+      secondaryCta: "Escolher o meu desafio",
       nextSession: "Técnica + limiar",
       progress: "72% concluído",
       metricLabel: "Ritmo-alvo"
@@ -681,52 +702,59 @@ export const dictionaries = {
     },
     programs: {
       eyebrow: "Treino",
-      title: "Escolha o seu plano de treino",
-      description: "",
+      title: "Onde estás hoje na água?",
+      description:
+        "Começa por onde estás, não por onde achas que deverias estar. Cada secção foi pensada para um momento diferente da tua história como nadador.",
       items: [
         {
           title: "Técnica e aprendizagem",
-          description: "Melhore a sua técnica e aprendizagem na água.",
+          description:
+            "Para quem engole água, se esgota em duas piscinas ou nunca chegou a aprender bem. Aqui começas a sentir que a água te sustenta em vez de lutares contra ela.",
           href: "/natacion/tecnica"
         },
         {
           title: "Bases do treino",
-          description: "Compreenda os conceitos-chave para as suas sessões de treino.",
+          description:
+            "Porque hoje é suave e amanhã é forte. Entender o teu treino é a diferença entre fazer piscinas e evoluir a sério.",
           href: "/natacion/bases-entrenamiento"
         },
         {
           title: "Treino",
-          description: "Biblioteca de sessões de treino de acordo com o seu nível.",
+          description:
+            "Sessões ao teu nível, escritas por um treinador e não por um algoritmo. Sabes o que te espera cada dia e porquê, e sentes que cada semana nadas um pouco melhor.",
           href: "/natacion/entrenamiento"
         },
         {
           title: "Águas abertas e triatlo",
-          description: "Melhore a sua técnica, condição física e habilidades aquáticas para as suas competições.",
+          description:
+            "Para o dia em que vestires o fato e não houver pistas nem parede onde parar. Chegas à partida a saber orientar-te, nadar no meio de gente e chegar inteiro à margem.",
           href: "/natacion/aguas-abiertas-y-triatlon"
         },
         {
           title: "Provas públicas",
-          description: "Preparação específica para as provas de natação de polícia e bombeiros.",
+          description:
+            "A prova de natação não deveria ser o que te separa da tua vaga. Treinas para o dia do exame: o tempo, a partida e os nervos.",
           href: "/natacion/oposiciones"
         },
         {
           title: "Multimédia",
-          description: "Acesso a uma biblioteca de exercícios técnicos de crawl.",
+          description:
+            "Ver um exercício bem feito vale mais do que lê-lo dez vezes. Vídeos de técnica de crol para saberes o que procurar em cada piscina.",
           href: "/natacion/multimedia"
         }
       ]
     },
     challenges: {
       eyebrow: "Desafios",
-      title: "Desafios com objetivos claros e preparação progressiva",
+      title: "Aquele desafio em que andas a pensar há algum tempo",
       description:
-        "Cada desafio funciona como uma meta de treino: distância, nível, foco mental e sessões associadas.",
+        "Todos temos um: a travessia que viste num vídeo, a distância que nunca te atreveste a nadar. Escolhe o teu e damos-te o plano, sessão a sessão, para que no dia da prova só tenhas de desfrutar.",
       items: [
         {
           title: "Alcatraz 7K",
           level: "Principiante a avançado",
           distance: "7 km",
-          goal: "A tua primeira grande travessia: base aeróbica e controlo de ritmo.",
+          goal: "Inspirado na travessia de Alcatraz: 7 km repartidos em sessões ao teu nível. O teu primeiro grande desafio, para descobrires do que és capaz.",
           image: "",
           href: "/reto-alcatraz-7km-principiante"
         },
@@ -734,7 +762,7 @@ export const dictionaries = {
           title: "Tríplice Coroa Extremadura",
           level: "Principiante a avançado",
           distance: "3 etapas",
-          goal: "Três etapas de águas abertas para construir continuidade.",
+          goal: "Uma homenagem às três travessias de águas abertas da Extremadura. Três etapas para descobrires que nadar vários dias seguidos também é contigo.",
           image: "",
           href: "/reto-triple-corona-principiante"
         },
@@ -742,7 +770,7 @@ export const dictionaries = {
           title: "Estreito de Gibraltar 14K",
           level: "Principiante",
           distance: "14 km",
-          goal: "14 km de resistência e orientação no Estreito.",
+          goal: "14 km com o nome de uma travessia mítica. Para principiantes que querem provar a si mesmos que a constância vai mais longe do que o talento.",
           image: "",
           href: "/reto-gibraltar-14km-principiante"
         },
@@ -750,7 +778,7 @@ export const dictionaries = {
           title: "Memorial Mike",
           level: "Intermédio e avançado",
           distance: "28-42 km",
-          goal: "O grande desafio de volume: 28 km ou 42 km em sessões de 4-6 km.",
+          goal: "28 ou 42 km em sessões de 4 a 6 km. Não é para toda a gente, e ainda bem: é para quem já nada com à-vontade e quer saber até onde chega.",
           image: "",
           href: "/reto-memorial-mike-28km-intermedio"
         }
@@ -854,11 +882,12 @@ export const dictionaries = {
     coach: {
       eyebrow: "Treinador",
       title: "Iván Santa Cruz",
-      description: "",
+      description: "O trabalho dele não é nadar depressa. É que tu chegues.",
       paragraphs: [
-        "Iván Santa Cruz é licenciado em Ciências da Atividade Física e do Desporto (INEF), professor de Educação Física, treinador superior de natação e especialista em águas abertas pela Federação Espanhola de Natação, além de treinador pessoal.",
-        "Com mais de 15 anos de experiência em natação competitiva e águas abertas, competiu em provas de 2,6 km a 6 km, incluindo Copa de Espanha, Oceanman, Best Fest Open Water e travessias nacionais de referência.",
-        "O seu palmarés soma mais de 15 pódios e medalhas, com resultados como ouro no Oceanman Peru, prata no Oceanman Brasil e Tríplice Coroa da Extremadura, bronzes no Oceanman Brasil, vitórias absolutas em Patacona, Buitrago e SwimStrong La Granja, e pódios master e absolutos em provas de longa distância."
+        "Podíamos começar por te contar o quão rápido nada o Iván, mas isso não te vai fazer nadar melhor. O que importa é que tem mais de 15 anos na água e sabe o que se sente antes de uma partida em águas abertas: os nervos, a água fria e a dúvida de se vais chegar.",
+        "Por isso treina pessoas, não marcas. Quem nunca aprendeu a nadar bem, quem prepara a sua primeira travessia, o candidato a quem só falta a prova de natação. Cada um com os seus defeitos e a partir de onde está hoje, sem julgar e sem pressas, mas com um plano.",
+        "É licenciado em Ciências da Atividade Física e do Desporto (INEF), professor de Educação Física, treinador superior de natação e especialista em águas abertas pela Real Federação Espanhola de Natação, além de treinador pessoal.",
+        "E sim, também competiu muito: mais de 15 pódios em provas como o Oceanman (ouro no Peru, prata e bronze no Brasil) ou a Tríplice Coroa da Extremadura. Tudo isso serve para uma única coisa: saber o que tu precisas para chegar à tua meta."
       ]
     },
     contact: {

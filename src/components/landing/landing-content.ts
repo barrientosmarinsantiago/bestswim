@@ -53,35 +53,40 @@ export const partnersCopy = {
   }
 } as const;
 
+// Cinta bajo el banner. Antes enumeraba servicios; ahora dice lo que cada uno consigue
+// (enfoque de la tanda 7: hablar de lo que gana el nadador, no de lo que ofrecemos).
 export const landingServiceTicker = {
   es: {
-    label: "Servicios Best Swim",
+    label: "Lo que Best Swim hace por ti",
     items: [
-      "Técnica y Aprendizaje",
-      "Entrenamiento de Natación",
-      "Preparación aguas abiertas y triatlón",
-      "Oposiciones de Policías y Bomberos",
-      "Membresía mensual o anual"
+      "Pierde el miedo al agua",
+      "Aprende a nadar, tengas la edad que tengas",
+      "Nada con técnica, sin pelearte con el agua",
+      "Cruza la meta de tu primera travesía",
+      "Supera la prueba de natación de tu oposición",
+      "Tu plan de 4 sesiones cada semana, a tu nivel"
     ]
   },
   en: {
-    label: "Best Swim services",
+    label: "What Best Swim does for you",
     items: [
-      "Technique and Learning",
-      "Swimming Training",
-      "Open-water and triathlon preparation",
-      "Police and Firefighter exam preparation",
-      "Monthly or annual membership"
+      "Lose your fear of the water",
+      "Learn to swim, whatever your age",
+      "Swim with technique, not against the water",
+      "Cross the finish line of your first open-water swim",
+      "Pass the swimming test of your public-service exam",
+      "Your 4-session plan every week, at your level"
     ]
   },
   pt: {
-    label: "Serviços Best Swim",
+    label: "O que a Best Swim faz por ti",
     items: [
-      "Técnica e aprendizagem",
-      "Treino de natação",
-      "Preparação para águas abertas e triatlo",
-      "Preparação para Polícia e Bombeiros",
-      "Assinatura mensal ou anual"
+      "Perde o medo da água",
+      "Aprende a nadar, tenhas a idade que tiveres",
+      "Nada com técnica, sem lutar contra a água",
+      "Cruza a meta da tua primeira travessia",
+      "Supera a prova de natação do teu concurso",
+      "O teu plano de 4 sessões por semana, ao teu nível"
     ]
   }
 } as const;

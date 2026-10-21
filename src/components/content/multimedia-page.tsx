@@ -16,10 +16,12 @@ import type { Locale } from "@/i18n/config";
 export function MultimediaPage({
   locale,
   title,
+  description,
   accessLevel
 }: {
   locale: Locale;
   title: string;
+  description?: string;
   accessLevel: ContentAccessLevel;
 }) {
   const accessLimit = getContentAccessLimit(accessLevel);
@@ -39,6 +41,7 @@ export function MultimediaPage({
           <CardHeader>
             <Waves className="mb-4 h-8 w-8 text-swim-cyan" />
             <CardTitle className="text-4xl">{title}</CardTitle>
+            {description ? <p className="mt-4 max-w-3xl text-lg leading-8 text-swim-steel">{description}</p> : null}
           </CardHeader>
           <CardContent className="grid gap-4">
             {multimediaDrills.map((drill, index) =>

@@ -12,6 +12,7 @@ import { sanitizeChallengeForLevel, sanitizeSectionForLevel } from "@/content/ac
 import type { ContentBlock } from "@/content/types";
 import { getAliasTarget, getChallengeByHref, getNatacionSectionByHref, watermarkSrc } from "@/content/imported-content";
 import { getLegalPage } from "@/content/legal";
+import { getSectionIntro } from "@/content/section-copy";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getServerContentAccessLevel } from "@/lib/content-access";
@@ -199,7 +200,12 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
   if (slug === "natacion/multimedia") {
     const accessLevel = await getServerContentAccessLevel();
     return (
-      <MultimediaPage locale={locale} title={pageTitles[slug]?.[locale] || "Multimedia"} accessLevel={accessLevel} />
+      <MultimediaPage
+        locale={locale}
+        title={pageTitles[slug]?.[locale] || "Multimedia"}
+        description={getSectionIntro(href, locale)}
+        accessLevel={accessLevel}
+      />
     );
   }
 
@@ -220,7 +226,15 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
         : "We're preparing this content. Check back soon for updates.";
 
   if (searchablePlaceholderSlugs.has(slug)) {
-    return <PlaceholderSearchPage locale={locale} title={title} body={body} footer={dictionary.footer.tagline} />;
+    return (
+      <PlaceholderSearchPage
+        locale={locale}
+        title={title}
+        description={getSectionIntro(href, locale)}
+        body={body}
+        footer={dictionary.footer.tagline}
+      />
+    );
   }
 
   return (
