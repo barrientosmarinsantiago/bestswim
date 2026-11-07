@@ -6,19 +6,35 @@ import NextImage from "next/image";
 import { CalendarDays, Check, Construction, ExternalLink, GraduationCap, Heart, Info, MapPin, ShoppingBag, X } from "lucide-react";
 import { campGalleryImages } from "@/components/landing/landing-content";
 import { RailIndicator, scrollRailItemIntoView, SectionHeading, useElementInView } from "@/components/landing/landing-shared";
+import { COOKIE_CONSENT_EVENT, readCookiePreferences } from "@/components/legal/cookie-consent";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-// Body Factory Pozuelo (Calle Solano) según OpenStreetMap.
-const coachVenue = { lat: 40.4128858, lon: -3.7917698 };
-const coord = (n: number) => n.toFixed(5);
-const coachMapEmbed = `https://www.openstreetmap.org/export/embed.html?bbox=${coord(coachVenue.lon - 0.006)},${coord(coachVenue.lat - 0.0035)},${coord(coachVenue.lon + 0.006)},${coord(coachVenue.lat + 0.0035)}&layer=mapnik&marker=${coord(coachVenue.lat)},${coord(coachVenue.lon)}`;
+// Sede de las clases presenciales: Body Factory Pozuelo (Calle Solano).
+// El enlace es la ficha de Google que pasó el cliente; el mapa, su embed de Google Maps
+// (la URL final, sin la redirección de ?output=embed).
+const coachVenueLink = "https://share.google/WUCjaukTKCf1ln2ve";
+const coachMapEmbed =
+  "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sBody+Factory,+Calle+Solano,+Pozuelo+de+Alarc%C3%B3n!6i16";
 
 export function ShopCampsCoach({ dictionary, locale }: { dictionary: Dictionary; locale: Locale }) {
   const [campInfoOpen, setCampInfoOpen] = useState(false);
-  const coachMapQuery = encodeURIComponent(dictionary.coach.location.venue);
+  // El mapa de Google pone cookies de terceros: se carga solo con el consentimiento de
+  // "Funcionalidad y marketing" o si el visitante pulsa "Ver mapa".
+  const [coachMapOpen, setCoachMapOpen] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      if (readCookiePreferences()?.marketing) {
+        setCoachMapOpen(true);
+      }
+    };
+    sync();
+    window.addEventListener(COOKIE_CONSENT_EVENT, sync);
+    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, sync);
+  }, []);
   const [campInterestState, setCampInterestState] = useState<"idle" | "submitting" | "success" | "auth" | "error">("idle");
   const [activeCampImage, setActiveCampImage] = useState(0);
   const [campSectionRef, campSectionInView] = useElementInView<HTMLElement>();
@@ -328,19 +344,28 @@ export function ShopCampsCoach({ dictionary, locale }: { dictionary: Dictionary;
             <p className="mt-4 text-sm uppercase tracking-[0.14em] text-swim-steel">{dictionary.coach.location.subtitle}</p>
             <p className="mt-2 text-lg font-semibold text-swim-white">{dictionary.coach.location.venue}</p>
             <p className="text-sm text-swim-steel">{dictionary.coach.location.area}</p>
-            {/* OpenStreetMap y no Google: se puede incrustar, no pone cookies de seguimiento y
-                no necesita clave. Coordenadas de Body Factory (Calle Solano) en OpenStreetMap. */}
-            <div className="mt-5 aspect-[16/10] overflow-hidden rounded-md border border-white/10">
-              <iframe
-                title={dictionary.coach.location.venue}
-                src={coachMapEmbed}
-                className="h-full w-full"
-                loading="lazy"
-              />
+            <div className="mt-5 aspect-[16/10] overflow-hidden rounded-md border border-white/10 bg-white/[0.04]">
+              {coachMapOpen ? (
+                <iframe
+                  title={dictionary.coach.location.venue}
+                  src={coachMapEmbed}
+                  className="h-full w-full"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
+                  <MapPin className="h-8 w-8 text-swim-cyan" />
+                  <Button type="button" variant="secondary" onClick={() => setCoachMapOpen(true)}>
+                    {dictionary.coach.location.showMap}
+                  </Button>
+                  <p className="max-w-xs text-xs leading-5 text-swim-steel">{dictionary.coach.location.mapNote}</p>
+                </div>
+              )}
             </div>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button asChild variant="secondary">
-                <a href={`https://www.google.com/maps/search/?api=1&query=${coachMapQuery}`} target="_blank" rel="noreferrer">
+                <a href={coachVenueLink} target="_blank" rel="noreferrer">
                   <ExternalLink className="h-4 w-4" />
                   {dictionary.coach.location.directions}
                 </a>

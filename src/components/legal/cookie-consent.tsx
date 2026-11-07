@@ -10,6 +10,9 @@ const CONSENT_VERSION = "2026-05-27";
 const CONSENT_STORAGE_KEY = "bestswim_cookie_consent_v1";
 const CONSENT_COOKIE_NAME = "bestswim_cookie_consent";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
+// Se emite al guardar preferencias, para que lo que depende del consentimiento (el mapa de
+// Google en la sección del entrenador) reaccione sin recargar la página.
+export const COOKIE_CONSENT_EVENT = "bestswim:cookie-consent";
 
 type CookiePreferences = {
   necessary: true;
@@ -92,9 +95,10 @@ function persistPreferences(preferences: CookiePreferences) {
 
   localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(preferences));
   document.cookie = `${CONSENT_COOKIE_NAME}=${value}; Max-Age=${MAX_AGE_SECONDS}; Path=/; SameSite=Lax${secure}`;
+  window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: preferences }));
 }
 
-function readPreferences() {
+export function readCookiePreferences() {
   try {
     const raw = localStorage.getItem(CONSENT_STORAGE_KEY);
     if (!raw) {
@@ -145,7 +149,7 @@ export function CookieConsent({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     function openPreferences() {
-      const current = readPreferences();
+      const current = readCookiePreferences();
       setAnalytics(current?.analytics ?? false);
       setMarketing(current?.marketing ?? false);
       setPreferencesOpen(true);
@@ -154,7 +158,7 @@ export function CookieConsent({ locale }: { locale: Locale }) {
 
     window.addEventListener("bestswim:open-cookie-preferences", openPreferences);
     const timer = window.setTimeout(() => {
-      const saved = readPreferences();
+      const saved = readCookiePreferences();
 
       if (saved) {
         setAnalytics(saved.analytics);

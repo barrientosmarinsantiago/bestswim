@@ -71,8 +71,11 @@ solo ortografía y puntuación, y se tradujeron a inglés y portugués:
 | Swim Camps | "Best Swim Camps", su descripción y la lista de lo que incluye (`camps.features`) |
 | Entrenador | Bio en primera persona, "Best Swim · Madrid, España", formación y localización con mapa |
 
-El mapa es de OpenStreetMap (Body Factory, Calle Solano, Pozuelo de Alarcón): se puede
-incrustar, no pone cookies de seguimiento y no necesita clave. "Cómo llegar" abre Google
-Maps en otra pestaña. La CSP permite `https://www.openstreetmap.org` en `frame-src`.
+El mapa es el de Google Maps de Body Factory (Calle Solano, Pozuelo de Alarcón) y "Cómo
+llegar" abre la ficha de Google que pasó el cliente (https://share.google/WUCjaukTKCf1ln2ve).
+Como Google Maps pone cookies de terceros, el mapa se carga solo si el visitante aceptó
+"Funcionalidad y marketing" en el aviso de cookies, o si pulsa "Ver mapa". El aviso emite
+`bestswim:cookie-consent` al guardar, así que el mapa aparece sin recargar. La CSP permite
+`https://www.google.com` en `frame-src`.
 
 Copia de seguridad previa: etiqueta `backup/pre-correcciones-landing` (3ffd1de).

@@ -323,7 +323,9 @@ const baseDictionaries = {
         subtitle: "Sede para las clases presenciales",
         venue: "Body Factory Pozuelo de Alarcón",
         area: "Calle Solano · Pozuelo de Alarcón, Madrid",
-        directions: "Cómo llegar"
+        showMap: "Ver mapa",
+        directions: "Cómo llegar",
+        mapNote: "Al abrir el mapa, Google Maps puede usar sus cookies."
       }
     },
     contact: {
@@ -665,7 +667,9 @@ const baseDictionaries = {
         subtitle: "Base for in-person lessons",
         venue: "Body Factory Pozuelo de Alarcón",
         area: "Calle Solano · Pozuelo de Alarcón, Madrid",
-        directions: "Get directions"
+        showMap: "Show map",
+        directions: "Get directions",
+        mapNote: "When you open the map, Google Maps may use its cookies."
       }
     },
     contact: {
@@ -977,7 +981,9 @@ export const dictionaries = {
         subtitle: "Sede das aulas presenciais",
         venue: "Body Factory Pozuelo de Alarcón",
         area: "Calle Solano · Pozuelo de Alarcón, Madrid",
-        directions: "Como chegar"
+        showMap: "Mostrar mapa",
+        directions: "Como chegar",
+        mapNote: "Ao abrir o mapa, o Google Maps pode usar os seus cookies."
       }
     },
     contact: {
