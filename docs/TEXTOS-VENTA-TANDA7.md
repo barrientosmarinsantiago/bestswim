@@ -56,3 +56,23 @@ git switch -c revisar-textos-antiguos backup/pre-tanda7-copy
 ```
 
 Después, desplegar desde Hostinger como siempre.
+
+## Correcciones del entrenador (noviembre 2026)
+
+El entrenador reescribió parte de la landing con sus palabras. Se aplicaron corrigiendo
+solo ortografía y puntuación, y se tradujeron a inglés y portugués:
+
+| Parte | Cambio |
+|---|---|
+| Banner | Subtítulo: "Cómo aprender y potenciar tu natación al máximo" |
+| Cinta bajo el banner | Sus 10 mensajes (técnica para todos, sesiones divertidas, comunidad, swim camps, oposición de bombero…) |
+| Natación (tarjetas) | Sus títulos, descripciones y un lema por apartado (`programs.items[].motto`) |
+| Página de cada apartado | Muestra el mismo texto que su tarjeta: `section-copy.ts` lo toma de `programs.items` |
+| Swim Camps | "Best Swim Camps", su descripción y la lista de lo que incluye (`camps.features`) |
+| Entrenador | Bio en primera persona, "Best Swim · Madrid, España", formación y localización con mapa |
+
+El mapa es de OpenStreetMap (Body Factory, Calle Solano, Pozuelo de Alarcón): se puede
+incrustar, no pone cookies de seguimiento y no necesita clave. "Cómo llegar" abre Google
+Maps en otra pestaña. La CSP permite `https://www.openstreetmap.org` en `frame-src`.
+
+Copia de seguridad previa: etiqueta `backup/pre-correcciones-landing` (3ffd1de).

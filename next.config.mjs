@@ -21,7 +21,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
   `connect-src ${connectSrc}`,
-  "frame-src 'self' https://js.stripe.com https://hooks.stripe.com",
+  // OpenStreetMap: el mapa de la sede del entrenador en la landing.
+  "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://www.openstreetmap.org",
   ...(isProd ? ["upgrade-insecure-requests"] : [])
 ].join("; ");
 

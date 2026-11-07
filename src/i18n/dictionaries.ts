@@ -59,8 +59,7 @@ const baseDictionaries = {
     hero: {
       eyebrow: "Aprende · Mejora · Disfruta del agua",
       title: "Best Swim",
-      subtitle:
-        "Te ayudamos a perderle el miedo al agua, a nadar con técnica y a cruzar la meta que hoy te parece lejana. Y, sobre todo, a disfrutar: de tu cuerpo en el agua y de cómo vas a salir de cada sesión.",
+      subtitle: "Cómo aprender y potenciar tu natación al máximo",
       primaryCta: "Empezar mi plan",
       secondaryCta: "Elegir mi reto",
       dashboardLabel: "",
@@ -97,39 +96,45 @@ const baseDictionaries = {
         "Empieza por donde estás, no por donde crees que deberías estar. Cada apartado está pensado para un momento distinto de tu historia como nadador.",
       items: [
         {
-          title: "Técnica y aprendizaje",
+          title: "Aprender a nadar (técnica y aprendizaje)",
           description:
-            "Para quien traga agua, se agota en dos largos o nunca aprendió del todo. Aquí empiezas a sentir que el agua te sostiene en vez de pelearte con ella.",
+            "Esta sección es perfecta para ti si quieres aprender a nadar y a disfrutar de la natación: sesiones con ejercicios básicos de técnica y multimedia creados para ti. La respiración, la posición y alineación del cuerpo, la patada y la rotación, junto con la sensación de agarrar bien el agua y deslizarte, son las áreas de tu aprendizaje que te van a permitir ser un gran nadador y disfrutar mucho en el agua.",
+          motto: "¡¡El mejor nadador no es el que más rápido nada, sino el que más disfruta en el agua!!",
           href: "/natacion/tecnica"
         },
         {
           title: "Bases del entrenamiento",
           description:
-            "Por qué hoy toca suave y mañana fuerte. Entender tu entrenamiento es la diferencia entre hacer largos y avanzar de verdad.",
+            "Conocimientos básicos para que puedas entender e interpretar mejor las sesiones y los conceptos del entrenamiento en tu proceso de aprendizaje y mejora de tu natación.",
+          motto: "¡¡A veces los pequeños detalles son los que más nos ayudan!!",
           href: "/natacion/bases-entrenamiento"
         },
         {
-          title: "Entrenamiento",
+          title: "Sesiones de entrenamiento en piscina",
           description:
-            "Sesiones a tu nivel, escritas por un entrenador y no por un algoritmo. Sabes qué toca cada día y por qué, y notas cómo cada semana nadas un poco mejor.",
+            "Sesiones de entrenamiento en piscina creadas a partir de mi experiencia como entrenador y nadador para que puedas mejorar y llegar a tu siguiente nivel.",
+          motto: "¡¡Si quieres llegar a tu siguiente nivel, prueba nuevos caminos y sal de tu zona de confort!!",
           href: "/natacion/entrenamiento"
         },
         {
           title: "Aguas abiertas y triatlón",
           description:
-            "Para el día en que te pongas el neopreno y no haya corcheras ni pared donde parar. Llegas a la salida sabiendo orientarte, nadar entre gente y llegar entero a la orilla.",
+            "Todos sabemos que el mar, un lago o un pantano son lugares desconocidos y diferentes a una piscina, pero ¿cuántos estamos preparados para afrontarlos? Yo te voy a guiar en el aprendizaje para desarrollar la técnica y las habilidades específicas que necesitas: entender lo que ocurre a tu alrededor, orientarte y nadar en grupo, para que, cuando llegue el momento, estés preparado.",
+          motto: "¡¡Ánimo y disfruta!!",
           href: "/natacion/aguas-abiertas-y-triatlon"
         },
         {
-          title: "Oposiciones",
+          title: "Oposiciones a bombero",
           description:
-            "La prueba de natación no debería ser lo que te separe de tu plaza. Entrenas el día del examen: el tiempo, la salida y los nervios.",
+            "Llevas meses con el temario y la prueba de natación no debería ser la que decida tu plaza. Con mi experiencia, después de entrenar a numerosos opositores a bombero en Madrid, puedo ayudarte a conseguir tu sueño.",
+          motto: "",
           href: "/natacion/oposiciones"
         },
         {
-          title: "Multimedia",
+          title: "Multimedia (ejercicios de técnica para el estilo crol)",
           description:
-            "Ver un ejercicio bien hecho vale más que leerlo diez veces. Vídeos de técnica de crol para que sepas qué buscar en cada largo.",
+            "Ejercicios de técnica (drills) creados para ayudarte y guiarte en el aprendizaje o para mejorar tu técnica en el agua paso a paso, de manera progresiva, hasta alcanzar tus objetivos.",
+          motto: "",
           href: "/natacion/multimedia"
         }
       ]
@@ -257,9 +262,17 @@ const baseDictionaries = {
     },
     camps: {
       eyebrow: "Swim Camps",
-      title: "Experiencias intensivas para técnica, resistencia y confianza",
+      title: "Best Swim Camps",
       description:
-        "Grupos reducidos, preparación previa para competiciones en aguas abiertas y compartir experiencias.",
+        "Vive una experiencia totalmente única, organizada para ti. Te llevaré a lugares especiales en compañía de tus amigos, gente fantástica y deportistas.",
+      features: [
+        "Grupos reducidos",
+        "Para todos los niveles",
+        "Alojamiento y desayuno incluidos",
+        "Guía durante todo el swim camp",
+        "Participación y preparación previa a una travesía de aguas abiertas",
+        "Clases técnico-tácticas previas al evento en piscina, mar o pantano"
+      ],
       featureTitle: "Etapa Final Triple Corona de Aguas Abiertas en Extremadura en Orellana la Vieja (Playa Costa Dulce)",
       featureDate: "Septiembre 12 de 2026.",
       interestCta: "Me interesa",
@@ -288,13 +301,30 @@ const baseDictionaries = {
     coach: {
       eyebrow: "Entrenador",
       title: "Iván Santa Cruz",
-      description: "Su trabajo no es nadar rápido. Es que tú llegues.",
+      description: "Best Swim · Madrid, España",
       paragraphs: [
-        "Podríamos empezar contándote lo rápido que nada Iván, pero eso no te va a hacer nadar mejor a ti. Lo que importa es que lleva más de 15 años en el agua y sabe lo que se siente antes de una salida en aguas abiertas: los nervios, el agua fría y la duda de si llegarás.",
-        "Por eso entrena personas, no marcas. Al que nunca aprendió a nadar bien, a quien prepara su primera travesía, al opositor al que solo le queda la prueba de natación. A cada uno con sus defectos y desde donde está hoy, sin juzgar y sin prisas, pero con un plan.",
-        "Es licenciado en Ciencias de la Actividad Física y del Deporte (INEF), maestro de Educación Física, entrenador superior de natación y especialista en aguas abiertas por la Real Federación Española de Natación, además de entrenador personal.",
-        "Y sí, también ha competido mucho: más de 15 podios en pruebas como Oceanman (oro en Perú, plata y bronce en Brasil) o la Triple Corona de Extremadura. Todo eso le sirve para una sola cosa: saber qué necesitas tú para llegar a tu meta."
-      ]
+        "Ser entrenador es mi pasión y estoy feliz de dedicarme a lo que hago todos los días, como llevo haciendo los últimos 20 años. Poder ayudar a las personas a aprender y potenciar su natación hasta alcanzar sus objetivos personales es, sin duda, un regalo muy especial por el que merece la pena levantarse cada mañana e ir a la piscina a entrenar.",
+        "Mi objetivo no es solo enseñarte a nadar mejor, sino construir contigo tu propio camino, desde el inicio hasta la competición, y desarrollar una técnica y un estilo propios que te permitan ser un gran nadador tanto en la piscina como en aguas abiertas.",
+        "Me encanta viajar y participar en eventos de natación y aguas abiertas por todo el mundo, viviendo experiencias que luego comparto con mis alumnos en las clases y en los eventos que organizo.",
+        "Estoy seguro de que puedo ayudarte a encontrar caminos nuevos dentro de la natación y de las aguas abiertas a medida que crece tu experiencia en el agua."
+      ],
+      education: {
+        title: "Formación",
+        items: [
+          "Licenciado en Ciencias de la Actividad Física y del Deporte (INEF)",
+          "Maestro de Educación Física",
+          "Entrenador superior de natación por la Real Federación Española de Natación",
+          "Especialista en aguas abiertas por la Real Federación Española de Natación",
+          "Entrenador personal"
+        ]
+      },
+      location: {
+        title: "Localización",
+        subtitle: "Sede para las clases presenciales",
+        venue: "Body Factory Pozuelo de Alarcón",
+        area: "Calle Solano · Pozuelo de Alarcón, Madrid",
+        directions: "Cómo llegar"
+      }
     },
     contact: {
       eyebrow: "Contacto",
@@ -371,8 +401,7 @@ const baseDictionaries = {
     hero: {
       eyebrow: "Learn · Improve · Enjoy the water",
       title: "Best Swim",
-      subtitle:
-        "We help you lose your fear of the water, swim with good technique and cross the finish line that feels so far away today. And, above all, enjoy it: your body in the water and how you'll feel after every session.",
+      subtitle: "How to learn and take your swimming as far as it can go",
       primaryCta: "Start my plan",
       secondaryCta: "Choose my challenge",
       dashboardLabel: "",
@@ -409,39 +438,45 @@ const baseDictionaries = {
         "Start where you are, not where you think you should be. Each area is designed for a different moment in your story as a swimmer.",
       items: [
         {
-          title: "Technique and learning",
+          title: "Learn to swim (technique and learning)",
           description:
-            "For anyone who swallows water, runs out of breath after two lengths or never quite learned. Here the water starts to hold you up instead of fighting you.",
+            "This section is perfect for you if you want to learn to swim and enjoy swimming: sessions with basic technique drills and videos created for you. Breathing, body position and alignment, kick and rotation, together with the feeling of catching the water properly and gliding, are the areas of your learning that will let you become a great swimmer and really enjoy the water.",
+          motto: "The best swimmer isn't the fastest one, but the one who enjoys the water the most!",
           href: "/natacion/tecnica"
         },
         {
           title: "Training foundations",
           description:
-            "Why today is easy and tomorrow is hard. Understanding your training is the difference between swimming lengths and actually improving.",
+            "Basic knowledge so you can better understand and interpret the sessions and the key training concepts as you learn and improve your swimming.",
+          motto: "Sometimes the small details are what help us most!",
           href: "/natacion/bases-entrenamiento"
         },
         {
-          title: "Training",
+          title: "Pool training sessions",
           description:
-            "Sessions at your level, written by a coach, not an algorithm. You know what each day is for and why, and you feel yourself swim a little better every week.",
+            "Pool training sessions created from my experience as a coach and swimmer so you can improve and reach your next level.",
+          motto: "If you want to reach your next level, try new paths and step out of your comfort zone!",
           href: "/natacion/entrenamiento"
         },
         {
           title: "Open water and triathlon",
           description:
-            "For the day you put on your wetsuit and there are no lane ropes or walls to stop at. You reach the start knowing how to sight, swim in a pack and get to shore in one piece.",
+            "We all know the sea, a lake or a reservoir are unfamiliar places, very different from a pool, but how many of us are ready to face them? I'll guide you as you learn the technique and specific skills you need: understanding what's happening around you, sighting and swimming in a pack, so that when the moment comes, you're ready.",
+          motto: "Go for it and enjoy!",
           href: "/natacion/aguas-abiertas-y-triatlon"
         },
         {
-          title: "Public-service tests",
+          title: "Firefighter exams",
           description:
-            "The swimming test shouldn't be what stands between you and your place. You train for exam day: the time, the start and the nerves.",
+            "You've spent months on the syllabus, and the swimming test shouldn't be what decides your place. With my experience, after training many firefighter candidates in Madrid, I can help you achieve your dream.",
+          motto: "",
           href: "/natacion/oposiciones"
         },
         {
-          title: "Multimedia",
+          title: "Multimedia (freestyle technique drills)",
           description:
-            "Seeing a drill done well is worth more than reading about it ten times. Freestyle technique videos so you know what to look for on every length.",
+            "Technique drills created to help and guide you as you learn, or to improve your technique in the water step by step, progressively, until you reach your goals.",
+          motto: "",
           href: "/natacion/multimedia"
         }
       ]
@@ -569,9 +604,17 @@ const baseDictionaries = {
     },
     camps: {
       eyebrow: "Swim Camps",
-      title: "Intensive experiences for technique, endurance and confidence",
+      title: "Best Swim Camps",
       description:
-        "Small groups, previous preparation for open-water competitions and shared experiences.",
+        "Live a truly unique experience, organised for you. I'll take you to special places with your friends, wonderful people and fellow athletes.",
+      features: [
+        "Small groups",
+        "For all levels",
+        "Accommodation and breakfast included",
+        "A guide throughout the swim camp",
+        "Taking part in an open-water crossing, with preparation beforehand",
+        "Technical and tactical lessons before the event in the pool, sea or reservoir"
+      ],
       featureTitle: "Final stage of the Triple Corona Open Water Series in Extremadura, Orellana la Vieja (Playa Costa Dulce)",
       featureDate: "September 12, 2026.",
       interestCta: "I'm interested",
@@ -600,13 +643,30 @@ const baseDictionaries = {
     coach: {
       eyebrow: "Coach",
       title: "Iván Santa Cruz",
-      description: "His job isn't to swim fast. It's to get you there.",
+      description: "Best Swim · Madrid, Spain",
       paragraphs: [
-        "We could start by telling you how fast Iván swims, but that won't make you a better swimmer. What matters is that he has spent more than 15 years in the water and knows how it feels before an open-water start: the nerves, the cold water and the doubt about whether you'll make it.",
-        "That's why he coaches people, not times. The person who never learned to swim properly, someone preparing their first open-water swim, the candidate who only has the swimming test left. Each of them with their flaws and from where they are today, without judgement and without rushing, but with a plan.",
-        "He holds a degree in Physical Activity and Sport Sciences (INEF), is a Physical Education teacher, senior swimming coach and open-water specialist certified by the Royal Spanish Swimming Federation, as well as a personal trainer.",
-        "And yes, he has raced a lot too: more than 15 podiums in events such as Oceanman (gold in Peru, silver and bronze in Brazil) and the Extremadura Triple Crown. All of it serves one purpose: knowing what you need to reach your goal."
-      ]
+        "Coaching is my passion, and I'm happy to do what I love every day, as I have for the last 20 years. Being able to help people learn and take their swimming further, until they reach their personal goals, is truly a special gift, and it makes it worth getting up every morning and heading to the pool to train.",
+        "My goal isn't just to teach you to swim better, but to build your own path with you, from your first steps to competition, and to develop your own technique and style so you can be a great swimmer in the pool and in open water.",
+        "I love travelling and taking part in swimming and open-water events all over the world, living experiences that I then share with my students in class and at the events I organise.",
+        "I'm sure I can help you find new paths in swimming and open water as your experience in the water grows."
+      ],
+      education: {
+        title: "Qualifications",
+        items: [
+          "Degree in Physical Activity and Sport Sciences (INEF)",
+          "Physical Education teacher",
+          "Senior swimming coach, Royal Spanish Swimming Federation",
+          "Open-water specialist, Royal Spanish Swimming Federation",
+          "Personal trainer"
+        ]
+      },
+      location: {
+        title: "Location",
+        subtitle: "Base for in-person lessons",
+        venue: "Body Factory Pozuelo de Alarcón",
+        area: "Calle Solano · Pozuelo de Alarcón, Madrid",
+        directions: "Get directions"
+      }
     },
     contact: {
       eyebrow: "Contact",
@@ -688,8 +748,7 @@ export const dictionaries = {
     hero: {
       ...baseDictionaries.es.hero,
       eyebrow: "Aprende · Melhora · Desfruta da água",
-      subtitle:
-        "Ajudamos-te a perder o medo da água, a nadar com técnica e a cruzar a meta que hoje te parece longe. E, acima de tudo, a desfrutar: do teu corpo na água e de como vais sair de cada sessão.",
+      subtitle: "Como aprender e levar a tua natação ao máximo",
       primaryCta: "Começar o meu plano",
       secondaryCta: "Escolher o meu desafio",
       nextSession: "Técnica + limiar",
@@ -707,39 +766,45 @@ export const dictionaries = {
         "Começa por onde estás, não por onde achas que deverias estar. Cada secção foi pensada para um momento diferente da tua história como nadador.",
       items: [
         {
-          title: "Técnica e aprendizagem",
+          title: "Aprender a nadar (técnica e aprendizagem)",
           description:
-            "Para quem engole água, se esgota em duas piscinas ou nunca chegou a aprender bem. Aqui começas a sentir que a água te sustenta em vez de lutares contra ela.",
+            "Esta secção é perfeita para ti se queres aprender a nadar e desfrutar da natação: sessões com exercícios básicos de técnica e vídeos criados para ti. A respiração, a posição e o alinhamento do corpo, a pernada e a rotação, juntamente com a sensação de agarrar bem a água e de deslizar, são as áreas da tua aprendizagem que te vão permitir ser um grande nadador e desfrutar muito na água.",
+          motto: "O melhor nadador não é o que nada mais depressa, mas o que mais desfruta da água!",
           href: "/natacion/tecnica"
         },
         {
           title: "Bases do treino",
           description:
-            "Porque hoje é suave e amanhã é forte. Entender o teu treino é a diferença entre fazer piscinas e evoluir a sério.",
+            "Conhecimentos básicos para que possas entender e interpretar melhor as sessões e os conceitos do treino no teu processo de aprendizagem e de melhoria da tua natação.",
+          motto: "Às vezes são os pequenos detalhes que mais nos ajudam!",
           href: "/natacion/bases-entrenamiento"
         },
         {
-          title: "Treino",
+          title: "Sessões de treino em piscina",
           description:
-            "Sessões ao teu nível, escritas por um treinador e não por um algoritmo. Sabes o que te espera cada dia e porquê, e sentes que cada semana nadas um pouco melhor.",
+            "Sessões de treino em piscina criadas a partir da minha experiência como treinador e nadador para que possas melhorar e chegar ao teu próximo nível.",
+          motto: "Se queres chegar ao teu próximo nível, experimenta novos caminhos e sai da tua zona de conforto!",
           href: "/natacion/entrenamiento"
         },
         {
           title: "Águas abertas e triatlo",
           description:
-            "Para o dia em que vestires o fato e não houver pistas nem parede onde parar. Chegas à partida a saber orientar-te, nadar no meio de gente e chegar inteiro à margem.",
+            "Todos sabemos que o mar, um lago ou uma albufeira são lugares desconhecidos e diferentes de uma piscina, mas quantos de nós estamos preparados para os enfrentar? Vou guiar-te na aprendizagem da técnica e das competências específicas de que precisas: entender o que se passa à tua volta, orientar-te e nadar em grupo, para que, quando chegar o momento, estejas preparado.",
+          motto: "Força e desfruta!",
           href: "/natacion/aguas-abiertas-y-triatlon"
         },
         {
-          title: "Provas públicas",
+          title: "Concurso para bombeiro",
           description:
-            "A prova de natação não deveria ser o que te separa da tua vaga. Treinas para o dia do exame: o tempo, a partida e os nervos.",
+            "Passaste meses com a matéria e a prova de natação não deveria ser a que decide a tua vaga. Com a minha experiência, depois de treinar muitos candidatos a bombeiro em Madrid, posso ajudar-te a realizar o teu sonho.",
+          motto: "",
           href: "/natacion/oposiciones"
         },
         {
-          title: "Multimédia",
+          title: "Multimédia (exercícios de técnica para o estilo crol)",
           description:
-            "Ver um exercício bem feito vale mais do que lê-lo dez vezes. Vídeos de técnica de crol para saberes o que procurar em cada piscina.",
+            "Exercícios de técnica (drills) criados para te ajudar e guiar na aprendizagem ou para melhorares a tua técnica na água passo a passo, de forma progressiva, até alcançares os teus objetivos.",
+          motto: "",
           href: "/natacion/multimedia"
         }
       ]
@@ -855,9 +920,17 @@ export const dictionaries = {
     },
     camps: {
       ...baseDictionaries.es.camps,
-      title: "Experiências intensivas para técnica, resistência e confiança",
+      title: "Best Swim Camps",
       description:
-        "Grupos reduzidos, preparação prévia para competições em águas abertas e partilha de experiências.",
+        "Vive uma experiência verdadeiramente única, organizada para ti. Vou levar-te a lugares especiais na companhia dos teus amigos, de gente fantástica e de outros desportistas.",
+      features: [
+        "Grupos reduzidos",
+        "Para todos os níveis",
+        "Alojamento e pequeno-almoço incluídos",
+        "Guia durante todo o swim camp",
+        "Participação e preparação prévia numa travessia de águas abertas",
+        "Aulas técnico-táticas antes do evento, na piscina, no mar ou na albufeira"
+      ],
       featureTitle: "Etapa Final da Tríplice Coroa de Águas Abertas na Extremadura em Orellana la Vieja (Playa Costa Dulce)",
       featureDate: "12 de setembro de 2026.",
       interestCta: "Tenho interesse",
@@ -882,13 +955,30 @@ export const dictionaries = {
     coach: {
       eyebrow: "Treinador",
       title: "Iván Santa Cruz",
-      description: "O trabalho dele não é nadar depressa. É que tu chegues.",
+      description: "Best Swim · Madrid, Espanha",
       paragraphs: [
-        "Podíamos começar por te contar o quão rápido nada o Iván, mas isso não te vai fazer nadar melhor. O que importa é que tem mais de 15 anos na água e sabe o que se sente antes de uma partida em águas abertas: os nervos, a água fria e a dúvida de se vais chegar.",
-        "Por isso treina pessoas, não marcas. Quem nunca aprendeu a nadar bem, quem prepara a sua primeira travessia, o candidato a quem só falta a prova de natação. Cada um com os seus defeitos e a partir de onde está hoje, sem julgar e sem pressas, mas com um plano.",
-        "É licenciado em Ciências da Atividade Física e do Desporto (INEF), professor de Educação Física, treinador superior de natação e especialista em águas abertas pela Real Federação Espanhola de Natação, além de treinador pessoal.",
-        "E sim, também competiu muito: mais de 15 pódios em provas como o Oceanman (ouro no Peru, prata e bronze no Brasil) ou a Tríplice Coroa da Extremadura. Tudo isso serve para uma única coisa: saber o que tu precisas para chegar à tua meta."
-      ]
+        "Ser treinador é a minha paixão e sou feliz por me dedicar ao que faço todos os dias, como faço há 20 anos. Poder ajudar as pessoas a aprender e a potenciar a sua natação até alcançarem os seus objetivos pessoais é, sem dúvida, um presente muito especial, pelo qual vale a pena levantar-me todas as manhãs e ir para a piscina treinar.",
+        "O meu objetivo não é só ensinar-te a nadar melhor, mas construir contigo o teu próprio caminho, desde o início até à competição, e desenvolver uma técnica e um estilo próprios que te permitam ser um grande nadador, tanto na piscina como em águas abertas.",
+        "Adoro viajar e participar em eventos de natação e águas abertas por todo o mundo, vivendo experiências que depois partilho com os meus alunos nas aulas e nos eventos que organizo.",
+        "Tenho a certeza de que te posso ajudar a encontrar novos caminhos na natação e nas águas abertas à medida que a tua experiência na água cresce."
+      ],
+      education: {
+        title: "Formação",
+        items: [
+          "Licenciado em Ciências da Atividade Física e do Desporto (INEF)",
+          "Professor de Educação Física",
+          "Treinador superior de natação pela Real Federação Espanhola de Natação",
+          "Especialista em águas abertas pela Real Federação Espanhola de Natação",
+          "Treinador pessoal"
+        ]
+      },
+      location: {
+        title: "Localização",
+        subtitle: "Sede das aulas presenciais",
+        venue: "Body Factory Pozuelo de Alarcón",
+        area: "Calle Solano · Pozuelo de Alarcón, Madrid",
+        directions: "Como chegar"
+      }
     },
     contact: {
       eyebrow: "Contato",

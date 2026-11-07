@@ -24,6 +24,9 @@ export function Programs({ dictionary, locale }: { dictionary: Dictionary; local
                     </div>
                     <CardTitle className="text-swim-white">{program.title}</CardTitle>
                     <CardDescription>{program.description}</CardDescription>
+                    {program.motto ? (
+                      <p className="pt-2 text-sm font-semibold italic leading-6 text-swim-aqua">{program.motto}</p>
+                    ) : null}
                   </CardHeader>
                   <CardContent>
                     <span className="inline-flex items-center gap-2 text-sm font-semibold text-swim-aqua">

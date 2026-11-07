@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import NextImage from "next/image";
-import { CalendarDays, Construction, ExternalLink, Heart, Info, ShoppingBag, X } from "lucide-react";
+import { CalendarDays, Check, Construction, ExternalLink, GraduationCap, Heart, Info, MapPin, ShoppingBag, X } from "lucide-react";
 import { campGalleryImages } from "@/components/landing/landing-content";
 import { RailIndicator, scrollRailItemIntoView, SectionHeading, useElementInView } from "@/components/landing/landing-shared";
 import { Badge } from "@/components/ui/badge";
@@ -11,8 +11,14 @@ import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
+// Body Factory Pozuelo (Calle Solano) según OpenStreetMap.
+const coachVenue = { lat: 40.4128858, lon: -3.7917698 };
+const coord = (n: number) => n.toFixed(5);
+const coachMapEmbed = `https://www.openstreetmap.org/export/embed.html?bbox=${coord(coachVenue.lon - 0.006)},${coord(coachVenue.lat - 0.0035)},${coord(coachVenue.lon + 0.006)},${coord(coachVenue.lat + 0.0035)}&layer=mapnik&marker=${coord(coachVenue.lat)},${coord(coachVenue.lon)}`;
+
 export function ShopCampsCoach({ dictionary, locale }: { dictionary: Dictionary; locale: Locale }) {
   const [campInfoOpen, setCampInfoOpen] = useState(false);
+  const coachMapQuery = encodeURIComponent(dictionary.coach.location.venue);
   const [campInterestState, setCampInterestState] = useState<"idle" | "submitting" | "success" | "auth" | "error">("idle");
   const [activeCampImage, setActiveCampImage] = useState(0);
   const [campSectionRef, campSectionInView] = useElementInView<HTMLElement>();
@@ -131,6 +137,15 @@ export function ShopCampsCoach({ dictionary, locale }: { dictionary: Dictionary;
         <div className="section-shell grid gap-10 lg:grid-cols-2 lg:items-stretch">
           <div className="flex h-full flex-col">
             <SectionHeading {...dictionary.camps} />
+
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {dictionary.camps.features.map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5 text-sm leading-6 text-swim-white/[0.86]">
+                  <Check className="mt-0.5 h-4 w-4 flex-none text-swim-cyan" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button type="button" variant="secondary" onClick={submitCampInterest} disabled={campInterestState === "submitting"}>
@@ -285,6 +300,51 @@ export function ShopCampsCoach({ dictionary, locale }: { dictionary: Dictionary;
               {dictionary.coach.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="section-shell mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-lg border border-white/[0.12] bg-white/[0.05] p-6">
+            <div className="flex items-center gap-3">
+              <GraduationCap className="h-5 w-5 text-swim-cyan" />
+              <h3 className="text-xl font-semibold text-swim-white">{dictionary.coach.education.title}</h3>
+            </div>
+            <ul className="mt-5 grid gap-3">
+              {dictionary.coach.education.items.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-swim-steel sm:text-base">
+                  <Check className="mt-1 h-4 w-4 flex-none text-swim-cyan" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-lg border border-white/[0.12] bg-white/[0.05] p-6">
+            <div className="flex items-center gap-3">
+              <MapPin className="h-5 w-5 text-swim-cyan" />
+              <h3 className="text-xl font-semibold text-swim-white">{dictionary.coach.location.title}</h3>
+            </div>
+            <p className="mt-4 text-sm uppercase tracking-[0.14em] text-swim-steel">{dictionary.coach.location.subtitle}</p>
+            <p className="mt-2 text-lg font-semibold text-swim-white">{dictionary.coach.location.venue}</p>
+            <p className="text-sm text-swim-steel">{dictionary.coach.location.area}</p>
+            {/* OpenStreetMap y no Google: se puede incrustar, no pone cookies de seguimiento y
+                no necesita clave. Coordenadas de Body Factory (Calle Solano) en OpenStreetMap. */}
+            <div className="mt-5 aspect-[16/10] overflow-hidden rounded-md border border-white/10">
+              <iframe
+                title={dictionary.coach.location.venue}
+                src={coachMapEmbed}
+                className="h-full w-full"
+                loading="lazy"
+              />
+            </div>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Button asChild variant="secondary">
+                <a href={`https://www.google.com/maps/search/?api=1&query=${coachMapQuery}`} target="_blank" rel="noreferrer">
+                  <ExternalLink className="h-4 w-4" />
+                  {dictionary.coach.location.directions}
+                </a>
+              </Button>
             </div>
           </div>
         </div>

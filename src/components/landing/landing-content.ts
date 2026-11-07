@@ -53,40 +53,52 @@ export const partnersCopy = {
   }
 } as const;
 
-// Cinta bajo el banner. Antes enumeraba servicios; ahora dice lo que cada uno consigue
-// (enfoque de la tanda 7: hablar de lo que gana el nadador, no de lo que ofrecemos).
+// Cinta bajo el banner: los mensajes del entrenador (correcciones de la landing, nov. 2026),
+// en el tono de la tanda 7: lo que gana el nadador, no la lista de servicios.
 export const landingServiceTicker = {
   es: {
     label: "Lo que Best Swim hace por ti",
     items: [
-      "Pierde el miedo al agua",
-      "Aprende a nadar, tengas la edad que tengas",
+      "Técnica y conocimientos avanzados para todos los nadadores",
+      "Sesiones divertidas para tu nivel",
+      "Aprende y disfruta en la piscina",
       "Nada con técnica, sin pelearte con el agua",
-      "Cruza la meta de tu primera travesía",
-      "Supera la prueba de natación de tu oposición",
-      "Tu plan de 4 sesiones cada semana, a tu nivel"
+      "Mejora tu condición física",
+      "Forma parte de una comunidad",
+      "Participa en los swim camps",
+      "Alcanza tus retos y objetivos",
+      "Te ayudo con tu oposición de bombero",
+      "Prepárate para las aguas abiertas o el triatlón"
     ]
   },
   en: {
     label: "What Best Swim does for you",
     items: [
-      "Lose your fear of the water",
-      "Learn to swim, whatever your age",
-      "Swim with technique, not against the water",
-      "Cross the finish line of your first open-water swim",
-      "Pass the swimming test of your public-service exam",
-      "Your 4-session plan every week, at your level"
+      "Technique and advanced knowledge for every swimmer",
+      "Fun sessions for your level",
+      "Learn and enjoy yourself in the pool",
+      "Swim with technique, without fighting the water",
+      "Improve your fitness",
+      "Be part of a community",
+      "Join our swim camps",
+      "Reach your challenges and goals",
+      "I will help you with your firefighter exam",
+      "Get ready for open water or triathlon"
     ]
   },
   pt: {
     label: "O que a Best Swim faz por ti",
     items: [
-      "Perde o medo da água",
-      "Aprende a nadar, tenhas a idade que tiveres",
+      "Técnica e conhecimentos avançados para todos os nadadores",
+      "Sessões divertidas para o teu nível",
+      "Aprende e desfruta na piscina",
       "Nada com técnica, sem lutar contra a água",
-      "Cruza a meta da tua primeira travessia",
-      "Supera a prova de natação do teu concurso",
-      "O teu plano de 4 sessões por semana, ao teu nível"
+      "Melhora a tua condição física",
+      "Faz parte de uma comunidade",
+      "Participa nos swim camps",
+      "Alcança os teus desafios e objetivos",
+      "Ajudo-te no teu concurso para bombeiro",
+      "Prepara-te para as águas abertas ou o triatlo"
     ]
   }
 } as const;
