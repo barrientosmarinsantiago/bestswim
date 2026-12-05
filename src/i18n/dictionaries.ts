@@ -90,24 +90,27 @@ const baseDictionaries = {
       ]
     },
     programs: {
-      // Solo el título: cada apartado ya trae su descripción en su tarjeta.
-      eyebrow: "",
-      title: "Natación",
+      // Cabecera solo con la etiqueta; los apartados van como hoja de ruta, en el orden
+      // en que se recomienda recorrerlos (paso 1 = primer elemento de items).
+      eyebrow: "Natación",
+      title: "",
       description: "",
+      stepLabel: "Paso",
+      cta: "Ver apartado",
       items: [
+        {
+          title: "Multimedia (ejercicios de técnica para el estilo crol)",
+          description:
+            "Ejercicios de técnica (drills) creados para ayudarte y guiarte en el aprendizaje o para mejorar tu técnica en el agua paso a paso, de manera progresiva, hasta alcanzar tus objetivos.",
+          motto: "",
+          href: "/natacion/multimedia"
+        },
         {
           title: "Aprender a nadar (técnica y aprendizaje)",
           description:
             "Esta sección es perfecta para ti si quieres aprender a nadar y a disfrutar de la natación: sesiones con ejercicios básicos de técnica y multimedia creados para ti. La respiración, la posición y alineación del cuerpo, la patada y la rotación, junto con la sensación de agarrar bien el agua y deslizarte, son las áreas de tu aprendizaje que te van a permitir ser un gran nadador y disfrutar mucho en el agua.",
           motto: "¡¡El mejor nadador no es el que más rápido nada, sino el que más disfruta en el agua!!",
           href: "/natacion/tecnica"
-        },
-        {
-          title: "Bases del entrenamiento",
-          description:
-            "Conocimientos básicos para que puedas entender e interpretar mejor las sesiones y los conceptos del entrenamiento en tu proceso de aprendizaje y mejora de tu natación.",
-          motto: "¡¡A veces los pequeños detalles son los que más nos ayudan!!",
-          href: "/natacion/bases-entrenamiento"
         },
         {
           title: "Sesiones de entrenamiento en piscina",
@@ -131,11 +134,11 @@ const baseDictionaries = {
           href: "/natacion/oposiciones"
         },
         {
-          title: "Multimedia (ejercicios de técnica para el estilo crol)",
+          title: "Bases del entrenamiento",
           description:
-            "Ejercicios de técnica (drills) creados para ayudarte y guiarte en el aprendizaje o para mejorar tu técnica en el agua paso a paso, de manera progresiva, hasta alcanzar tus objetivos.",
-          motto: "",
-          href: "/natacion/multimedia"
+            "Conocimientos básicos para que puedas entender e interpretar mejor las sesiones y los conceptos del entrenamiento en tu proceso de aprendizaje y mejora de tu natación.",
+          motto: "¡¡A veces los pequeños detalles son los que más nos ayudan!!",
+          href: "/natacion/bases-entrenamiento"
         }
       ]
     },
@@ -434,23 +437,27 @@ const baseDictionaries = {
       ]
     },
     programs: {
-      eyebrow: "",
-      title: "Swimming",
+      // Cabecera solo con la etiqueta; los apartados van como hoja de ruta, en el orden
+      // en que se recomienda recorrerlos (paso 1 = primer elemento de items).
+      eyebrow: "Swimming",
+      title: "",
       description: "",
+      stepLabel: "Step",
+      cta: "Open section",
       items: [
+        {
+          title: "Multimedia (freestyle technique drills)",
+          description:
+            "Technique drills created to help and guide you as you learn, or to improve your technique in the water step by step, progressively, until you reach your goals.",
+          motto: "",
+          href: "/natacion/multimedia"
+        },
         {
           title: "Learn to swim (technique and learning)",
           description:
             "This section is perfect for you if you want to learn to swim and enjoy swimming: sessions with basic technique drills and videos created for you. Breathing, body position and alignment, kick and rotation, together with the feeling of catching the water properly and gliding, are the areas of your learning that will let you become a great swimmer and really enjoy the water.",
           motto: "The best swimmer isn't the fastest one, but the one who enjoys the water the most!",
           href: "/natacion/tecnica"
-        },
-        {
-          title: "Training foundations",
-          description:
-            "Basic knowledge so you can better understand and interpret the sessions and the key training concepts as you learn and improve your swimming.",
-          motto: "Sometimes the small details are what help us most!",
-          href: "/natacion/bases-entrenamiento"
         },
         {
           title: "Pool training sessions",
@@ -474,11 +481,11 @@ const baseDictionaries = {
           href: "/natacion/oposiciones"
         },
         {
-          title: "Multimedia (freestyle technique drills)",
+          title: "Training foundations",
           description:
-            "Technique drills created to help and guide you as you learn, or to improve your technique in the water step by step, progressively, until you reach your goals.",
-          motto: "",
-          href: "/natacion/multimedia"
+            "Basic knowledge so you can better understand and interpret the sessions and the key training concepts as you learn and improve your swimming.",
+          motto: "Sometimes the small details are what help us most!",
+          href: "/natacion/bases-entrenamiento"
         }
       ]
     },
@@ -763,23 +770,27 @@ export const dictionaries = {
       items: baseDictionaries.es.quoteTicker.items
     },
     programs: {
-      eyebrow: "",
-      title: "Natação",
+      // Cabecera solo con la etiqueta; los apartados van como hoja de ruta, en el orden
+      // en que se recomienda recorrerlos (paso 1 = primer elemento de items).
+      eyebrow: "Natação",
+      title: "",
       description: "",
+      stepLabel: "Passo",
+      cta: "Ver secção",
       items: [
+        {
+          title: "Multimédia (exercícios de técnica para o estilo crol)",
+          description:
+            "Exercícios de técnica (drills) criados para te ajudar e guiar na aprendizagem ou para melhorares a tua técnica na água passo a passo, de forma progressiva, até alcançares os teus objetivos.",
+          motto: "",
+          href: "/natacion/multimedia"
+        },
         {
           title: "Aprender a nadar (técnica e aprendizagem)",
           description:
             "Esta secção é perfeita para ti se queres aprender a nadar e desfrutar da natação: sessões com exercícios básicos de técnica e vídeos criados para ti. A respiração, a posição e o alinhamento do corpo, a pernada e a rotação, juntamente com a sensação de agarrar bem a água e de deslizar, são as áreas da tua aprendizagem que te vão permitir ser um grande nadador e desfrutar muito na água.",
           motto: "O melhor nadador não é o que nada mais depressa, mas o que mais desfruta da água!",
           href: "/natacion/tecnica"
-        },
-        {
-          title: "Bases do treino",
-          description:
-            "Conhecimentos básicos para que possas entender e interpretar melhor as sessões e os conceitos do treino no teu processo de aprendizagem e de melhoria da tua natação.",
-          motto: "Às vezes são os pequenos detalhes que mais nos ajudam!",
-          href: "/natacion/bases-entrenamiento"
         },
         {
           title: "Sessões de treino em piscina",
@@ -803,11 +814,11 @@ export const dictionaries = {
           href: "/natacion/oposiciones"
         },
         {
-          title: "Multimédia (exercícios de técnica para o estilo crol)",
+          title: "Bases do treino",
           description:
-            "Exercícios de técnica (drills) criados para te ajudar e guiar na aprendizagem ou para melhorares a tua técnica na água passo a passo, de forma progressiva, até alcançares os teus objetivos.",
-          motto: "",
-          href: "/natacion/multimedia"
+            "Conhecimentos básicos para que possas entender e interpretar melhor as sessões e os conceitos do treino no teu processo de aprendizagem e de melhoria da tua natação.",
+          motto: "Às vezes são os pequenos detalhes que mais nos ajudam!",
+          href: "/natacion/bases-entrenamiento"
         }
       ]
     },
