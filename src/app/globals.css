@@ -23,6 +23,19 @@
   border-color: hsl(var(--border));
 }
 
+/* Texto de lectura justificado en toda la web. Los guiones automáticos (según el lang de
+   <html>) evitan los huecos grandes entre palabras en columnas estrechas. Va en la capa
+   base, así que un text-center o text-left explícito sigue mandando, y en textos de una
+   sola línea no se nota. */
+@layer base {
+  p,
+  li {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   background: #020a18;
