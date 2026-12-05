@@ -67,11 +67,14 @@ export function SectionHeading({
 
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
-      <Badge className={cn(isLight && "border-swim-cobalt/20 bg-swim-cobalt/10 text-swim-cobalt")}>{eyebrow}</Badge>
+      {eyebrow ? (
+        <Badge className={cn(isLight && "border-swim-cobalt/20 bg-swim-cobalt/10 text-swim-cobalt")}>{eyebrow}</Badge>
+      ) : null}
       {title ? (
         <h2
           className={cn(
-            "mt-5 text-3xl font-semibold tracking-normal sm:text-4xl lg:text-5xl text-balance",
+            "text-3xl font-semibold tracking-normal sm:text-4xl lg:text-5xl text-balance",
+            eyebrow && "mt-5",
             isLight ? "text-swim-ink" : "text-swim-white"
           )}
         >

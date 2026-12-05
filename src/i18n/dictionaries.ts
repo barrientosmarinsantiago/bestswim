@@ -90,10 +90,10 @@ const baseDictionaries = {
       ]
     },
     programs: {
-      eyebrow: "Entrenamiento",
-      title: "¿Dónde estás hoy en el agua?",
-      description:
-        "Empieza por donde estás, no por donde crees que deberías estar. Cada apartado está pensado para un momento distinto de tu historia como nadador.",
+      // Solo el título: cada apartado ya trae su descripción en su tarjeta.
+      eyebrow: "",
+      title: "Natación",
+      description: "",
       items: [
         {
           title: "Aprender a nadar (técnica y aprendizaje)",
@@ -434,10 +434,9 @@ const baseDictionaries = {
       ]
     },
     programs: {
-      eyebrow: "Training",
-      title: "Where are you in the water today?",
-      description:
-        "Start where you are, not where you think you should be. Each area is designed for a different moment in your story as a swimmer.",
+      eyebrow: "",
+      title: "Swimming",
+      description: "",
       items: [
         {
           title: "Learn to swim (technique and learning)",
@@ -764,10 +763,9 @@ export const dictionaries = {
       items: baseDictionaries.es.quoteTicker.items
     },
     programs: {
-      eyebrow: "Treino",
-      title: "Onde estás hoje na água?",
-      description:
-        "Começa por onde estás, não por onde achas que deverias estar. Cada secção foi pensada para um momento diferente da tua história como nadador.",
+      eyebrow: "",
+      title: "Natação",
+      description: "",
       items: [
         {
           title: "Aprender a nadar (técnica e aprendizagem)",
