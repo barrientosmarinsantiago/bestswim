@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { BookOpen, ChevronRight, CirclePlay, Flame, Sailboat, Timer, Waves, type LucideIcon } from "lucide-react";
 import { localHref, SectionHeading } from "@/components/landing/landing-shared";
 import type { Locale } from "@/i18n/config";
@@ -33,12 +36,29 @@ function segmentPath(index: number) {
   return `M ${x1} ${y1} C ${x1 + 100} ${y1}, ${x2 - 100} ${y2}, ${x2} ${y2}`;
 }
 
+// Animación de entrada: el tubo se dibuja tramo a tramo y cada nodo aparece con un rebote
+// cuando el tubo llega a él; las tarjetas suben una detrás de otra. Una sola vez por visita.
+const STEP_DELAY = 0.22;
+const nodeDelay = (index: number) => 0.2 + index * STEP_DELAY;
+const once = { once: true, amount: 0.3 } as const;
+
+function PipePath({ d, color, delay, duration = STEP_DELAY }: { d: string; color: string; delay: number; duration?: number }) {
+  const transition = { duration, delay, ease: "easeInOut" } as const;
+  return (
+    <>
+      <motion.path d={d} stroke={color} strokeWidth="16" strokeLinecap="round" fill="none" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={once} transition={transition} />
+      <motion.path d={d} stroke="rgba(255,255,255,0.22)" strokeWidth="4" strokeLinecap="round" fill="none" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={once} transition={transition} />
+    </>
+  );
+}
+
 // Los apartados de Natación como pipeline: un paso por apartado, en el orden en que se
 // recomienda recorrerlos (el de programs.items), los seis a la vista sin deslizar. En
 // pantallas estrechas el tubo se oculta y quedan las tarjetas en rejilla, con su rótulo.
 export function Programs({ dictionary, locale }: { dictionary: Dictionary; locale: Locale }) {
   const { items, stepLabel, cta } = dictionary.programs;
   const last = items.length - 1;
+  const colorOf = (href: string | undefined) => (href && stepStyle[href] ? stepStyle[href] : fallbackStyle).color;
 
   return (
     <section id="natacion" className="bg-[linear-gradient(180deg,#061327_0%,#0A2342_100%)] py-16 sm:py-20 [content-visibility:auto] [contain-intrinsic-size:auto_800px]">
@@ -47,26 +67,11 @@ export function Programs({ dictionary, locale }: { dictionary: Dictionary; local
 
         <div className="relative mt-8 hidden lg:block" style={{ aspectRatio: `${VIEW_W} / ${VIEW_H}` }}>
           <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="absolute inset-0 h-full w-full" aria-hidden>
-            <path
-              d={`M 0 ${nodeY(0)} H ${nodeX(0)}`}
-              stroke={(stepStyle[items[0]?.href] ?? fallbackStyle).color}
-              strokeWidth="16"
-              strokeLinecap="round"
-              fill="none"
-            />
+            <PipePath d={`M 0 ${nodeY(0)} H ${nodeX(0)}`} color={colorOf(items[0]?.href)} delay={0} duration={0.2} />
             {items.slice(0, last).map((program, index) => (
-              <g key={program.href}>
-                <path d={segmentPath(index)} stroke={(stepStyle[program.href] ?? fallbackStyle).color} strokeWidth="16" strokeLinecap="round" fill="none" />
-                <path d={segmentPath(index)} stroke="rgba(255,255,255,0.22)" strokeWidth="4" strokeLinecap="round" fill="none" />
-              </g>
+              <PipePath key={program.href} d={segmentPath(index)} color={colorOf(program.href)} delay={nodeDelay(index) + 0.05} />
             ))}
-            <path
-              d={`M ${nodeX(last)} ${nodeY(last)} H ${VIEW_W}`}
-              stroke={(stepStyle[items[last]?.href] ?? fallbackStyle).color}
-              strokeWidth="16"
-              strokeLinecap="round"
-              fill="none"
-            />
+            <PipePath d={`M ${nodeX(last)} ${nodeY(last)} H ${VIEW_W}`} color={colorOf(items[last]?.href)} delay={nodeDelay(last) + 0.05} duration={0.2} />
           </svg>
 
           {items.map((program, index) => {
@@ -77,15 +82,26 @@ export function Programs({ dictionary, locale }: { dictionary: Dictionary; local
 
             return (
               <div key={program.href}>
-                <Link
-                  href={localHref(locale, program.href)}
-                  prefetch={false}
-                  aria-label={program.label}
-                  className="absolute grid h-[4.5rem] w-[4.5rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[5px] bg-swim-navy shadow-lift transition hover:scale-110"
-                  style={{ left: pct(x, VIEW_W), top: pct(y, VIEW_H), borderColor: color, color }}
-                >
-                  <Icon className="h-7 w-7" />
-                </Link>
+                {/* El posicionamiento va fuera y la animación dentro: así el escalado de la
+                    animación no pisa el translate que centra el nodo sobre el tubo. */}
+                <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: pct(x, VIEW_W), top: pct(y, VIEW_H) }}>
+                  <motion.div
+                    initial={{ scale: 0, rotate: -25 }}
+                    whileInView={{ scale: 1, rotate: 0 }}
+                    viewport={once}
+                    transition={{ type: "spring", stiffness: 260, damping: 13, delay: nodeDelay(index) }}
+                  >
+                    <Link
+                      href={localHref(locale, program.href)}
+                      prefetch={false}
+                      aria-label={program.label}
+                      className="grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full border-[5px] bg-swim-navy shadow-lift transition hover:scale-110"
+                      style={{ borderColor: color, color }}
+                    >
+                      <Icon className="h-7 w-7" />
+                    </Link>
+                  </motion.div>
+                </div>
                 <span
                   className="absolute w-44 -translate-x-1/2 text-center text-lg font-semibold leading-tight"
                   style={{
@@ -94,7 +110,15 @@ export function Programs({ dictionary, locale }: { dictionary: Dictionary; local
                     ...(isTop ? { bottom: pct(VIEW_H - y + 46, VIEW_H) } : { top: pct(y + 46, VIEW_H) })
                   }}
                 >
-                  {program.label}
+                  <motion.span
+                    className="block"
+                    initial={{ opacity: 0, y: isTop ? 12 : -12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={once}
+                    transition={{ duration: 0.35, delay: nodeDelay(index) + 0.15 }}
+                  >
+                    {program.label}
+                  </motion.span>
                 </span>
               </div>
             );
@@ -106,11 +130,18 @@ export function Programs({ dictionary, locale }: { dictionary: Dictionary; local
             const { icon: Icon, color } = stepStyle[program.href] ?? fallbackStyle;
 
             return (
-              <li key={program.href} className="flex">
+              <motion.li
+                key={program.href}
+                className="flex"
+                initial={{ opacity: 0, y: 50, scale: 0.9 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ type: "spring", stiffness: 140, damping: 14, delay: 0.25 + index * 0.1 }}
+              >
                 <Link
                   href={localHref(locale, program.href)}
                   prefetch={false}
-                  className="group relative flex flex-1 flex-col rounded-md border-y-4 bg-white/[0.06] px-4 pb-4 pt-8 text-swim-white transition hover:bg-white/[0.1]"
+                  className="group relative flex flex-1 flex-col rounded-md border-y-4 bg-white/[0.06] px-4 pb-4 pt-8 text-swim-white transition hover:-translate-y-1 hover:bg-white/[0.1]"
                   style={{ borderColor: color }}
                 >
                   <span
@@ -130,7 +161,7 @@ export function Programs({ dictionary, locale }: { dictionary: Dictionary; local
                     <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" />
                   </span>
                 </Link>
-              </li>
+              </motion.li>
             );
           })}
         </ol>
