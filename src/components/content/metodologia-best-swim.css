@@ -5,7 +5,9 @@
    - fuera de la regla global de texto justificado (globals.css): en las fases los
      títulos y aspectos son cortos y, justificados, abren huecos enormes en móvil
      ("FASE 03 Rotación      y"). Se alinea como en el original: cabecera centrada y
-     fases a la izquierda. */
+     fases a la izquierda;
+   - textos de las fases ampliados por el entrenador (dic. 2026): las etiquetas laterales
+     FASES 1–5 y 6–7 bajan para seguir centradas en la fase 5 y en el bloque 6–7. */
 .bsf p,
 .bsf li {
   text-align: left;
@@ -67,8 +69,8 @@
 /* Etiquetas de grupo */
 .bsf__group { position: absolute; right: 0; width: 216px; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--bsf-text); }
 .bsf__group small { display: block; margin-bottom: 4px; font-family: var(--bsf-font-head); font-size: 12px; line-height: 16px; letter-spacing: .14em; color: var(--gc); }
-.bsf__group--tech { top: 424px; --gc: #6FA6FF; }
-.bsf__group--perf { top: 562px; --gc: #8F86FF; }
+.bsf__group--tech { top: 459px; --gc: #6FA6FF; }
+.bsf__group--perf { top: 650px; --gc: #8F86FF; }
 
 @media (max-width: 1199px) {
   .bsf__group { display: none; }

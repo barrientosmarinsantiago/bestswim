@@ -56,9 +56,31 @@ const SECTIONS = [
       "TABLA  ZONAS ENTRENAMIENTO": "Cuadro de zonas de entrenamiento",
       "GLOSARIO TÉRMINOS DE NATACIÓN": "Glosario de términos de natación",
       "VOLUMENES SESIONES": "Volumen de entrenamiento por sesión según el nivel"
-    }
+    },
+    // Rótulo de cada grupo: el nombre de carpeta va en mayúsculas y alguno sin tildes.
+    groupTitles: {
+      "ZONAS DE ENTRENAMIENTO": "Zonas de entrenamiento",
+      "GLOSARIO BASICO  PARA ENTRENAMIENTO": "Glosario básico para el entrenamiento",
+      "VOLUMEN DE ENTRENAMIENTO": "Volumen de entrenamiento"
+    },
+    // El documento ya se presenta con su título: fuera el encabezado del Word que lo repite
+    // ("ZONAS DE ENTRENAMIENTO", "Glosario -" + "(Términos de Natación)"…).
+    dropLeadingTitle: true,
+    // Cada término del glosario y cada zona de la definición como subtítulo (h4), todos con
+    // el mismo aspecto. En el Word son párrafos enteros en negrita.
+    termHeadings: true
   }
 ];
+
+// Un párrafo es un término/subtítulo si va entero en negrita, es corto y no es un dato
+// ("85% - 90% velocidad máxima…") ni la entrada de una lista ("Capacidad aeróbica:").
+function isTermHeading(block) {
+  if (block.type !== "paragraph" || block.variant === "title") return false;
+  const text = block.text.replace(/\s+/g, " ").trim();
+  if (text.length < 2 || text.length > 70 || /^\d/.test(text) || /:$/.test(text)) return false;
+  const visible = block.runs.filter((run) => run.text.trim());
+  return visible.length > 0 && visible.every((run) => run.bold);
+}
 
 // ---------- ZIP mínimo ----------
 function readZipEntry(buf, name) {
@@ -311,6 +333,27 @@ function buildDocument(filePath, relPath, categoryPath, groupId, fileBase, secti
     return b;
   });
   blocks = cleanBlocks(blocks).map(({ _lines, ...b }) => b);
+  if (section.dropLeadingTitle && blocks[0]?.variant === "title") {
+    blocks = blocks.slice(1);
+    // Subtítulo entre paréntesis justo debajo ("(Términos de Natación)"): parte del mismo encabezado.
+    if (blocks[0]?.type === "paragraph" && /^\(.*\)$/.test(blocks[0].text.trim())) blocks = blocks.slice(1);
+  }
+  if (section.termHeadings) {
+    // Un término es subtítulo solo si le sigue su explicación: una lista de términos sueltos
+    // (AEL / AEM / AEI al principio del glosario) se queda como lista, no como tres títulos.
+    const terms = blocks.map(isTermHeading);
+    blocks = blocks.map((b, i) => {
+      if (terms[i] && blocks[i + 1]?.type === "paragraph" && !terms[i + 1]) {
+        return { ...b, text: b.text.trim(), variant: "heading" };
+      }
+      // Sangría accidental del documento (" Nado suave…"): fuera, que el texto va justificado.
+      if (b.type === "paragraph" && b.runs[0] && /^\s/.test(b.runs[0].text)) {
+        const runs = [{ ...b.runs[0], text: b.runs[0].text.trimStart() }, ...b.runs.slice(1)];
+        return { ...b, text: b.text.trimStart(), runs };
+      }
+      return b;
+    });
+  }
   const title = section.titles?.[fileBase.replace(/\.docx$/i, "")] ?? prettifyTitle(fileBase);
   const summary = deriveSummary(blocks);
   const total = deriveTotal(summary);
@@ -371,12 +414,12 @@ function collectGroups(section) {
     const subs = listSubdirs(topAbs);
     if (subs.length) {
       for (const sub of subs) {
-        const g = buildGroupFrom(section, join(topAbs, sub), `${top}/${sub}`, sub);
+        const g = buildGroupFrom(section, join(topAbs, sub), `${top}/${sub}`, section.groupTitles?.[sub] ?? sub);
         groups.push(g);
         report.push({ group: `${top} / ${sub}`, imported: g.documents.length, skipped: g.skipped });
       }
     } else {
-      const g = buildGroupFrom(section, topAbs, top, top);
+      const g = buildGroupFrom(section, topAbs, top, section.groupTitles?.[top] ?? top);
       groups.push(g);
       report.push({ group: top, imported: g.documents.length, skipped: g.skipped });
     }

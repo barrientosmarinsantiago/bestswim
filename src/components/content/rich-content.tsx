@@ -769,7 +769,7 @@ export function TrainingSectionPage({
           <div>
             <Badge>{labels.swimming}</Badge>
             <h1 className="mt-5 max-w-4xl text-4xl font-semibold tracking-normal sm:text-6xl">{section.title}</h1>
-            <p className="mt-5 max-w-3xl text-lg leading-8 text-swim-steel">{section.description}</p>
+            {section.description ? <p className="mt-5 max-w-3xl text-lg leading-8 text-swim-steel">{section.description}</p> : null}
           </div>
           {isSearchableSection ? (
             <label className="relative lg:mt-7">

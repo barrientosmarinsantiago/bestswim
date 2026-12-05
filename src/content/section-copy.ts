@@ -7,6 +7,9 @@ import { getDictionary } from "@/i18n/dictionaries";
 // entrenador (correcciones de la landing, nov. 2026) y en el tono de la tanda 7: una sola
 // fuente en src/i18n/dictionaries.ts → programs.items, para que el apartado diga lo mismo
 // en la landing y en su página.
+// Apartados cuya página no lleva texto de introducción bajo el título.
+export const sectionsWithoutIntro = new Set(["/natacion/bases-entrenamiento"]);
+
 export function getSectionIntro(href: string, locale: Locale) {
   const item = getDictionary(locale).programs.items.find((program) => program.href === href);
   if (!item) {

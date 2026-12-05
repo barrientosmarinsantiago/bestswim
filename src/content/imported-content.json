@@ -17997,20 +17997,9 @@
           "title": "Definición de las zonas de entrenamiento",
           "sourcePath": "content-import/Natacion/Bases del entrenamiento/ZONAS DE ENTRENAMIENTO/DEFINICIÓN ZONAS DE ENTRENAMIENTO.docx",
           "categoryPath": [
-            "ZONAS DE ENTRENAMIENTO"
+            "Zonas de entrenamiento"
           ],
           "blocks": [
-            {
-              "type": "paragraph",
-              "text": "ZONAS DE ENTRENAMIENTO",
-              "runs": [
-                {
-                  "text": "ZONAS DE ENTRENAMIENTO",
-                  "bold": true
-                }
-              ],
-              "variant": "title"
-            },
             {
               "type": "paragraph",
               "text": "Aeróbico Suave (AER)",
@@ -18020,7 +18009,8 @@
                   "bold": true,
                   "color": "#0070C0"
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -18040,7 +18030,8 @@
                   "bold": true,
                   "color": "#0070C0"
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -18080,14 +18071,15 @@
             },
             {
               "type": "paragraph",
-              "text": "Aeróbico Medio AEM (ZONA 2) ",
+              "text": "Aeróbico Medio AEM (ZONA 2)",
               "runs": [
                 {
                   "text": "Aeróbico Medio AEM (ZONA 2) ",
                   "bold": true,
                   "color": "#92D050"
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -18134,7 +18126,8 @@
                   "bold": true,
                   "color": "#F79646"
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -18225,14 +18218,15 @@
             },
             {
               "type": "paragraph",
-              "text": "Anaeróbico Láctico (ZONA 4)    ",
+              "text": "Anaeróbico Láctico (ZONA 4)",
               "runs": [
                 {
                   "text": "Anaeróbico Láctico (ZONA 4)    ",
                   "bold": true,
                   "color": "#C00000"
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -18334,7 +18328,8 @@
                   "bold": true,
                   "color": "#EE0000"
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -18415,20 +18410,9 @@
           "title": "Cuadro de zonas de entrenamiento",
           "sourcePath": "content-import/Natacion/Bases del entrenamiento/ZONAS DE ENTRENAMIENTO/TABLA  ZONAS ENTRENAMIENTO.docx",
           "categoryPath": [
-            "ZONAS DE ENTRENAMIENTO"
+            "Zonas de entrenamiento"
           ],
           "blocks": [
-            {
-              "type": "paragraph",
-              "text": " CUADRO ZONAS DE ENTRENAMIENTO",
-              "runs": [
-                {
-                  "text": " CUADRO ZONAS DE ENTRENAMIENTO",
-                  "bold": true
-                }
-              ],
-              "variant": "title"
-            },
             {
               "type": "table",
               "rows": [
@@ -18834,30 +18818,9 @@
           "title": "Glosario de términos de natación",
           "sourcePath": "content-import/Natacion/Bases del entrenamiento/GLOSARIO BASICO  PARA ENTRENAMIENTO/GLOSARIO TÉRMINOS DE NATACIÓN.docx",
           "categoryPath": [
-            "GLOSARIO BASICO  PARA ENTRENAMIENTO"
+            "Glosario básico para el entrenamiento"
           ],
           "blocks": [
-            {
-              "type": "paragraph",
-              "text": "Glosario -",
-              "runs": [
-                {
-                  "text": "Glosario -",
-                  "bold": true
-                }
-              ],
-              "variant": "title"
-            },
-            {
-              "type": "paragraph",
-              "text": "(Términos de Natación)",
-              "runs": [
-                {
-                  "text": "(Términos de Natación)",
-                  "bold": true
-                }
-              ]
-            },
             {
               "type": "paragraph",
               "text": "AEL (aeróbico ligero / Zona 1) ",
@@ -18900,7 +18863,7 @@
                   "bold": true
                 }
               ],
-              "variant": "subheading"
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -18929,7 +18892,7 @@
                   "bold": true
                 }
               ],
-              "variant": "subheading"
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -18965,14 +18928,14 @@
                   "bold": true
                 }
               ],
-              "variant": "subheading"
+              "variant": "heading"
             },
             {
               "type": "paragraph",
-              "text": " Nado suave después de realizar la parte principal de la sesión. El objetivo es eliminar el exceso de ácido láctico del cuerpo, reducir la frecuencia cardíaca y relajarse.",
+              "text": "Nado suave después de realizar la parte principal de la sesión. El objetivo es eliminar el exceso de ácido láctico del cuerpo, reducir la frecuencia cardíaca y relajarse.",
               "runs": [
                 {
-                  "text": " Nado suave después de realizar la parte principal de la sesión. El objetivo es eliminar el exceso de ácido láctico del cuerpo, reducir la frecuencia cardíaca y relajarse."
+                  "text": "Nado suave después de realizar la parte principal de la sesión. El objetivo es eliminar el exceso de ácido láctico del cuerpo, reducir la frecuencia cardíaca y relajarse."
                 }
               ]
             },
@@ -18997,14 +18960,15 @@
                   "text": "Drill (Ejercicio de Técnica)",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
-              "text": " En Best Swim nos gusta trabajar este tipo de ejercicios principalmente en la parte del calentamiento de la sesión (warm up), y así mejorar tu nado y prepararte para para tu entrenamiento de la mejor forma ",
+              "text": "En Best Swim nos gusta trabajar este tipo de ejercicios principalmente en la parte del calentamiento de la sesión (warm up), y así mejorar tu nado y prepararte para para tu entrenamiento de la mejor forma ",
               "runs": [
                 {
-                  "text": " En "
+                  "text": "En "
                 },
                 {
                   "text": "Best Swim",
@@ -19048,7 +19012,8 @@
                   "text": "@ 1:30 (salida cada 1:30)",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19061,32 +19026,34 @@
             },
             {
               "type": "paragraph",
-              "text": "/30 segundos de descanso  ",
+              "text": "/30 segundos de descanso",
               "runs": [
                 {
                   "text": "/30 segundos de descanso  ",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
-              "text": " Significa que tienes 30 segundos de descanso antes de hacer la siguiente tarea",
+              "text": "Significa que tienes 30 segundos de descanso antes de hacer la siguiente tarea",
               "runs": [
                 {
-                  "text": " Significa que tienes 30 segundos de descanso antes de hacer la siguiente tarea"
+                  "text": "Significa que tienes 30 segundos de descanso antes de hacer la siguiente tarea"
                 }
               ]
             },
             {
               "type": "paragraph",
-              "text": "/ descanso proporción 1-1 (1 trabajo: 1 descanso)  ",
+              "text": "/ descanso proporción 1-1 (1 trabajo: 1 descanso)",
               "runs": [
                 {
                   "text": "/ descanso proporción 1-1 (1 trabajo: 1 descanso)  ",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19105,7 +19072,8 @@
                   "text": "/ descanso proporción 1-2 (1 trabajo – 2 descanso)",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19124,7 +19092,8 @@
                   "text": "/ descanso proporción 1-3 (1 trabajo – 3 descanso)",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19143,14 +19112,15 @@
                   "text": "Piscina Corta de 25 Metros",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
-              "text": " Una piscina que tiene 25 metros de largo",
+              "text": "Una piscina que tiene 25 metros de largo",
               "runs": [
                 {
-                  "text": " Una piscina que tiene 25 metros de largo"
+                  "text": "Una piscina que tiene 25 metros de largo"
                 }
               ]
             },
@@ -19162,14 +19132,15 @@
                   "text": "Piscina Larga de 50m",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
-              "text": " Una piscina que tiene 50 metros de largo (Piscina Olímpica)",
+              "text": "Una piscina que tiene 50 metros de largo (Piscina Olímpica)",
               "runs": [
                 {
-                  "text": " Una piscina que tiene 50 metros de largo (Piscina Olímpica)"
+                  "text": "Una piscina que tiene 50 metros de largo (Piscina Olímpica)"
                 }
               ]
             },
@@ -19272,14 +19243,15 @@
                   "text": "Taper (Puesta a Punto / Afinamiento)",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
-              "text": " Período de entrenamiento o sesiones diseñadas para producir el máximo rendimiento de un nadador antes de una competición",
+              "text": "Período de entrenamiento o sesiones diseñadas para producir el máximo rendimiento de un nadador antes de una competición",
               "runs": [
                 {
-                  "text": " Período de entrenamiento o sesiones diseñadas para producir el máximo rendimiento de un nadador antes de una competición"
+                  "text": "Período de entrenamiento o sesiones diseñadas para producir el máximo rendimiento de un nadador antes de una competición"
                 }
               ]
             },
@@ -19334,7 +19306,8 @@
                   "text": "Nado Progresivo",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19362,7 +19335,8 @@
                   "text": "Nado regresivo",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19391,10 +19365,10 @@
             },
             {
               "type": "paragraph",
-              "text": " - Ejemplo:  4x50m/15 (regresivo 1-4) significa que el primer 50m es el más rápido y el ultimo 50m es el más lento de todos",
+              "text": "- Ejemplo:  4x50m/15 (regresivo 1-4) significa que el primer 50m es el más rápido y el ultimo 50m es el más lento de todos",
               "runs": [
                 {
-                  "text": " - Ejemplo:  4x50m/15 (regresivo 1-4) significa que el primer 50m es el más rápido y el ultimo 50m es el más lento de todos"
+                  "text": "- Ejemplo:  4x50m/15 (regresivo 1-4) significa que el primer 50m es el más rápido y el ultimo 50m es el más lento de todos"
                 }
               ]
             },
@@ -19406,14 +19380,15 @@
                   "text": "VO2 Max",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
-              "text": " Hace referencia al consumo máximo de oxígeno",
+              "text": "Hace referencia al consumo máximo de oxígeno",
               "runs": [
                 {
-                  "text": " Hace referencia al consumo máximo de oxígeno"
+                  "text": "Hace referencia al consumo máximo de oxígeno"
                 }
               ]
             },
@@ -19439,7 +19414,8 @@
                   "text": "DPS (distancia por brazada)",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19484,14 +19460,15 @@
                   "text": "SWOLF (golf acuático)",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
-              "text": " La suma de las brazadas realizadas y el tiempo de nado. Se encuentra generalmente en todos los relojes inteligentes del mercado que te ayudan a medir estos parámetros.",
+              "text": "La suma de las brazadas realizadas y el tiempo de nado. Se encuentra generalmente en todos los relojes inteligentes del mercado que te ayudan a medir estos parámetros.",
               "runs": [
                 {
-                  "text": " La suma de las brazadas realizadas y el tiempo de nado. Se encuentra generalmente en todos los relojes inteligentes del mercado que te ayudan a medir estos parámetros."
+                  "text": "La suma de las brazadas realizadas y el tiempo de nado. Se encuentra generalmente en todos los relojes inteligentes del mercado que te ayudan a medir estos parámetros."
                 }
               ]
             },
@@ -19546,7 +19523,8 @@
                   "text": "Test (prueba en el agua)",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19569,7 +19547,8 @@
                   "text": "Test de 100m crol",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19588,7 +19567,8 @@
                   "text": "Test de 200m crol",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19615,7 +19595,8 @@
                   "text": "Test de 400m crol",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19636,7 +19617,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Pruebas/Test específicos de rendimiento en piscina ",
+              "text": "Pruebas/Test específicos de rendimiento en piscina",
               "runs": [
                 {
                   "text": "Pruebas/Test específicos de rendimiento en piscina",
@@ -19645,7 +19626,8 @@
                 {
                   "text": " "
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19664,7 +19646,8 @@
                   "text": "Escala Borg (esfuerzo de 1 a 10)",
                   "bold": true
                 }
-              ]
+              ],
+              "variant": "heading"
             },
             {
               "type": "paragraph",
@@ -19694,20 +19677,9 @@
           "title": "Volumen de entrenamiento por sesión según el nivel",
           "sourcePath": "content-import/Natacion/Bases del entrenamiento/VOLUMEN DE ENTRENAMIENTO/VOLUMENES SESIONES.docx",
           "categoryPath": [
-            "VOLUMEN DE ENTRENAMIENTO"
+            "Volumen de entrenamiento"
           ],
           "blocks": [
-            {
-              "type": "paragraph",
-              "text": "VOLUMEN DE ENTRENAMENTO POR SESIÓN APROXIMADO SEGÚN NIVELES",
-              "runs": [
-                {
-                  "text": "VOLUMEN DE ENTRENAMENTO POR SESIÓN APROXIMADO SEGÚN NIVELES",
-                  "bold": true
-                }
-              ],
-              "variant": "title"
-            },
             {
               "type": "table",
               "rows": [
@@ -19885,33 +19857,22 @@
               ]
             }
           ],
-          "summary": "VOLUMEN DE ENTRENAMENTO POR SESIÓN APROXIMADO SEGÚN NIVELES"
+          "summary": ""
         }
       ],
       "groups": [
         {
           "id": "zonas-de-entrenamiento",
-          "title": "ZONAS DE ENTRENAMIENTO",
+          "title": "Zonas de entrenamiento",
           "documents": [
             {
               "id": "zonas-de-entrenamiento-definicion-zonas-de-entrenamiento",
               "title": "Definición de las zonas de entrenamiento",
               "sourcePath": "content-import/Natacion/Bases del entrenamiento/ZONAS DE ENTRENAMIENTO/DEFINICIÓN ZONAS DE ENTRENAMIENTO.docx",
               "categoryPath": [
-                "ZONAS DE ENTRENAMIENTO"
+                "Zonas de entrenamiento"
               ],
               "blocks": [
-                {
-                  "type": "paragraph",
-                  "text": "ZONAS DE ENTRENAMIENTO",
-                  "runs": [
-                    {
-                      "text": "ZONAS DE ENTRENAMIENTO",
-                      "bold": true
-                    }
-                  ],
-                  "variant": "title"
-                },
                 {
                   "type": "paragraph",
                   "text": "Aeróbico Suave (AER)",
@@ -19921,7 +19882,8 @@
                       "bold": true,
                       "color": "#0070C0"
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -19941,7 +19903,8 @@
                       "bold": true,
                       "color": "#0070C0"
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -19981,14 +19944,15 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "Aeróbico Medio AEM (ZONA 2) ",
+                  "text": "Aeróbico Medio AEM (ZONA 2)",
                   "runs": [
                     {
                       "text": "Aeróbico Medio AEM (ZONA 2) ",
                       "bold": true,
                       "color": "#92D050"
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -20035,7 +19999,8 @@
                       "bold": true,
                       "color": "#F79646"
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -20126,14 +20091,15 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "Anaeróbico Láctico (ZONA 4)    ",
+                  "text": "Anaeróbico Láctico (ZONA 4)",
                   "runs": [
                     {
                       "text": "Anaeróbico Láctico (ZONA 4)    ",
                       "bold": true,
                       "color": "#C00000"
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -20235,7 +20201,8 @@
                       "bold": true,
                       "color": "#EE0000"
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -20316,20 +20283,9 @@
               "title": "Cuadro de zonas de entrenamiento",
               "sourcePath": "content-import/Natacion/Bases del entrenamiento/ZONAS DE ENTRENAMIENTO/TABLA  ZONAS ENTRENAMIENTO.docx",
               "categoryPath": [
-                "ZONAS DE ENTRENAMIENTO"
+                "Zonas de entrenamiento"
               ],
               "blocks": [
-                {
-                  "type": "paragraph",
-                  "text": " CUADRO ZONAS DE ENTRENAMIENTO",
-                  "runs": [
-                    {
-                      "text": " CUADRO ZONAS DE ENTRENAMIENTO",
-                      "bold": true
-                    }
-                  ],
-                  "variant": "title"
-                },
                 {
                   "type": "table",
                   "rows": [
@@ -20734,37 +20690,16 @@
         },
         {
           "id": "glosario-basico-para-entrenamiento",
-          "title": "GLOSARIO BASICO  PARA ENTRENAMIENTO",
+          "title": "Glosario básico para el entrenamiento",
           "documents": [
             {
               "id": "glosario-basico-para-entrenamiento-glosario-terminos-de-natacion",
               "title": "Glosario de términos de natación",
               "sourcePath": "content-import/Natacion/Bases del entrenamiento/GLOSARIO BASICO  PARA ENTRENAMIENTO/GLOSARIO TÉRMINOS DE NATACIÓN.docx",
               "categoryPath": [
-                "GLOSARIO BASICO  PARA ENTRENAMIENTO"
+                "Glosario básico para el entrenamiento"
               ],
               "blocks": [
-                {
-                  "type": "paragraph",
-                  "text": "Glosario -",
-                  "runs": [
-                    {
-                      "text": "Glosario -",
-                      "bold": true
-                    }
-                  ],
-                  "variant": "title"
-                },
-                {
-                  "type": "paragraph",
-                  "text": "(Términos de Natación)",
-                  "runs": [
-                    {
-                      "text": "(Términos de Natación)",
-                      "bold": true
-                    }
-                  ]
-                },
                 {
                   "type": "paragraph",
                   "text": "AEL (aeróbico ligero / Zona 1) ",
@@ -20807,7 +20742,7 @@
                       "bold": true
                     }
                   ],
-                  "variant": "subheading"
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -20836,7 +20771,7 @@
                       "bold": true
                     }
                   ],
-                  "variant": "subheading"
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -20872,14 +20807,14 @@
                       "bold": true
                     }
                   ],
-                  "variant": "subheading"
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
-                  "text": " Nado suave después de realizar la parte principal de la sesión. El objetivo es eliminar el exceso de ácido láctico del cuerpo, reducir la frecuencia cardíaca y relajarse.",
+                  "text": "Nado suave después de realizar la parte principal de la sesión. El objetivo es eliminar el exceso de ácido láctico del cuerpo, reducir la frecuencia cardíaca y relajarse.",
                   "runs": [
                     {
-                      "text": " Nado suave después de realizar la parte principal de la sesión. El objetivo es eliminar el exceso de ácido láctico del cuerpo, reducir la frecuencia cardíaca y relajarse."
+                      "text": "Nado suave después de realizar la parte principal de la sesión. El objetivo es eliminar el exceso de ácido láctico del cuerpo, reducir la frecuencia cardíaca y relajarse."
                     }
                   ]
                 },
@@ -20904,14 +20839,15 @@
                       "text": "Drill (Ejercicio de Técnica)",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
-                  "text": " En Best Swim nos gusta trabajar este tipo de ejercicios principalmente en la parte del calentamiento de la sesión (warm up), y así mejorar tu nado y prepararte para para tu entrenamiento de la mejor forma ",
+                  "text": "En Best Swim nos gusta trabajar este tipo de ejercicios principalmente en la parte del calentamiento de la sesión (warm up), y así mejorar tu nado y prepararte para para tu entrenamiento de la mejor forma ",
                   "runs": [
                     {
-                      "text": " En "
+                      "text": "En "
                     },
                     {
                       "text": "Best Swim",
@@ -20955,7 +20891,8 @@
                       "text": "@ 1:30 (salida cada 1:30)",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -20968,32 +20905,34 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "/30 segundos de descanso  ",
+                  "text": "/30 segundos de descanso",
                   "runs": [
                     {
                       "text": "/30 segundos de descanso  ",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
-                  "text": " Significa que tienes 30 segundos de descanso antes de hacer la siguiente tarea",
+                  "text": "Significa que tienes 30 segundos de descanso antes de hacer la siguiente tarea",
                   "runs": [
                     {
-                      "text": " Significa que tienes 30 segundos de descanso antes de hacer la siguiente tarea"
+                      "text": "Significa que tienes 30 segundos de descanso antes de hacer la siguiente tarea"
                     }
                   ]
                 },
                 {
                   "type": "paragraph",
-                  "text": "/ descanso proporción 1-1 (1 trabajo: 1 descanso)  ",
+                  "text": "/ descanso proporción 1-1 (1 trabajo: 1 descanso)",
                   "runs": [
                     {
                       "text": "/ descanso proporción 1-1 (1 trabajo: 1 descanso)  ",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21012,7 +20951,8 @@
                       "text": "/ descanso proporción 1-2 (1 trabajo – 2 descanso)",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21031,7 +20971,8 @@
                       "text": "/ descanso proporción 1-3 (1 trabajo – 3 descanso)",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21050,14 +20991,15 @@
                       "text": "Piscina Corta de 25 Metros",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
-                  "text": " Una piscina que tiene 25 metros de largo",
+                  "text": "Una piscina que tiene 25 metros de largo",
                   "runs": [
                     {
-                      "text": " Una piscina que tiene 25 metros de largo"
+                      "text": "Una piscina que tiene 25 metros de largo"
                     }
                   ]
                 },
@@ -21069,14 +21011,15 @@
                       "text": "Piscina Larga de 50m",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
-                  "text": " Una piscina que tiene 50 metros de largo (Piscina Olímpica)",
+                  "text": "Una piscina que tiene 50 metros de largo (Piscina Olímpica)",
                   "runs": [
                     {
-                      "text": " Una piscina que tiene 50 metros de largo (Piscina Olímpica)"
+                      "text": "Una piscina que tiene 50 metros de largo (Piscina Olímpica)"
                     }
                   ]
                 },
@@ -21179,14 +21122,15 @@
                       "text": "Taper (Puesta a Punto / Afinamiento)",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
-                  "text": " Período de entrenamiento o sesiones diseñadas para producir el máximo rendimiento de un nadador antes de una competición",
+                  "text": "Período de entrenamiento o sesiones diseñadas para producir el máximo rendimiento de un nadador antes de una competición",
                   "runs": [
                     {
-                      "text": " Período de entrenamiento o sesiones diseñadas para producir el máximo rendimiento de un nadador antes de una competición"
+                      "text": "Período de entrenamiento o sesiones diseñadas para producir el máximo rendimiento de un nadador antes de una competición"
                     }
                   ]
                 },
@@ -21241,7 +21185,8 @@
                       "text": "Nado Progresivo",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21269,7 +21214,8 @@
                       "text": "Nado regresivo",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21298,10 +21244,10 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": " - Ejemplo:  4x50m/15 (regresivo 1-4) significa que el primer 50m es el más rápido y el ultimo 50m es el más lento de todos",
+                  "text": "- Ejemplo:  4x50m/15 (regresivo 1-4) significa que el primer 50m es el más rápido y el ultimo 50m es el más lento de todos",
                   "runs": [
                     {
-                      "text": " - Ejemplo:  4x50m/15 (regresivo 1-4) significa que el primer 50m es el más rápido y el ultimo 50m es el más lento de todos"
+                      "text": "- Ejemplo:  4x50m/15 (regresivo 1-4) significa que el primer 50m es el más rápido y el ultimo 50m es el más lento de todos"
                     }
                   ]
                 },
@@ -21313,14 +21259,15 @@
                       "text": "VO2 Max",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
-                  "text": " Hace referencia al consumo máximo de oxígeno",
+                  "text": "Hace referencia al consumo máximo de oxígeno",
                   "runs": [
                     {
-                      "text": " Hace referencia al consumo máximo de oxígeno"
+                      "text": "Hace referencia al consumo máximo de oxígeno"
                     }
                   ]
                 },
@@ -21346,7 +21293,8 @@
                       "text": "DPS (distancia por brazada)",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21391,14 +21339,15 @@
                       "text": "SWOLF (golf acuático)",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
-                  "text": " La suma de las brazadas realizadas y el tiempo de nado. Se encuentra generalmente en todos los relojes inteligentes del mercado que te ayudan a medir estos parámetros.",
+                  "text": "La suma de las brazadas realizadas y el tiempo de nado. Se encuentra generalmente en todos los relojes inteligentes del mercado que te ayudan a medir estos parámetros.",
                   "runs": [
                     {
-                      "text": " La suma de las brazadas realizadas y el tiempo de nado. Se encuentra generalmente en todos los relojes inteligentes del mercado que te ayudan a medir estos parámetros."
+                      "text": "La suma de las brazadas realizadas y el tiempo de nado. Se encuentra generalmente en todos los relojes inteligentes del mercado que te ayudan a medir estos parámetros."
                     }
                   ]
                 },
@@ -21453,7 +21402,8 @@
                       "text": "Test (prueba en el agua)",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21476,7 +21426,8 @@
                       "text": "Test de 100m crol",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21495,7 +21446,8 @@
                       "text": "Test de 200m crol",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21522,7 +21474,8 @@
                       "text": "Test de 400m crol",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21543,7 +21496,7 @@
                 },
                 {
                   "type": "paragraph",
-                  "text": "Pruebas/Test específicos de rendimiento en piscina ",
+                  "text": "Pruebas/Test específicos de rendimiento en piscina",
                   "runs": [
                     {
                       "text": "Pruebas/Test específicos de rendimiento en piscina",
@@ -21552,7 +21505,8 @@
                     {
                       "text": " "
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21571,7 +21525,8 @@
                       "text": "Escala Borg (esfuerzo de 1 a 10)",
                       "bold": true
                     }
-                  ]
+                  ],
+                  "variant": "heading"
                 },
                 {
                   "type": "paragraph",
@@ -21600,27 +21555,16 @@
         },
         {
           "id": "volumen-de-entrenamiento",
-          "title": "VOLUMEN DE ENTRENAMIENTO",
+          "title": "Volumen de entrenamiento",
           "documents": [
             {
               "id": "volumen-de-entrenamiento-volumenes-sesiones",
               "title": "Volumen de entrenamiento por sesión según el nivel",
               "sourcePath": "content-import/Natacion/Bases del entrenamiento/VOLUMEN DE ENTRENAMIENTO/VOLUMENES SESIONES.docx",
               "categoryPath": [
-                "VOLUMEN DE ENTRENAMIENTO"
+                "Volumen de entrenamiento"
               ],
               "blocks": [
-                {
-                  "type": "paragraph",
-                  "text": "VOLUMEN DE ENTRENAMENTO POR SESIÓN APROXIMADO SEGÚN NIVELES",
-                  "runs": [
-                    {
-                      "text": "VOLUMEN DE ENTRENAMENTO POR SESIÓN APROXIMADO SEGÚN NIVELES",
-                      "bold": true
-                    }
-                  ],
-                  "variant": "title"
-                },
                 {
                   "type": "table",
                   "rows": [
@@ -21798,7 +21742,7 @@
                   ]
                 }
               ],
-              "summary": "VOLUMEN DE ENTRENAMENTO POR SESIÓN APROXIMADO SEGÚN NIVELES"
+              "summary": ""
             }
           ]
         }

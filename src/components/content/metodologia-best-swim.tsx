@@ -64,13 +64,13 @@ const copy: Record<Locale, Copy> = {
     advanced: "AVANZADO",
     phase: "FASE",
     phases: [
-      ["Respiración", "Exhalación · Relajación · Patrón bilateral de respiración correcto"],
-      ["Posición del cuerpo y batido de piernas", "Posición de la cabeza · Alineación del cuerpo · Batido eficiente de piernas"],
-      ["Rotación y recobro", "Rotación de cadera y hombros · Entrada correcta de la mano · Longitud de brazada"],
-      ["Agarre subacuático", "Modelo técnico de agarre del agua · Fuerza y cadencia · Eficiencia de nado con tus brazos"],
-      ["Coordinación", "«Timing» de la respiración · Brazo con brazo · Piernas con brazos · Batido de 2 o 6 tiempos por ciclo"],
-      ["Entrenamiento en el agua", "Sesiones · Ritmos por zonas · Condición física · Salidas, llegadas y virajes"],
-      ["Aguas abiertas y triatlón", "Avistamiento y navegación · Drafting · Giros de boya · Ritmos y gestión del esfuerzo"]
+      ["Respiración", "Exhalación, relajación, patrón bilateral de respiración correcto, etc."],
+      ["Posición/alineación del cuerpo y batido de piernas", "Posición de la cabeza, alineación y posición del cuerpo, batido eficiente de piernas."],
+      ["Rotación y recobro", "Rotación de cadera y hombros, entrada correcta de la mano, longitud de brazada, etc."],
+      ["Fase de agarre subacuática", "Modelo técnico de agarre correcto del agua, fuerza, cadencia y eficiencia de nado con tus brazos."],
+      ["Coordinación", "“Timing” de la respiración, coordinación entre ambos brazos, la coordinación de la acción de las piernas con los brazos, aprendizaje del batido de 2 o 6 tiempos por cada ciclo de brazada."],
+      ["Entrenamiento en el agua", "Sesiones de entrenamiento, ritmos de nado por zonas, mejora condición física en el agua, aprendizaje de fases acíclicas del nado (salidas, llegadas y virajes)."],
+      ["Habilidades para las aguas abiertas y el triatlón", "Ejercicios específicos de avistamiento y navegación en aguas abiertas, drafting en grupo, giros de boya, ritmos de nado y gestión de esfuerzo durante la prueba, etc."]
     ],
     groupTech: ["FASES 1–5", "Técnica del crol"],
     groupPerf: ["FASES 6–7", "Rendimiento en el agua"]
@@ -85,13 +85,13 @@ const copy: Record<Locale, Copy> = {
     advanced: "ADVANCED",
     phase: "PHASE",
     phases: [
-      ["Breathing", "Exhaling · Relaxation · Correct bilateral breathing pattern"],
-      ["Body position and kick", "Head position · Body alignment · Efficient kick"],
-      ["Rotation and recovery", "Hip and shoulder rotation · Correct hand entry · Stroke length"],
-      ["Underwater catch", "Technical model for catching the water · Strength and stroke rate · Efficient arm stroke"],
-      ["Coordination", "Breathing timing · Arm with arm · Legs with arms · 2- or 6-beat kick per cycle"],
-      ["Training in the water", "Sessions · Paces by zone · Fitness · Starts, finishes and turns"],
-      ["Open water and triathlon", "Sighting and navigation · Drafting · Buoy turns · Pacing and effort management"]
+      ["Breathing", "Exhaling, relaxation, a correct bilateral breathing pattern, etc."],
+      ["Body position/alignment and kick", "Head position, body alignment and position, an efficient kick."],
+      ["Rotation and recovery", "Hip and shoulder rotation, correct hand entry, stroke length, etc."],
+      ["Underwater catch phase", "A correct technical model for catching the water, strength, stroke rate and swimming efficiency with your arms."],
+      ["Coordination", "Breathing “timing”, coordination between both arms, coordinating the leg action with the arms, learning the 2- or 6-beat kick per stroke cycle."],
+      ["Training in the water", "Training sessions, swim paces by zone, improved fitness in the water, learning the acyclic phases of swimming (starts, finishes and turns)."],
+      ["Open water and triathlon skills", "Specific sighting and navigation drills for open water, group drafting, buoy turns, swim pacing and effort management during the race, etc."]
     ],
     groupTech: ["PHASES 1–5", "Freestyle technique"],
     groupPerf: ["PHASES 6–7", "Performance in the water"]
@@ -106,13 +106,13 @@ const copy: Record<Locale, Copy> = {
     advanced: "AVANÇADO",
     phase: "FASE",
     phases: [
-      ["Respiração", "Expiração · Relaxamento · Padrão de respiração bilateral correto"],
-      ["Posição do corpo e batimento de pernas", "Posição da cabeça · Alinhamento do corpo · Batimento de pernas eficiente"],
-      ["Rotação e recuperação", "Rotação da anca e dos ombros · Entrada correta da mão · Amplitude de braçada"],
-      ["Apoio subaquático", "Modelo técnico de apoio na água · Força e cadência · Eficiência de nado com os braços"],
-      ["Coordenação", "«Timing» da respiração · Braço com braço · Pernas com braços · Batimento de 2 ou 6 tempos por ciclo"],
-      ["Treino na água", "Sessões · Ritmos por zonas · Condição física · Partidas, chegadas e viragens"],
-      ["Águas abertas e triatlo", "Orientação e navegação · Drafting · Viragens nas boias · Ritmos e gestão do esforço"]
+      ["Respiração", "Expiração, relaxamento, padrão de respiração bilateral correto, etc."],
+      ["Posição/alinhamento do corpo e batimento de pernas", "Posição da cabeça, alinhamento e posição do corpo, batimento de pernas eficiente."],
+      ["Rotação e recuperação", "Rotação da anca e dos ombros, entrada correta da mão, amplitude de braçada, etc."],
+      ["Fase de apoio subaquática", "Modelo técnico de apoio correto na água, força, cadência e eficiência de nado com os teus braços."],
+      ["Coordenação", "“Timing” da respiração, coordenação entre ambos os braços, coordenação da ação das pernas com os braços, aprendizagem do batimento de 2 ou 6 tempos por cada ciclo de braçada."],
+      ["Treino na água", "Sessões de treino, ritmos de nado por zonas, melhoria da condição física na água, aprendizagem das fases acíclicas do nado (partidas, chegadas e viragens)."],
+      ["Competências para águas abertas e triatlo", "Exercícios específicos de orientação e navegação em águas abertas, drafting em grupo, viragens nas boias, ritmos de nado e gestão do esforço durante a prova, etc."]
     ],
     groupTech: ["FASES 1–5", "Técnica do crol"],
     groupPerf: ["FASES 6–7", "Rendimento na água"]

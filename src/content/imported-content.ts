@@ -4,7 +4,7 @@ import ptDictionary from "./i18n/pt.json";
 import { translatePlain, translateRunLines, type ContentDictionary } from "./content-i18n.mjs";
 import type { ContentBlock, ImportedChallenge, ImportedDocument, ImportedSection, RichRun } from "./types";
 import type { Locale } from "@/i18n/config";
-import { getSectionIntro } from "./section-copy";
+import { getSectionIntro, sectionsWithoutIntro } from "./section-copy";
 
 type ImportedContent = {
   natacionSections: ImportedSection[];
@@ -180,6 +180,11 @@ export function getNatacionSectionByHref(href: string, locale: Locale = "es") {
   // La presentación del apartado se escribe a mano (section-copy.ts) en los tres idiomas;
   // la del JSON es la que dejó el importador.
   const localized = localizeSection(section, locale);
+  // Bases del entrenamiento se presenta con el embudo de la metodología, justo debajo del
+  // título: un texto de introducción encima lo repetiría.
+  if (sectionsWithoutIntro.has(normalizedHref)) {
+    return { ...localized, description: "" };
+  }
   const intro = getSectionIntro(normalizedHref, locale);
   return intro ? { ...localized, description: intro } : localized;
 }

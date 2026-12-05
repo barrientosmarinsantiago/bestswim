@@ -137,7 +137,11 @@ export function canonicalizeZoneColors(runs) {
 
 const emptyStats = () => ({ headerTables: 0, healedRuns: 0, recoloredRuns: 0, phaseHeadings: 0, demotedSentences: 0 });
 
-export function normalizeBlocks(blocks, stats = emptyStats()) {
+// Secciones donde "Warm-Up", "Main set" o "Cool-Down" son términos del glosario y no fases de
+// una sesión: ahí no se aplica la regla de cabeceras de fase.
+const NO_PHASE_SECTIONS = new Set(["bases-del-entrenamiento"]);
+
+export function normalizeBlocks(blocks, stats = emptyStats(), { phases = true } = {}) {
   const heal = (runs) => {
     const healed = healZoneTokens(runs);
     if (healed !== runs) stats.healedRuns++;
@@ -166,7 +170,7 @@ export function normalizeBlocks(blocks, stats = emptyStats()) {
       continue;
     }
     const next = block.runs ? { ...block, runs: heal(block.runs) } : { ...block };
-    if (block.type === "paragraph") {
+    if (block.type === "paragraph" && phases) {
       const variant = phaseVariant(block);
       if (variant !== block.variant) {
         if (variant === "subheading") stats.phaseHeadings++;
@@ -186,16 +190,17 @@ export function normalizeBlocks(blocks, stats = emptyStats()) {
 export function normalizeContent(tree) {
   const stats = emptyStats();
 
-  function visit(node) {
-    if (Array.isArray(node)) return node.map(visit);
+  function visit(node, phases = true) {
+    if (Array.isArray(node)) return node.map((child) => visit(child, phases));
     if (!node || typeof node !== "object") return node;
 
+    const keepPhases = phases && !(typeof node.href === "string" && NO_PHASE_SECTIONS.has(node.id));
     const next = {};
     for (const [key, value] of Object.entries(node)) {
       if (key === "blocks" && Array.isArray(value)) {
-        next.blocks = normalizeBlocks(value, stats).map(visit);
+        next.blocks = normalizeBlocks(value, stats, { phases: keepPhases }).map((child) => visit(child, keepPhases));
       } else {
-        next[key] = visit(value);
+        next[key] = visit(value, keepPhases);
       }
     }
     return next;
