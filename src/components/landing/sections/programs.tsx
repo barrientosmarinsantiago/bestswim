@@ -1,144 +1,139 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BookOpen, ChevronRight, CirclePlay, Flame, Sailboat, Timer, Waves, type LucideIcon } from "lucide-react";
-import { localHref, RailIndicator, SectionHeading } from "@/components/landing/landing-shared";
+import { localHref, SectionHeading } from "@/components/landing/landing-shared";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-const stepIcons: Record<string, LucideIcon> = {
-  "/natacion/multimedia": CirclePlay,
-  "/natacion/tecnica": Waves,
-  "/natacion/entrenamiento": Timer,
-  "/natacion/aguas-abiertas-y-triatlon": Sailboat,
-  "/natacion/oposiciones": Flame,
-  "/natacion/bases-entrenamiento": BookOpen
+// Icono y color de cada paso (colores de la paleta de la web: cyan, azul, menta, lima, coral, oro).
+const stepStyle: Record<string, { icon: LucideIcon; color: string }> = {
+  "/natacion/multimedia": { icon: CirclePlay, color: "#18D8FF" },
+  "/natacion/tecnica": { icon: Waves, color: "#4F8CFF" },
+  "/natacion/entrenamiento": { icon: Timer, color: "#34D399" },
+  "/natacion/aguas-abiertas-y-triatlon": { icon: Sailboat, color: "#C7F94E" },
+  "/natacion/oposiciones": { icon: Flame, color: "#FF6B4A" },
+  "/natacion/bases-entrenamiento": { icon: BookOpen, color: "#FFC24B" }
 };
+const fallbackStyle = { icon: Waves, color: "#18D8FF" };
 
-// Los apartados de Natación como hoja de ruta horizontal: un paso por apartado, en el orden
-// en que se recomienda recorrerlos (el de programs.items). La línea une los nodos numerados
-// por arriba y la fila se recorre deslizando o con los puntos, como el carril de Desafíos.
+// Geometría del pipeline (viewBox 1200 x 260): una columna de 200 por paso, nodos alternando
+// arriba y abajo; el rótulo va por encima del nodo alto y por debajo del bajo, fuera del tubo.
+const VIEW_W = 1200;
+const VIEW_H = 260;
+const TOP_Y = 95;
+const BOTTOM_Y = 170;
+const nodeX = (index: number) => 100 + index * 200;
+const nodeY = (index: number) => (index % 2 === 0 ? TOP_Y : BOTTOM_Y);
+const pct = (value: number, total: number) => `${(value / total) * 100}%`;
+
+function segmentPath(index: number) {
+  const x1 = nodeX(index);
+  const y1 = nodeY(index);
+  const x2 = nodeX(index + 1);
+  const y2 = nodeY(index + 1);
+  return `M ${x1} ${y1} C ${x1 + 100} ${y1}, ${x2 - 100} ${y2}, ${x2} ${y2}`;
+}
+
+// Los apartados de Natación como pipeline: un paso por apartado, en el orden en que se
+// recomienda recorrerlos (el de programs.items), los seis a la vista sin deslizar. En
+// pantallas estrechas el tubo se oculta y quedan las tarjetas en rejilla, con su rótulo.
 export function Programs({ dictionary, locale }: { dictionary: Dictionary; locale: Locale }) {
   const { items, stepLabel, cta } = dictionary.programs;
-  const [activeStep, setActiveStep] = useState(0);
-  const railRef = useRef<HTMLOListElement | null>(null);
-  const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
-  // Mientras dura el desplazamiento de un clic en los puntos, el scroll no recalcula el
-  // paso activo: si no, el último tramo del recorrido marcaría el paso de al lado.
-  const lockUntil = useRef(0);
-
-  function selectStep(index: number) {
-    const next = (index + items.length) % items.length;
-    const rail = railRef.current;
-    const step = stepRefs.current[next];
-    setActiveStep(next);
-    lockUntil.current = Date.now() + 900;
-    if (rail && step) {
-      rail.scrollTo({ left: Math.max(0, step.offsetLeft - rail.offsetLeft - 4), behavior: "smooth" });
-    }
-  }
-
-  // El punto activo sigue al primer paso visible mientras se desliza a mano (los pasos se
-  // ajustan por su borde izquierdo); al llegar al final, el último.
-  useEffect(() => {
-    const rail = railRef.current;
-    if (!rail) {
-      return;
-    }
-
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        if (Date.now() < lockUntil.current) {
-          return;
-        }
-        if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4) {
-          setActiveStep(stepRefs.current.length - 1);
-          return;
-        }
-        const distanceOf = (step: HTMLLIElement | null) =>
-          step ? Math.abs(step.offsetLeft - rail.offsetLeft - rail.scrollLeft) : Infinity;
-        let nearest = 0;
-        stepRefs.current.forEach((step, index) => {
-          if (distanceOf(step) < distanceOf(stepRefs.current[nearest])) {
-            nearest = index;
-          }
-        });
-        setActiveStep(nearest);
-      });
-    };
-
-    rail.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      rail.removeEventListener("scroll", onScroll);
-    };
-  }, []);
+  const last = items.length - 1;
 
   return (
-    <section id="natacion" className="bg-[linear-gradient(180deg,#061327_0%,#0A2342_100%)] py-24 [content-visibility:auto] [contain-intrinsic-size:auto_900px]">
-      <div className="section-shell overflow-hidden">
+    <section id="natacion" className="bg-[linear-gradient(180deg,#061327_0%,#0A2342_100%)] py-16 sm:py-20 [content-visibility:auto] [contain-intrinsic-size:auto_800px]">
+      <div className="section-shell">
         <SectionHeading {...dictionary.programs} align="center" />
 
-        <div className="relative mt-12">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#071a33] to-transparent sm:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#09203d] to-transparent sm:w-16" />
+        <div className="relative mt-8 hidden lg:block" style={{ aspectRatio: `${VIEW_W} / ${VIEW_H}` }}>
+          <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="absolute inset-0 h-full w-full" aria-hidden>
+            <path
+              d={`M 0 ${nodeY(0)} H ${nodeX(0)}`}
+              stroke={(stepStyle[items[0]?.href] ?? fallbackStyle).color}
+              strokeWidth="16"
+              strokeLinecap="round"
+              fill="none"
+            />
+            {items.slice(0, last).map((program, index) => (
+              <g key={program.href}>
+                <path d={segmentPath(index)} stroke={(stepStyle[program.href] ?? fallbackStyle).color} strokeWidth="16" strokeLinecap="round" fill="none" />
+                <path d={segmentPath(index)} stroke="rgba(255,255,255,0.22)" strokeWidth="4" strokeLinecap="round" fill="none" />
+              </g>
+            ))}
+            <path
+              d={`M ${nodeX(last)} ${nodeY(last)} H ${VIEW_W}`}
+              stroke={(stepStyle[items[last]?.href] ?? fallbackStyle).color}
+              strokeWidth="16"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </svg>
 
-          <ol
-            ref={railRef}
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {items.map((program, index) => {
-              const Icon = stepIcons[program.href] ?? Waves;
-              const step = index + 1;
-              const isLast = index === items.length - 1;
+          {items.map((program, index) => {
+            const { icon: Icon, color } = stepStyle[program.href] ?? fallbackStyle;
+            const x = nodeX(index);
+            const y = nodeY(index);
+            const isTop = y === TOP_Y;
 
-              return (
-                <li
-                  key={program.href}
-                  ref={(node) => {
-                    stepRefs.current[index] = node;
-                  }}
-                  className="flex w-[280px] flex-none snap-start flex-col sm:w-[320px] lg:w-[340px]"
+            return (
+              <div key={program.href}>
+                <Link
+                  href={localHref(locale, program.href)}
+                  prefetch={false}
+                  aria-label={program.label}
+                  className="absolute grid h-[4.5rem] w-[4.5rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[5px] bg-swim-navy shadow-lift transition hover:scale-110"
+                  style={{ left: pct(x, VIEW_W), top: pct(y, VIEW_H), borderColor: color, color }}
                 >
-                  {/* Nodo y tramo de línea hasta el siguiente paso; -mr-5 cubre el hueco entre pasos. */}
-                  <div aria-hidden className="flex items-center">
-                    <span className="grid h-10 w-10 flex-none place-items-center rounded-full border border-swim-cyan/60 bg-swim-navy text-sm font-bold text-swim-cyan shadow-[0_0_24px_rgba(24,216,255,0.25)]">
-                      {step}
-                    </span>
-                    {isLast ? null : <span className="-mr-5 ml-3 h-px flex-1 bg-gradient-to-r from-swim-cyan/80 to-swim-cobalt/50" />}
-                  </div>
-
-                  <Link href={localHref(locale, program.href)} prefetch={false} className="group mt-5 flex flex-1">
-                    <article className="flex flex-1 flex-col rounded-lg border border-white/[0.12] bg-white/[0.06] p-6 text-swim-white shadow-lift transition hover:-translate-y-0.5 hover:border-swim-cyan/40 hover:bg-white/[0.09]">
-                      <div className="flex items-center gap-3">
-                        <span className="grid h-11 w-11 flex-none place-items-center rounded-md bg-swim-cyan/[0.16] text-swim-cyan">
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-swim-cyan">
-                          {stepLabel} {step}
-                        </span>
-                      </div>
-                      <h3 className="mt-4 text-xl font-semibold leading-snug">{program.title}</h3>
-                      <p className="mt-3 text-sm leading-6 text-swim-steel">{program.description}</p>
-                      {program.motto ? (
-                        <p className="mt-3 text-sm font-semibold italic leading-6 text-swim-aqua">{program.motto}</p>
-                      ) : null}
-                      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-swim-aqua">
-                        {cta}
-                        <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                      </span>
-                    </article>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-
-          <RailIndicator count={items.length} activeIndex={activeStep} onSelect={selectStep} label={stepLabel} />
+                  <Icon className="h-7 w-7" />
+                </Link>
+                <span
+                  className="absolute w-44 -translate-x-1/2 text-center text-lg font-semibold leading-tight"
+                  style={{
+                    left: pct(x, VIEW_W),
+                    color,
+                    ...(isTop ? { bottom: pct(VIEW_H - y + 46, VIEW_H) } : { top: pct(y + 46, VIEW_H) })
+                  }}
+                >
+                  {program.label}
+                </span>
+              </div>
+            );
+          })}
         </div>
+
+        <ol className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 lg:mt-6 lg:grid-cols-6">
+          {items.map((program, index) => {
+            const { icon: Icon, color } = stepStyle[program.href] ?? fallbackStyle;
+
+            return (
+              <li key={program.href} className="flex">
+                <Link
+                  href={localHref(locale, program.href)}
+                  prefetch={false}
+                  className="group relative flex flex-1 flex-col rounded-md border-y-4 bg-white/[0.06] px-4 pb-4 pt-8 text-swim-white transition hover:bg-white/[0.1]"
+                  style={{ borderColor: color }}
+                >
+                  <span
+                    className="absolute -top-5 left-1/2 grid h-10 w-10 -translate-x-1/2 place-items-center rounded-full border-[3px] bg-swim-navy text-sm font-bold"
+                    style={{ borderColor: color, color }}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex items-center justify-center gap-2 text-center text-xs font-semibold uppercase tracking-[0.16em]" style={{ color }}>
+                    <Icon className="h-4 w-4 lg:hidden" />
+                    {stepLabel} {index + 1}
+                  </span>
+                  <span className="mt-2 text-center text-lg font-semibold leading-snug lg:hidden">{program.label}</span>
+                  <p className="mt-2 text-sm leading-6 text-swim-steel">{program.summary}</p>
+                  <span className="mt-auto inline-flex items-center justify-center gap-1 pt-3 text-sm font-semibold" style={{ color }}>
+                    {cta}
+                    <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

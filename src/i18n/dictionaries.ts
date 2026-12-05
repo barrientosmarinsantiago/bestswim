@@ -100,6 +100,8 @@ const baseDictionaries = {
       items: [
         {
           title: "Multimedia (ejercicios de técnica para el estilo crol)",
+          label: "Multimedia",
+          summary: "Vídeos de técnica de crol para aprender y corregir paso a paso.",
           description:
             "Ejercicios de técnica (drills) creados para ayudarte y guiarte en el aprendizaje o para mejorar tu técnica en el agua paso a paso, de manera progresiva, hasta alcanzar tus objetivos.",
           motto: "",
@@ -107,6 +109,8 @@ const baseDictionaries = {
         },
         {
           title: "Aprender a nadar (técnica y aprendizaje)",
+          label: "Aprender a nadar",
+          summary: "Respiración, posición, patada y deslizamiento para disfrutar en el agua.",
           description:
             "Esta sección es perfecta para ti si quieres aprender a nadar y a disfrutar de la natación: sesiones con ejercicios básicos de técnica y multimedia creados para ti. La respiración, la posición y alineación del cuerpo, la patada y la rotación, junto con la sensación de agarrar bien el agua y deslizarte, son las áreas de tu aprendizaje que te van a permitir ser un gran nadador y disfrutar mucho en el agua.",
           motto: "¡¡El mejor nadador no es el que más rápido nada, sino el que más disfruta en el agua!!",
@@ -114,6 +118,8 @@ const baseDictionaries = {
         },
         {
           title: "Sesiones de entrenamiento en piscina",
+          label: "Sesiones en piscina",
+          summary: "Sesiones creadas por tu entrenador para llegar a tu siguiente nivel.",
           description:
             "Sesiones de entrenamiento en piscina creadas a partir de mi experiencia como entrenador y nadador para que puedas mejorar y llegar a tu siguiente nivel.",
           motto: "¡¡Si quieres llegar a tu siguiente nivel, prueba nuevos caminos y sal de tu zona de confort!!",
@@ -121,6 +127,8 @@ const baseDictionaries = {
         },
         {
           title: "Aguas abiertas y triatlón",
+          label: "Aguas abiertas y triatlón",
+          summary: "Orientación, nado en grupo y técnica para el mar, el lago o el pantano.",
           description:
             "Todos sabemos que el mar, un lago o un pantano son lugares desconocidos y diferentes a una piscina, pero ¿cuántos estamos preparados para afrontarlos? Yo te voy a guiar en el aprendizaje para desarrollar la técnica y las habilidades específicas que necesitas: entender lo que ocurre a tu alrededor, orientarte y nadar en grupo, para que, cuando llegue el momento, estés preparado.",
           motto: "¡¡Ánimo y disfruta!!",
@@ -128,6 +136,8 @@ const baseDictionaries = {
         },
         {
           title: "Oposiciones a bombero",
+          label: "Oposiciones a bombero",
+          summary: "Entrena la prueba de natación para conseguir tu plaza.",
           description:
             "Llevas meses con el temario y la prueba de natación no debería ser la que decida tu plaza. Con mi experiencia, después de entrenar a numerosos opositores a bombero en Madrid, puedo ayudarte a conseguir tu sueño.",
           motto: "",
@@ -135,6 +145,8 @@ const baseDictionaries = {
         },
         {
           title: "Bases del entrenamiento",
+          label: "Bases del entrenamiento",
+          summary: "Zonas, conceptos y claves para entender cada sesión.",
           description:
             "Conocimientos básicos para que puedas entender e interpretar mejor las sesiones y los conceptos del entrenamiento en tu proceso de aprendizaje y mejora de tu natación.",
           motto: "¡¡A veces los pequeños detalles son los que más nos ayudan!!",
@@ -447,6 +459,8 @@ const baseDictionaries = {
       items: [
         {
           title: "Multimedia (freestyle technique drills)",
+          label: "Multimedia",
+          summary: "Freestyle technique videos to learn and correct step by step.",
           description:
             "Technique drills created to help and guide you as you learn, or to improve your technique in the water step by step, progressively, until you reach your goals.",
           motto: "",
@@ -454,6 +468,8 @@ const baseDictionaries = {
         },
         {
           title: "Learn to swim (technique and learning)",
+          label: "Learn to swim",
+          summary: "Breathing, body position, kick and glide so you enjoy the water.",
           description:
             "This section is perfect for you if you want to learn to swim and enjoy swimming: sessions with basic technique drills and videos created for you. Breathing, body position and alignment, kick and rotation, together with the feeling of catching the water properly and gliding, are the areas of your learning that will let you become a great swimmer and really enjoy the water.",
           motto: "The best swimmer isn't the fastest one, but the one who enjoys the water the most!",
@@ -461,6 +477,8 @@ const baseDictionaries = {
         },
         {
           title: "Pool training sessions",
+          label: "Pool sessions",
+          summary: "Sessions created by your coach to reach your next level.",
           description:
             "Pool training sessions created from my experience as a coach and swimmer so you can improve and reach your next level.",
           motto: "If you want to reach your next level, try new paths and step out of your comfort zone!",
@@ -468,6 +486,8 @@ const baseDictionaries = {
         },
         {
           title: "Open water and triathlon",
+          label: "Open water and triathlon",
+          summary: "Sighting, pack swimming and technique for the sea, lakes and reservoirs.",
           description:
             "We all know the sea, a lake or a reservoir are unfamiliar places, very different from a pool, but how many of us are ready to face them? I'll guide you as you learn the technique and specific skills you need: understanding what's happening around you, sighting and swimming in a pack, so that when the moment comes, you're ready.",
           motto: "Go for it and enjoy!",
@@ -475,6 +495,8 @@ const baseDictionaries = {
         },
         {
           title: "Firefighter exams",
+          label: "Firefighter exams",
+          summary: "Train for the swimming test and earn your place.",
           description:
             "You've spent months on the syllabus, and the swimming test shouldn't be what decides your place. With my experience, after training many firefighter candidates in Madrid, I can help you achieve your dream.",
           motto: "",
@@ -482,6 +504,8 @@ const baseDictionaries = {
         },
         {
           title: "Training foundations",
+          label: "Training foundations",
+          summary: "Zones, concepts and keys to understand every session.",
           description:
             "Basic knowledge so you can better understand and interpret the sessions and the key training concepts as you learn and improve your swimming.",
           motto: "Sometimes the small details are what help us most!",
@@ -780,6 +804,8 @@ export const dictionaries = {
       items: [
         {
           title: "Multimédia (exercícios de técnica para o estilo crol)",
+          label: "Multimédia",
+          summary: "Vídeos de técnica de crol para aprender e corrigir passo a passo.",
           description:
             "Exercícios de técnica (drills) criados para te ajudar e guiar na aprendizagem ou para melhorares a tua técnica na água passo a passo, de forma progressiva, até alcançares os teus objetivos.",
           motto: "",
@@ -787,6 +813,8 @@ export const dictionaries = {
         },
         {
           title: "Aprender a nadar (técnica e aprendizagem)",
+          label: "Aprender a nadar",
+          summary: "Respiração, posição, pernada e deslize para desfrutares na água.",
           description:
             "Esta secção é perfeita para ti se queres aprender a nadar e desfrutar da natação: sessões com exercícios básicos de técnica e vídeos criados para ti. A respiração, a posição e o alinhamento do corpo, a pernada e a rotação, juntamente com a sensação de agarrar bem a água e de deslizar, são as áreas da tua aprendizagem que te vão permitir ser um grande nadador e desfrutar muito na água.",
           motto: "O melhor nadador não é o que nada mais depressa, mas o que mais desfruta da água!",
@@ -794,6 +822,8 @@ export const dictionaries = {
         },
         {
           title: "Sessões de treino em piscina",
+          label: "Sessões em piscina",
+          summary: "Sessões criadas pelo teu treinador para chegares ao próximo nível.",
           description:
             "Sessões de treino em piscina criadas a partir da minha experiência como treinador e nadador para que possas melhorar e chegar ao teu próximo nível.",
           motto: "Se queres chegar ao teu próximo nível, experimenta novos caminhos e sai da tua zona de conforto!",
@@ -801,6 +831,8 @@ export const dictionaries = {
         },
         {
           title: "Águas abertas e triatlo",
+          label: "Águas abertas e triatlo",
+          summary: "Orientação, nado em grupo e técnica para o mar, lagos e albufeiras.",
           description:
             "Todos sabemos que o mar, um lago ou uma albufeira são lugares desconhecidos e diferentes de uma piscina, mas quantos de nós estamos preparados para os enfrentar? Vou guiar-te na aprendizagem da técnica e das competências específicas de que precisas: entender o que se passa à tua volta, orientar-te e nadar em grupo, para que, quando chegar o momento, estejas preparado.",
           motto: "Força e desfruta!",
@@ -808,6 +840,8 @@ export const dictionaries = {
         },
         {
           title: "Concurso para bombeiro",
+          label: "Concurso para bombeiro",
+          summary: "Treina a prova de natação e conquista a tua vaga.",
           description:
             "Passaste meses com a matéria e a prova de natação não deveria ser a que decide a tua vaga. Com a minha experiência, depois de treinar muitos candidatos a bombeiro em Madrid, posso ajudar-te a realizar o teu sonho.",
           motto: "",
@@ -815,6 +849,8 @@ export const dictionaries = {
         },
         {
           title: "Bases do treino",
+          label: "Bases do treino",
+          summary: "Zonas, conceitos e chaves para entender cada sessão.",
           description:
             "Conhecimentos básicos para que possas entender e interpretar melhor as sessões e os conceitos do treino no teu processo de aprendizagem e de melhoria da tua natação.",
           motto: "Às vezes são os pequenos detalhes que mais nos ajudam!",
