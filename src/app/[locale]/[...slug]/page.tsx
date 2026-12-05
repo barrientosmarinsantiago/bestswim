@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, Waves } from "lucide-react";
 import { PlaceholderSearchPage } from "@/components/content/placeholder-search-page";
+import { MetodologiaBestSwim } from "@/components/content/metodologia-best-swim";
 import { MultimediaPage } from "@/components/content/multimedia-page";
 import { ChallengePage, TrainingSectionPage } from "@/components/content/rich-content";
 import { LegalPage } from "@/components/legal/legal-page";
@@ -177,6 +178,7 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
         locale={locale}
         watermark={watermarkSrc}
         accessLevel={accessLevel}
+        afterIntro={trainingSection.href === "/natacion/bases-entrenamiento" ? <MetodologiaBestSwim locale={locale} /> : undefined}
       />
     );
   }

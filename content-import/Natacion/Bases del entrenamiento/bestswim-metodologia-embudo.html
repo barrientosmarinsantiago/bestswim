@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodología Best Swim · Embudo de fases del crol</title>
+<!-- Fuentes (opcional: si la web ya carga sus propias fuentes, puedes quitar estas dos líneas) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Solo para esta página de vista previa */
+  body { margin: 0; background: #020A18; }
+</style>
+</head>
+<body>
+
+<!-- ================= INICIO COMPONENTE BEST SWIM · METODOLOGÍA (EMBUDO) ================= -->
+<style>
+  .bsf {
+    --bsf-bg: #020A18;
+    --bsf-card: #0A1830;
+    --bsf-border: #1A2E50;
+    --bsf-text: #F2F7FF;
+    --bsf-muted: #B4C3DA;
+    --bsf-line: #4F6E9E;
+    --bsf-ink: #020A18;
+    --bsf-ink-soft: #0B2236;
+    --bsf-font-head: 'Space Grotesk', system-ui, sans-serif;
+    --bsf-font-body: 'Inter', system-ui, sans-serif;
+    background: var(--bsf-bg);
+    color: var(--bsf-text);
+    font-family: var(--bsf-font-body);
+    padding: clamp(40px, 6vw, 64px) clamp(16px, 4vw, 40px);
+    box-sizing: border-box;
+  }
+  .bsf *, .bsf *::before, .bsf *::after { box-sizing: border-box; }
+  .bsf__inner { max-width: 1152px; margin: 0 auto; }
+
+  /* Cabecera */
+  .bsf__head { text-align: center; max-width: 760px; margin: 0 auto 32px; }
+  .bsf__eyebrow { margin: 0 0 12px; font-family: var(--bsf-font-head); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #7EF2E0; }
+  .bsf__title { margin: 0 0 16px; font-family: var(--bsf-font-head); font-size: clamp(34px, 5vw, 52px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: var(--bsf-text); }
+  .bsf__lead { margin: 0; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.55; color: var(--bsf-muted); }
+
+  /* Barra de entrada: sesiones de la web */
+  .bsf__source { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 960px; margin: 0 auto; padding: 16px 24px; background: var(--bsf-card); border: 1px solid var(--bsf-border); border-radius: 16px; font-size: 16px; line-height: 22px; color: var(--bsf-muted); }
+  .bsf__source b { color: var(--bsf-text); font-weight: 600; }
+  .bsf__source svg { flex: none; width: 32px; height: 32px; }
+  .bsf__feed { display: flex; justify-content: center; gap: 40%; height: 48px; }
+  .bsf__feed span { position: relative; width: 2px; background: var(--bsf-line); }
+  .bsf__feed span::after { content: ""; position: absolute; left: -4px; bottom: 0; border: 5px solid transparent; border-top: 7px solid var(--bsf-line); border-bottom: 0; }
+
+  /* Embudo */
+  .bsf__funnel { position: relative; }
+  .bsf__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .bsf__step { display: flex; justify-content: center; width: var(--w); min-height: 96px; padding: 12px 62px; background: var(--c); color: var(--bsf-ink); clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 38px 100%); }
+  .bsf__step--block { min-height: 88px; padding-inline: 24px; clip-path: none; }
+  .bsf__step--last { border-radius: 0 0 16px 16px; }
+  .bsf__content { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 520px; }
+  .bsf__content svg { flex: none; width: 40px; height: 40px; }
+  .bsf__name { margin: 0; font-family: var(--bsf-font-head); font-size: 20px; line-height: 24px; font-weight: 700; }
+  .bsf__num { margin-right: 10px; font-size: 13px; letter-spacing: .12em; font-weight: 600; }
+  .bsf__aspects { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--bsf-ink-soft); }
+
+  /* Flecha lateral básico → avanzado */
+  .bsf__depth { position: absolute; left: 0; top: 0; bottom: 0; width: 80px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--bsf-font-head); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .14em; color: #9FB2CE; }
+  .bsf__depth-line { position: relative; flex: 1; width: 2px; background: var(--bsf-line); margin-bottom: 4px; }
+  .bsf__depth-line::after { content: ""; position: absolute; left: -4px; bottom: -4px; border: 5px solid transparent; border-top: 7px solid var(--bsf-line); border-bottom: 0; }
+
+  /* Etiquetas de grupo */
+  .bsf__group { position: absolute; right: 0; width: 216px; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--bsf-text); }
+  .bsf__group small { display: block; margin-bottom: 4px; font-family: var(--bsf-font-head); font-size: 12px; line-height: 16px; letter-spacing: .14em; color: var(--gc); }
+  .bsf__group--tech { top: 424px; --gc: #6FA6FF; }
+  .bsf__group--perf { top: 562px; --gc: #8F86FF; }
+
+  @media (max-width: 1199px) {
+    .bsf__group { display: none; }
+  }
+  @media (max-width: 999px) {
+    .bsf__depth, .bsf__feed { display: none; }
+    .bsf__source { margin-bottom: 16px; }
+    .bsf__list { gap: 8px; }
+    .bsf__step, .bsf__step--block { width: 100%; min-height: 0; padding: 16px 20px; clip-path: none; border-radius: 14px; }
+    .bsf__content { max-width: none; align-items: flex-start; }
+    .bsf__content svg { width: 32px; height: 32px; }
+  }
+</style>
+
+<section class="bsf" aria-labelledby="bsf-title">
+  <div class="bsf__inner">
+    <header class="bsf__head">
+      <p class="bsf__eyebrow">Fases del aprendizaje · Estilo crol</p>
+      <h2 class="bsf__title" id="bsf-title">Metodología Best Swim</h2>
+      <p class="bsf__lead">Empiezas por los aspectos técnicos más básicos y avanzas hasta los más avanzados, en un proceso totalmente estructurado para completar cada fase del crol de forma ordenada y progresiva.</p>
+    </header>
+
+    <div class="bsf__source">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#7EF2E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M10 7l5 3-5 3z"/></svg>
+      <span><b>Sesiones con ejercicios y multimedia</b> para aprender, mejorar y potenciar todas las zonas de tu nado</span>
+    </div>
+    <div class="bsf__feed" aria-hidden="true"><span></span><span></span></div>
+
+    <div class="bsf__funnel">
+      <div class="bsf__depth" aria-hidden="true"><span>BÁSICO</span><span class="bsf__depth-line"></span><span>AVANZADO</span></div>
+
+      <ol class="bsf__list">
+        <li class="bsf__step" style="--c:#7EF2E0; --w:83.33%">
+          <div class="bsf__content">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#020A18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+            <div><h3 class="bsf__name"><span class="bsf__num">FASE 01</span>Respiración</h3><p class="bsf__aspects">Exhalación · Relajación · Patrón bilateral de respiración correcto</p></div>
+          </div>
+        </li>
+        <li class="bsf__step" style="--c:#5EE3EC; --w:76.39%">
+          <div class="bsf__content">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#020A18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+            <div><h3 class="bsf__name"><span class="bsf__num">FASE 02</span>Posición del cuerpo y batido de piernas</h3><p class="bsf__aspects">Posición de la cabeza · Alineación del cuerpo · Batido eficiente de piernas</p></div>
+          </div>
+        </li>
+        <li class="bsf__step" style="--c:#4FD0F7; --w:69.44%">
+          <div class="bsf__content">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#020A18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            <div><h3 class="bsf__name"><span class="bsf__num">FASE 03</span>Rotación y recobro</h3><p class="bsf__aspects">Rotación de cadera y hombros · Entrada correcta de la mano · Longitud de brazada</p></div>
+          </div>
+        </li>
+        <li class="bsf__step" style="--c:#5CB8FF; --w:62.5%">
+          <div class="bsf__content">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#020A18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+            <div><h3 class="bsf__name"><span class="bsf__num">FASE 04</span>Agarre subacuático</h3><p class="bsf__aspects">Modelo técnico de agarre del agua · Fuerza y cadencia · Eficiencia de nado con tus brazos</p></div>
+          </div>
+        </li>
+        <li class="bsf__step" style="--c:#6FA6FF; --w:55.56%">
+          <div class="bsf__content">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#020A18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>
+            <div><h3 class="bsf__name"><span class="bsf__num">FASE 05</span>Coordinación</h3><p class="bsf__aspects">«Timing» de la respiración · Brazo con brazo · Piernas con brazos · Batido de 2 o 6 tiempos por ciclo</p></div>
+          </div>
+        </li>
+        <li class="bsf__step bsf__step--block" style="--c:#7E95FF; --w:48.96%">
+          <div class="bsf__content">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#020A18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <div><h3 class="bsf__name"><span class="bsf__num">FASE 06</span>Entrenamiento en el agua</h3><p class="bsf__aspects">Sesiones · Ritmos por zonas · Condición física · Salidas, llegadas y virajes</p></div>
+          </div>
+        </li>
+        <li class="bsf__step bsf__step--block bsf__step--last" style="--c:#8F86FF; --w:48.96%">
+          <div class="bsf__content">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#020A18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg>
+            <div><h3 class="bsf__name"><span class="bsf__num">FASE 07</span>Aguas abiertas y triatlón</h3><p class="bsf__aspects">Avistamiento y navegación · Drafting · Giros de boya · Ritmos y gestión del esfuerzo</p></div>
+          </div>
+        </li>
+      </ol>
+
+      <p class="bsf__group bsf__group--tech" aria-hidden="true"><small>FASES 1–5</small>Técnica del crol</p>
+      <p class="bsf__group bsf__group--perf" aria-hidden="true"><small>FASES 6–7</small>Rendimiento en el agua</p>
+    </div>
+  </div>
+</section>
+<!-- ================= FIN COMPONENTE BEST SWIM · METODOLOGÍA (EMBUDO) ================= -->
+
+</body>
+</html>

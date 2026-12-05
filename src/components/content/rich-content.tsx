@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowLeft, Clock, FileText, Search, Waves } from "lucide-react";
 import {
   getContentAccessLimit,
@@ -643,12 +643,15 @@ export function TrainingSectionPage({
   section,
   locale,
   watermark,
-  accessLevel
+  accessLevel,
+  afterIntro
 }: {
   section: ImportedSection;
   locale: Locale;
   watermark: string;
   accessLevel: ContentAccessLevel;
+  /** Bloque que va justo debajo de la presentación del apartado (p. ej. la metodología en Bases). */
+  afterIntro?: ReactNode;
 }) {
   const [query, setQuery] = useState("");
   const labels = contentLabels[locale];
@@ -781,6 +784,8 @@ export function TrainingSectionPage({
             </label>
           ) : null}
         </section>
+
+        {afterIntro ? <div className="mb-10">{afterIntro}</div> : null}
 
         <div className="mb-8">
           <ZoneLegend locale={locale} />

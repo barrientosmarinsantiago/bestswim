@@ -1,0 +1,83 @@
+/* Metodología Best Swim (embudo de fases del crol). Copiado de
+   content-import/Natacion/Bases del entrenamiento/bestswim-metodologia-embudo.html
+   (entre INICIO COMPONENTE y FIN COMPONENTE) con las clases bsf intactas. Cambios:
+   - fuentes: las de la web (la pila de sistema de Tailwind), sin Google Fonts;
+   - fuera de la regla global de texto justificado (globals.css): en las fases los
+     títulos y aspectos son cortos y, justificados, abren huecos enormes en móvil
+     ("FASE 03 Rotación      y"). Se alinea como en el original: cabecera centrada y
+     fases a la izquierda. */
+.bsf p,
+.bsf li {
+  text-align: left;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+.bsf {
+  --bsf-bg: #020A18;
+  --bsf-card: #0A1830;
+  --bsf-border: #1A2E50;
+  --bsf-text: #F2F7FF;
+  --bsf-muted: #B4C3DA;
+  --bsf-line: #4F6E9E;
+  --bsf-ink: #020A18;
+  --bsf-ink-soft: #0B2236;
+  --bsf-font-head: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --bsf-font-body: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  background: var(--bsf-bg);
+  color: var(--bsf-text);
+  font-family: var(--bsf-font-body);
+  padding: clamp(40px, 6vw, 64px) clamp(16px, 4vw, 40px);
+  box-sizing: border-box;
+}
+.bsf *, .bsf *::before, .bsf *::after { box-sizing: border-box; }
+.bsf__inner { max-width: 1152px; margin: 0 auto; }
+
+/* Cabecera */
+.bsf__head { text-align: center; max-width: 760px; margin: 0 auto 32px; }
+.bsf__eyebrow { margin: 0 0 12px; font-family: var(--bsf-font-head); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #7EF2E0; }
+.bsf__title { margin: 0 0 16px; font-family: var(--bsf-font-head); font-size: clamp(34px, 5vw, 52px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: var(--bsf-text); }
+.bsf__lead { margin: 0; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.55; color: var(--bsf-muted); }
+.bsf__head .bsf__eyebrow, .bsf__head .bsf__lead { text-align: center; }
+
+/* Barra de entrada: sesiones de la web */
+.bsf__source { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 960px; margin: 0 auto; padding: 16px 24px; background: var(--bsf-card); border: 1px solid var(--bsf-border); border-radius: 16px; font-size: 16px; line-height: 22px; color: var(--bsf-muted); }
+.bsf__source b { color: var(--bsf-text); font-weight: 600; }
+.bsf__source svg { flex: none; width: 32px; height: 32px; }
+.bsf__feed { display: flex; justify-content: center; gap: 40%; height: 48px; }
+.bsf__feed span { position: relative; width: 2px; background: var(--bsf-line); }
+.bsf__feed span::after { content: ""; position: absolute; left: -4px; bottom: 0; border: 5px solid transparent; border-top: 7px solid var(--bsf-line); border-bottom: 0; }
+
+/* Embudo */
+.bsf__funnel { position: relative; }
+.bsf__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bsf__step { display: flex; justify-content: center; width: var(--w); min-height: 96px; padding: 12px 62px; background: var(--c); color: var(--bsf-ink); clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 38px 100%); }
+.bsf__step--block { min-height: 88px; padding-inline: 24px; clip-path: none; }
+.bsf__step--last { border-radius: 0 0 16px 16px; }
+.bsf__content { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 520px; }
+.bsf__content svg { flex: none; width: 40px; height: 40px; }
+.bsf__name { margin: 0; font-family: var(--bsf-font-head); font-size: 20px; line-height: 24px; font-weight: 700; }
+.bsf__num { margin-right: 10px; font-size: 13px; letter-spacing: .12em; font-weight: 600; }
+.bsf__aspects { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--bsf-ink-soft); }
+
+/* Flecha lateral básico → avanzado */
+.bsf__depth { position: absolute; left: 0; top: 0; bottom: 0; width: 80px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--bsf-font-head); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .14em; color: #9FB2CE; }
+.bsf__depth-line { position: relative; flex: 1; width: 2px; background: var(--bsf-line); margin-bottom: 4px; }
+.bsf__depth-line::after { content: ""; position: absolute; left: -4px; bottom: -4px; border: 5px solid transparent; border-top: 7px solid var(--bsf-line); border-bottom: 0; }
+
+/* Etiquetas de grupo */
+.bsf__group { position: absolute; right: 0; width: 216px; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--bsf-text); }
+.bsf__group small { display: block; margin-bottom: 4px; font-family: var(--bsf-font-head); font-size: 12px; line-height: 16px; letter-spacing: .14em; color: var(--gc); }
+.bsf__group--tech { top: 424px; --gc: #6FA6FF; }
+.bsf__group--perf { top: 562px; --gc: #8F86FF; }
+
+@media (max-width: 1199px) {
+  .bsf__group { display: none; }
+}
+@media (max-width: 999px) {
+  .bsf__depth, .bsf__feed { display: none; }
+  .bsf__source { margin-bottom: 16px; }
+  .bsf__list { gap: 8px; }
+  .bsf__step, .bsf__step--block { width: 100%; min-height: 0; padding: 16px 20px; clip-path: none; border-radius: 14px; }
+  .bsf__content { max-width: none; align-items: flex-start; }
+  .bsf__content svg { width: 32px; height: 32px; }
+}
