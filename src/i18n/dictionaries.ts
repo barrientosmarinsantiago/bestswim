@@ -162,19 +162,19 @@ const baseDictionaries = {
       items: [
         {
           title: "Alcatraz 7K",
-          level: "Principiante a avanzado",
+          level: "Principiante · Intermedio · Avanzado",
           distance: "7 km",
           goal: "Inspirado en la travesía de Alcatraz: 7 km repartidos en sesiones a tu nivel. Tu primer gran reto, para comprobar de lo que eres capaz.",
           image: "",
-          href: "/reto-alcatraz-7km-principiante"
+          href: "/reto-alcatraz-7km"
         },
         {
           title: "Triple Corona Extremadura",
-          level: "Principiante a avanzado",
+          level: "Principiante · Intermedio · Avanzado",
           distance: "3 etapas",
           goal: "Un homenaje a las tres travesías de aguas abiertas de Extremadura. Tres etapas para descubrir que nadar varios días seguidos también es cosa tuya.",
           image: "",
-          href: "/reto-triple-corona-principiante"
+          href: "/reto-triple-corona"
         },
         {
           title: "Estrecho de Gibraltar 14K",
@@ -182,15 +182,15 @@ const baseDictionaries = {
           distance: "14 km",
           goal: "14 km con el nombre de una travesía mítica. Para principiantes que quieren demostrarse que la constancia llega más lejos que el talento.",
           image: "",
-          href: "/reto-gibraltar-14km-principiante"
+          href: "/reto-gibraltar-14km"
         },
         {
           title: "Memorial Mike",
-          level: "Intermedio y avanzado",
-          distance: "28-42 km",
-          goal: "28 o 42 km en sesiones de 4 a 6 km. No es para todo el mundo, y está bien que sea así: es para quien ya nada con soltura y quiere saber hasta dónde llega.",
+          level: "Principiante · Intermedio · Avanzado",
+          distance: "12-42 km",
+          goal: "12, 28 o 42 km según tu nivel, en sesiones de 2 a 6 km. No es para todo el mundo, y está bien que sea así: es para quien quiere saber hasta dónde llega.",
           image: "",
-          href: "/reto-memorial-mike-28km-intermedio"
+          href: "/reto-memorial-mike"
         }
       ]
     },
@@ -521,19 +521,19 @@ const baseDictionaries = {
       items: [
         {
           title: "Alcatraz 7K",
-          level: "Beginner to advanced",
+          level: "Beginner · Intermediate · Advanced",
           distance: "7 km",
           goal: "Inspired by the Alcatraz crossing: 7 km spread over sessions at your level. Your first big challenge, to find out what you're capable of.",
           image: "",
-          href: "/reto-alcatraz-7km-principiante"
+          href: "/reto-alcatraz-7km"
         },
         {
           title: "Extremadura Triple Crown",
-          level: "Beginner to advanced",
+          level: "Beginner · Intermediate · Advanced",
           distance: "3 stages",
           goal: "A tribute to Extremadura's three open-water crossings. Three stages to discover that swimming several days in a row is something you can do too.",
           image: "",
-          href: "/reto-triple-corona-principiante"
+          href: "/reto-triple-corona"
         },
         {
           title: "Strait of Gibraltar 14K",
@@ -541,15 +541,15 @@ const baseDictionaries = {
           distance: "14 km",
           goal: "14 km named after a legendary crossing. For beginners who want to prove to themselves that consistency goes further than talent.",
           image: "",
-          href: "/reto-gibraltar-14km-principiante"
+          href: "/reto-gibraltar-14km"
         },
         {
           title: "Memorial Mike",
-          level: "Intermediate and advanced",
-          distance: "28-42 km",
-          goal: "28 or 42 km in 4 to 6 km sessions. It's not for everyone, and that's fine: it's for those who already swim comfortably and want to see how far they can go.",
+          level: "Beginner · Intermediate · Advanced",
+          distance: "12-42 km",
+          goal: "12, 28 or 42 km depending on your level, in 2 to 6 km sessions. It's not for everyone, and that's fine: it's for those who want to see how far they can go.",
           image: "",
-          href: "/reto-memorial-mike-28km-intermedio"
+          href: "/reto-memorial-mike"
         }
       ]
     },
@@ -866,19 +866,19 @@ export const dictionaries = {
       items: [
         {
           title: "Alcatraz 7K",
-          level: "Principiante a avançado",
+          level: "Principiante · Intermédio · Avançado",
           distance: "7 km",
           goal: "Inspirado na travessia de Alcatraz: 7 km repartidos em sessões ao teu nível. O teu primeiro grande desafio, para descobrires do que és capaz.",
           image: "",
-          href: "/reto-alcatraz-7km-principiante"
+          href: "/reto-alcatraz-7km"
         },
         {
           title: "Tríplice Coroa Extremadura",
-          level: "Principiante a avançado",
+          level: "Principiante · Intermédio · Avançado",
           distance: "3 etapas",
           goal: "Uma homenagem às três travessias de águas abertas da Extremadura. Três etapas para descobrires que nadar vários dias seguidos também é contigo.",
           image: "",
-          href: "/reto-triple-corona-principiante"
+          href: "/reto-triple-corona"
         },
         {
           title: "Estreito de Gibraltar 14K",
@@ -886,15 +886,15 @@ export const dictionaries = {
           distance: "14 km",
           goal: "14 km com o nome de uma travessia mítica. Para principiantes que querem provar a si mesmos que a constância vai mais longe do que o talento.",
           image: "",
-          href: "/reto-gibraltar-14km-principiante"
+          href: "/reto-gibraltar-14km"
         },
         {
           title: "Memorial Mike",
-          level: "Intermédio e avançado",
-          distance: "28-42 km",
-          goal: "28 ou 42 km em sessões de 4 a 6 km. Não é para toda a gente, e ainda bem: é para quem já nada com à-vontade e quer saber até onde chega.",
+          level: "Principiante · Intermédio · Avançado",
+          distance: "12-42 km",
+          goal: "12, 28 ou 42 km consoante o teu nível, em sessões de 2 a 6 km. Não é para toda a gente, e ainda bem: é para quem quer saber até onde chega.",
           image: "",
-          href: "/reto-memorial-mike-28km-intermedio"
+          href: "/reto-memorial-mike"
         }
       ]
     },

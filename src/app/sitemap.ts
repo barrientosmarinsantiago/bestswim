@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales, defaultLocale } from "@/i18n/config";
-import { importedChallenges, natacionSections } from "@/content/imported-content";
+import { challengeFamilyHrefs, natacionSections } from "@/content/imported-content";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bestswim.es";
 
@@ -31,8 +31,9 @@ const entries: Entry[] = [
     priority: 0.8,
     changeFrequency: "weekly" as const
   })),
-  ...importedChallenges.map((challenge) => ({
-    path: challenge.href,
+  // Una página por reto (con sus niveles); las de cada nivel redirigen a ella.
+  ...challengeFamilyHrefs.map((href) => ({
+    path: href,
     priority: 0.7,
     changeFrequency: "monthly" as const
   }))

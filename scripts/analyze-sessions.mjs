@@ -125,12 +125,54 @@ function techLoadOf(text) {
 
 const INTENSITY = { AEL: 1, AEM: 2, AEI: 3, VEL: 5, MIXTA: 3 };
 
+/**
+ * Bloque de competición (dic. 2026, carpeta SESIONES TAPER): 20 sesiones por nivel que el
+ * entrenador numera como una progresión hacia la prueba — ritmo de resistencia (1-7) →
+ * ritmo de competición con series rotas (8-13) → series simuladoras (14-17) → taper
+ * (18-20). No compiten por los slots del plan regular: se sirven juntas y en su orden,
+ * al final del plan (ver build-weekly-plan.mjs). Se reconocen por su grupo, no por el
+ * texto: "series rotas" o "ritmo de resistencia" podrían aparecer en otras sesiones.
+ */
+const BLOCK_METHODS = [
+  [/taper/i, "taper"],
+  [/simulador/i, "series-simuladoras"],
+  [/series\s+rotas/i, "series-rotas"],
+  [/ritmo\s+de\s+resist/i, "ritmo-resistencia"]
+];
+function competitionMethodOf(title) {
+  for (const [re, name] of BLOCK_METHODS) if (re.test(title)) return name;
+  return "ritmo-resistencia";
+}
+
 function classify(doc, group) {
   const text = flat(doc);
   const { zone, zones } = zoneOf(doc.title, text);
   // Test es lo que está en la carpeta de tests o se titula así, no lo que menciona un test
   // ("ritmo obtenido en tu test de 400m" aparece en casi todas las AEI).
   const isTest = /^test/i.test(doc.title) || /^test-de-rendimiento/.test(group.id);
+  const block = /^sesiones-taper/.test(group.id) ? "competicion" : null;
+  if (block) {
+    const method = competitionMethodOf(doc.title);
+    // Ritmo de prueba = AEI (lo dice cada MAIN SET); el taper mezcla AEL, AEM y AEI.
+    const blockZone = method === "taper" ? "MIXTA" : "AEI";
+    return {
+      id: doc.id,
+      groupId: group.id,
+      title: doc.title,
+      level: levelOf(group.id, text, doc.title),
+      zone: blockZone,
+      zones: method === "taper" ? ["AEL", "AEM", "AEI"] : ["AEI"],
+      method,
+      volumeM: volumeOf(text),
+      minutes: minutesOf(text),
+      intensity: INTENSITY[blockZone],
+      techLoad: techLoadOf(text),
+      techHeavy: techLoadOf(text) >= 4,
+      gear: gearOf(text),
+      isTest: false,
+      block
+    };
+  }
   const method = isTest ? "test" : methodOf(doc.title, text);
   const volume = volumeOf(text);
   const minutes = minutesOf(text);

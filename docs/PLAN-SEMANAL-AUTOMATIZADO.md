@@ -14,7 +14,8 @@ que a su vez produce `scripts/analyze-sessions.mjs` leyendo el contenido importa
                  src/content/i18n/{en,pt}.json  (títulos del plan en inglés y portugués)
 ```
 
-Horizonte: **12 semanas** (3 mesociclos) por nivel, 144 sesiones en total, sin huecos ni
+Horizonte: **12 semanas** (3 mesociclos) por nivel + **5 de bloque de competición** (ver más abajo),
+204 sesiones en total, sin huecos ni
 repeticiones. Las sesiones AEI de las tandas 4 y 5 entran en el plan desde la primera
 semana.
 
@@ -124,6 +125,37 @@ Aproximado: algunas sesiones del catálogo no declaran volumen y cuentan como 0.
 
 48 sesiones distintas por nivel, **0 huecos, 0 repeticiones**. El generador aborta con el
 `--sql` si aparece cualquiera de las dos cosas.
+
+## Bloque de competición (sesiones Taper, dic. 2026)
+
+Tras las 12 semanas, **5 semanas de bloque de competición** por nivel con las 20 sesiones de
+la carpeta `SESIONES TAPER`, en el orden del entrenador y a 4 por semana en los mismos días
+(lunes, miércoles, viernes, sábado):
+
+| Semana | Fase (etiqueta) | Sesiones |
+|---|---|---|
+| 13-16 | `competicion` | 1-7 ritmo de resistencia → 8-13 series rotas → 14-16 series simuladoras |
+| 17 | `taper` | 17 simuladora (nadadores de 1.500 m) + 18-20 taper, antes de la prueba |
+
+No compiten por los slots del plan regular (`analyze-sessions.mjs` las marca con
+`block: "competicion"` por su grupo y el generador las saca del pool), así que las 12
+semanas anteriores no cambian. Volumen por sesión: 1,4-2 km (principiante), 1,4-2,5 km
+(intermedio) y 1,8-2,6 km (avanzado), dentro de los topes de cada nivel. El horizonte del
+plan pasa a 17 semanas; el portal lo calcula solo (`getPlanHorizonWeeks`).
+
+Llevan además la etiqueta `bloque-competicion`. Para cargar o recargar solo el bloque sin
+tocar el resto del plan:
+
+```bash
+node scripts/build-weekly-plan.mjs --sql --block-only   # -> .dev-logs/plan-bloque-competicion.sql
+```
+
+```sql
+-- Deshacer solo el bloque
+delete from training_session_groups
+ where training_session_id in (select id from training_sessions where 'bloque-competicion' = any(tags));
+delete from training_sessions where 'bloque-competicion' = any(tags);
+```
 
 ## En el portal
 

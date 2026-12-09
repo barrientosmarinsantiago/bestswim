@@ -38,6 +38,9 @@ const SECTIONS = [
       "SESIONES DE ENTRENAMIENTO AEM",
       "SESIONES DE ENTRENAMIENTO AEI",
       "SESIONES COMBINADAS AEL-AEM-AEI",
+      // Dic. 2026: bloque de competición (ritmo de resistencia → series rotas → series
+      // simuladoras → taper), 20 sesiones por nivel en el orden del entrenador.
+      "SESIONES TAPER",
       "TEST DE RENDIMIENTO EN PISCINA"
     ]
   },

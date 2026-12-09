@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-12",
+  "generatedAt": "2026-12-09",
   "sessions": [
     {
       "id": "sesiones-zonas-de-entrenamiento-nivel-intermedio-avanzado-nado-fraccionado-aem-aei",
@@ -5745,6 +5745,1305 @@
         "tuba"
       ],
       "isTest": false
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-1-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 1 Método Ritmo De Resistencia",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2500,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 2,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-2-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 2 Método Ritmo De Resistencia",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2500,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 2,
+      "techHeavy": false,
+      "gear": [
+        "aletas",
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-3-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 3 Método Ritmo De Resistencia",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2600,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 2,
+      "techHeavy": false,
+      "gear": [
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-4-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 4 Método Ritmo De Resistencia",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2200,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-5-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 5 Método Ritmo De Resistencia",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2100,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 1,
+      "techHeavy": false,
+      "gear": [
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-6-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 6 Método Ritmo De Resistencia",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2000,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 4,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-7-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 7 Método Ritmo De Resistencia",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2200,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 4,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-8-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 8 Método Ritmo De Competición Series Rotas",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 2500,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 7,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-9-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 9 Método Ritmo De Competición Series Rotas",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 2300,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-10-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 10 Método Ritmo De Competición Series Rotas",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 2400,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-11-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 11 Método Ritmo De Competición Series Rotas",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 2000,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [
+        "aletas",
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-12-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 12 Método Ritmo De Competición Series Rotas",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1800,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 6,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-13-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 13 Método Ritmo De Competición Series Rotas",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1800,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 13,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-14-metodo-ritmo-de-competicion-series-simuladoras",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 14 Método Ritmo De Competición Series Simuladoras",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2300,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-15-metodo-ritmo-de-competicion-series-simuladoras",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 15 Método Ritmo De Competición Series Simuladoras",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2300,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 5,
+      "techHeavy": true,
+      "gear": [
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-16-metodo-ritmo-de-competicion-series-simuladoras",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 16 Método Ritmo De Competición Series Simuladoras",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2200,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [
+        "aletas",
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-17-metodo-ritmo-de-competicion-series-simuladoras-nadadores-1-500m",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 17 Método Ritmo De Competición Series Simuladoras Nadadores 1.500m",
+      "level": "avanzado",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2500,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 9,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-18-taper",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 18 Taper",
+      "level": "avanzado",
+      "zone": "MIXTA",
+      "zones": [
+        "AEL",
+        "AEM",
+        "AEI"
+      ],
+      "method": "taper",
+      "volumeM": 2300,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 10,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-19-taper",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 19 Taper",
+      "level": "avanzado",
+      "zone": "MIXTA",
+      "zones": [
+        "AEL",
+        "AEM",
+        "AEI"
+      ],
+      "method": "taper",
+      "volumeM": 2000,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 6,
+      "techHeavy": true,
+      "gear": [
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-avanzado-sesion-20-taper",
+      "groupId": "sesiones-taper-taper-nivel-avanzado",
+      "title": "Sesión 20 Taper",
+      "level": "avanzado",
+      "zone": "MIXTA",
+      "zones": [
+        "AEL",
+        "AEM",
+        "AEI"
+      ],
+      "method": "taper",
+      "volumeM": 2300,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 7,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-1-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 1 Método Ritmo De Resistencia",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2500,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 2,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-2-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 2 Método Ritmo De Resistencia",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2300,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 2,
+      "techHeavy": false,
+      "gear": [
+        "aletas",
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-3-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 3 Método Ritmo De Resistencia",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2300,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 2,
+      "techHeavy": false,
+      "gear": [
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-4-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 4 Método Ritmo De Resistencia",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1400,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-5-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 5 Método Ritmo De Resistencia",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1700,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 1,
+      "techHeavy": false,
+      "gear": [
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-6-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 6 Método Ritmo De Resistencia",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1800,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 4,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-7-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 7 Método Ritmo De Resistencia",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1700,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 4,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-8-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 8 Método Ritmo De Competición Series Rotas",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1900,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 7,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-9-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 9 Método Ritmo De Competición Series Rotas",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1800,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-10-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 10 Método Ritmo De Competición Series Rotas",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1900,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-11-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 11 Método Ritmo De Competición Series Rotas",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1800,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [
+        "aletas",
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-12-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 12 Método Ritmo De Competición Series Rotas",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1600,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 6,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-13-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 13 Método Ritmo De Competición Series Rotas",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1600,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 13,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-14-metodo-ritmo-de-competicion-series-simuladoras",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 14 Método Ritmo De Competición Series Simuladoras",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2300,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-15-metodo-ritmo-de-competicion-series-simuladoras",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 15 Método Ritmo De Competición Series Simuladoras",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2300,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 5,
+      "techHeavy": true,
+      "gear": [
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-16-metodo-ritmo-de-competicion-series-simuladoras",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 16 Método Ritmo De Competición Series Simuladoras",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2200,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [
+        "aletas",
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-17-metodo-ritmo-de-competicion-series-simuladoras-nadadores-1-500m",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 17 Método Ritmo De Competición Series Simuladoras Nadadores 1.500m",
+      "level": "intermedio",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2200,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 9,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-18-taper",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 18 Taper",
+      "level": "intermedio",
+      "zone": "MIXTA",
+      "zones": [
+        "AEL",
+        "AEM",
+        "AEI"
+      ],
+      "method": "taper",
+      "volumeM": 2000,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 10,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-19-taper",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 19 Taper",
+      "level": "intermedio",
+      "zone": "MIXTA",
+      "zones": [
+        "AEL",
+        "AEM",
+        "AEI"
+      ],
+      "method": "taper",
+      "volumeM": 1800,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 6,
+      "techHeavy": true,
+      "gear": [
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-intermedio-sesion-20-taper",
+      "groupId": "sesiones-taper-taper-nivel-intermedio",
+      "title": "Sesión 20 Taper",
+      "level": "intermedio",
+      "zone": "MIXTA",
+      "zones": [
+        "AEL",
+        "AEM",
+        "AEI"
+      ],
+      "method": "taper",
+      "volumeM": 2000,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 7,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-1-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 1 Método Ritmo De Resistencia",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 2000,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 2,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-2-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 2 Método Ritmo De Resistencia",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1900,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 2,
+      "techHeavy": false,
+      "gear": [
+        "aletas",
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-3-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 3 Método Ritmo De Resistencia",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1600,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 2,
+      "techHeavy": false,
+      "gear": [
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-4-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 4 Método Ritmo De Resistencia",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1400,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-5-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 5 Método Ritmo De Resistencia",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1400,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 1,
+      "techHeavy": false,
+      "gear": [
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-6-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 6 Método Ritmo De Resistencia",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1600,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 4,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-7-metodo-ritmo-de-resistencia",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 7 Método Ritmo De Resistencia",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "ritmo-resistencia",
+      "volumeM": 1600,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 4,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-8-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 8 Método Ritmo De Competición Series Rotas",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1900,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 7,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-9-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 9 Método Ritmo De Competición Series Rotas",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1800,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-10-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 10 Método Ritmo De Competición Series Rotas",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1900,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-11-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 11 Método Ritmo De Competición Series Rotas",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1600,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [
+        "aletas",
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-12-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 12 Método Ritmo De Competición Series Rotas",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1600,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 6,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-13-metodo-ritmo-de-competicion-series-rotas",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 13 Método Ritmo De Competición Series Rotas",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-rotas",
+      "volumeM": 1600,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 13,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-14-metodo-ritmo-de-competicion-series-simuladoras",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 14 Método Ritmo De Competición Series Simuladoras",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 1500,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-15-metodo-ritmo-de-competicion-series-simuladoras",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 15 Método Ritmo De Competición Series Simuladoras",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 1500,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 5,
+      "techHeavy": true,
+      "gear": [
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-16-metodo-ritmo-de-competicion-series-simuladoras",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 16 Método Ritmo De Competición Series Simuladoras",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2000,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 0,
+      "techHeavy": false,
+      "gear": [
+        "aletas",
+        "tabla",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-17-metodo-ritmo-de-competicion-series-simuladoras-nadadores-1-500m",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 17 Método Ritmo De Competición Series Simuladoras Nadadores 1.500m",
+      "level": "principiante",
+      "zone": "AEI",
+      "zones": [
+        "AEI"
+      ],
+      "method": "series-simuladoras",
+      "volumeM": 2000,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 9,
+      "techHeavy": true,
+      "gear": [
+        "aletas",
+        "pull",
+        "tuba"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-18-taper",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 18 Taper",
+      "level": "principiante",
+      "zone": "MIXTA",
+      "zones": [
+        "AEL",
+        "AEM",
+        "AEI"
+      ],
+      "method": "taper",
+      "volumeM": 1700,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 10,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-19-taper",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 19 Taper",
+      "level": "principiante",
+      "zone": "MIXTA",
+      "zones": [
+        "AEL",
+        "AEM",
+        "AEI"
+      ],
+      "method": "taper",
+      "volumeM": 1400,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 6,
+      "techHeavy": true,
+      "gear": [
+        "pull"
+      ],
+      "isTest": false,
+      "block": "competicion"
+    },
+    {
+      "id": "sesiones-taper-taper-nivel-principiante-sesion-20-taper",
+      "groupId": "sesiones-taper-taper-nivel-principiante",
+      "title": "Sesión 20 Taper",
+      "level": "principiante",
+      "zone": "MIXTA",
+      "zones": [
+        "AEL",
+        "AEM",
+        "AEI"
+      ],
+      "method": "taper",
+      "volumeM": 1900,
+      "minutes": null,
+      "intensity": 3,
+      "techLoad": 7,
+      "techHeavy": true,
+      "gear": [
+        "aletas"
+      ],
+      "isTest": false,
+      "block": "competicion"
     }
   ]
 }

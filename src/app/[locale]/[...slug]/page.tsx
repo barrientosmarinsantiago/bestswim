@@ -5,13 +5,19 @@ import { ArrowLeft, Waves } from "lucide-react";
 import { PlaceholderSearchPage } from "@/components/content/placeholder-search-page";
 import { MetodologiaBestSwim } from "@/components/content/metodologia-best-swim";
 import { MultimediaPage } from "@/components/content/multimedia-page";
-import { ChallengePage, TrainingSectionPage } from "@/components/content/rich-content";
+import { ChallengeFamilyPage, TrainingSectionPage } from "@/components/content/rich-content";
 import { LegalPage } from "@/components/legal/legal-page";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { sanitizeChallengeForLevel, sanitizeSectionForLevel } from "@/content/access";
-import type { ContentBlock } from "@/content/types";
-import { getAliasTarget, getChallengeByHref, getNatacionSectionByHref, watermarkSrc } from "@/content/imported-content";
+import {
+  getAliasTarget,
+  getChallengeFamilyByHref,
+  getChallengeFamilyRedirect,
+  getNatacionSectionByHref,
+  isChallengeLevelKey,
+  watermarkSrc
+} from "@/content/imported-content";
 import { getLegalPage } from "@/content/legal";
 import { getSectionIntro } from "@/content/section-copy";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -51,20 +57,12 @@ const sectionBlurb = {
   pt: (t: string, s: number, g: number) => `${t}: ${s} sessões de natação em ${g} blocos, com volume, zonas de intensidade e material para cada treino.`
 } satisfies Record<Locale, (title: string, sessions: number, groups: number) => string>;
 
-const challengeBlurb = {
-  es: (t: string, d: string, l: string, s: number) =>
-    [`${t}:`, d && `${d} en`, `${s} sesiones`, l && `· nivel ${l.toLowerCase()}`, "· plan de aguas abiertas con ritmos, descansos y progresión."]
-      .filter(Boolean)
-      .join(" "),
-  en: (t: string, d: string, l: string, s: number) =>
-    [`${t}:`, d && `${d} over`, `${s} sessions`, l && `· ${l.toLowerCase()} level`, "· open-water plan with paces, rests and progression."]
-      .filter(Boolean)
-      .join(" "),
-  pt: (t: string, d: string, l: string, s: number) =>
-    [`${t}:`, d && `${d} em`, `${s} sessões`, l && `· nível ${l.toLowerCase()}`, "· plano de águas abertas com ritmos, descansos e progressão."]
-      .filter(Boolean)
-      .join(" ")
-} satisfies Record<Locale, (title: string, distance: string, level: string, sessions: number) => string>;
+// Título de la página de un reto en cada idioma ("Reto Alcatraz 7K", "Alcatraz 7K challenge").
+const challengePageTitle = {
+  es: (t: string) => `Reto ${t}`,
+  en: (t: string) => `${t} challenge`,
+  pt: (t: string) => `Desafio ${t}`
+} satisfies Record<Locale, (title: string) => string>;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string[] }> }): Promise<Metadata> {
   const resolvedParams = await params;
@@ -95,26 +93,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     twitter: { card: "summary_large_image", title, description }
   });
 
-  const challenge = getChallengeByHref(href, locale);
-  if (challenge) {
-    // La introducción del reto la escribió el entrenador: como descripción vale
-    // infinitamente más que cualquier plantilla, así que se usa cuando existe.
-    const introText = (challenge.intro?.blocks ?? [])
-      .filter((block): block is Extract<ContentBlock, { type: "paragraph" }> => block.type === "paragraph")
-      .map((block) => block.text)
-      .find((text) => text.trim().length > 60);
-
-    // `distance` y `level` son opcionales en el tipo: un reto sin ellos usa la propia
-    // introducción, y si tampoco la hay, el resumen se queda sin esos datos en vez de
-    // imprimir "undefined" en la descripción que ve Google.
-    const fallback = challengeBlurb[locale](
-      challenge.title,
-      challenge.distance ?? "",
-      challenge.level ?? "",
-      challenge.sessions.length
-    );
-
-    return base(challenge.title, clamp(introText ?? fallback));
+  const family = getChallengeFamilyByHref(href, locale);
+  if (family) {
+    // El texto de la tarjeta de la landing (dictionaries.ts) es la mejor descripción del reto.
+    return base(challengePageTitle[locale](family.title), clamp(family.goal));
   }
 
   const section = getNatacionSectionByHref(href, locale);
@@ -147,7 +129,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { robots: { index: false, follow: false } };
 }
 
-export default async function ContentPage({ params }: { params: Promise<{ locale: string; slug: string[] }> }) {
+export default async function ContentPage({
+  params,
+  searchParams
+}: {
+  params: Promise<{ locale: string; slug: string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const resolvedParams = await params;
 
   if (!isLocale(resolvedParams.locale)) {
@@ -166,8 +154,15 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
     permanentRedirect(`/${locale}${aliasTarget}`);
   }
 
+  // Cada nivel de un reto tenía su propia página; ahora el reto tiene una sola con sus tres
+  // niveles. La URL antigua lleva a la nueva con ese nivel abierto.
+  const challengeRedirect = getChallengeFamilyRedirect(href);
+  if (challengeRedirect) {
+    permanentRedirect(`/${locale}${challengeRedirect}`);
+  }
+
   const trainingSection = getNatacionSectionByHref(href, locale);
-  const challenge = getChallengeByHref(href, locale);
+  const challengeFamily = getChallengeFamilyByHref(href, locale);
   const legalPage = getLegalPage(slug, locale);
 
   if (trainingSection) {
@@ -183,14 +178,22 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
     );
   }
 
-  if (challenge) {
+  if (challengeFamily) {
     const accessLevel = await getServerContentAccessLevel();
+    const requestedLevel = (await searchParams).nivel;
     return (
-      <ChallengePage
-        challenge={sanitizeChallengeForLevel({ ...challenge, image: undefined }, accessLevel)}
+      <ChallengeFamilyPage
+        family={{
+          ...challengeFamily,
+          levels: challengeFamily.levels.map((level) => ({
+            ...level,
+            challenges: level.challenges.map((challenge) => sanitizeChallengeForLevel({ ...challenge, image: undefined }, accessLevel))
+          }))
+        }}
         locale={locale}
         watermark={watermarkSrc}
         accessLevel={accessLevel}
+        initialLevel={isChallengeLevelKey(requestedLevel) ? requestedLevel : undefined}
       />
     );
   }

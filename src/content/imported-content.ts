@@ -2,9 +2,18 @@ import rawContent from "./imported-content.json";
 import enDictionary from "./i18n/en.json";
 import ptDictionary from "./i18n/pt.json";
 import { translatePlain, translateRunLines, type ContentDictionary } from "./content-i18n.mjs";
-import type { ContentBlock, ImportedChallenge, ImportedDocument, ImportedSection, RichRun } from "./types";
+import type {
+  ChallengeFamily,
+  ChallengeLevelKey,
+  ContentBlock,
+  ImportedChallenge,
+  ImportedDocument,
+  ImportedSection,
+  RichRun
+} from "./types";
 import type { Locale } from "@/i18n/config";
 import { getSectionIntro, sectionsWithoutIntro } from "./section-copy";
+import { getDictionary } from "@/i18n/dictionaries";
 
 type ImportedContent = {
   natacionSections: ImportedSection[];
@@ -249,4 +258,71 @@ export function getPortalTrainingDocumentBySourceKey(rawSourceKey: string | null
 export function getChallengeByHref(href: string, locale: Locale = "es") {
   const challenge = [...importedChallenges, ...extraChallengePages].find((item) => item.href === href);
   return challenge ? localizeChallenge(challenge, locale) : undefined;
+}
+
+// --- Retos agrupados por familia -------------------------------------------------------
+//
+// Cada reto (Alcatraz, Triple Corona, Gibraltar, Memorial Mike) tiene una versión por nivel,
+// y cada versión es un reto importado con su propia URL. La web los presenta juntos: una
+// página por reto con sus niveles desplegables. Las URL de cada nivel siguen existiendo y
+// redirigen a la del reto con ese nivel abierto (?nivel=…), así no se rompe ningún enlace.
+
+export const CHALLENGE_LEVELS: readonly ChallengeLevelKey[] = ["principiante", "intermedio", "avanzado"];
+
+// `prefix` agrupa por id del reto importado; el orden de los niveles lo fija CHALLENGE_LEVELS
+// y, dentro de un nivel, el del JSON (Triple Corona principiante: la inicial va primero).
+const challengeFamilies = [
+  { href: "/reto-alcatraz-7km", prefix: "reto-alcatraz-7km-" },
+  { href: "/reto-triple-corona", prefix: "reto-triple-corona-" },
+  { href: "/reto-gibraltar-14km", prefix: "reto-gibraltar-14km-" },
+  { href: "/reto-memorial-mike", prefix: "reto-memorial-mike-" }
+];
+
+export const challengeFamilyHrefs = challengeFamilies.map((family) => family.href);
+
+function challengeLevelKey(challenge: ImportedChallenge): ChallengeLevelKey | undefined {
+  const text = normalizeImportedText(`${challenge.level ?? ""} ${challenge.id}`);
+  return CHALLENGE_LEVELS.find((level) => text.includes(level));
+}
+
+export function isChallengeLevelKey(value: unknown): value is ChallengeLevelKey {
+  return typeof value === "string" && (CHALLENGE_LEVELS as readonly string[]).includes(value);
+}
+
+export function getChallengeFamilyByHref(href: string, locale: Locale = "es"): ChallengeFamily | undefined {
+  const family = challengeFamilies.find((item) => item.href === href);
+  if (!family) {
+    return undefined;
+  }
+
+  const members = importedChallenges.filter((challenge) => challenge.id.startsWith(family.prefix));
+  const card = getDictionary(locale).challenges.items.find((item) => item.href === href);
+  const levels = CHALLENGE_LEVELS.map((key) => {
+    const challenges = members.filter((challenge) => challengeLevelKey(challenge) === key).map((challenge) => localizeChallenge(challenge, locale));
+    return { key, label: challenges[0]?.level || key, challenges };
+  }).filter((level) => level.challenges.length > 0);
+
+  if (!levels.length) {
+    return undefined;
+  }
+
+  return {
+    href,
+    title: card?.title ?? levels[0].challenges[0].title,
+    distance: card?.distance ?? "",
+    goal: card?.goal ?? "",
+    levels
+  };
+}
+
+/** URL del reto (con el nivel) a la que redirige la antigua página de un nivel. */
+export function getChallengeFamilyRedirect(href: string) {
+  const challenge = importedChallenges.find((item) => item.href === href);
+  const family = challenge && challengeFamilies.find((item) => challenge.id.startsWith(item.prefix));
+  if (!challenge || !family) {
+    return undefined;
+  }
+
+  const level = challengeLevelKey(challenge);
+  return level ? `${family.href}?nivel=${level}` : family.href;
 }

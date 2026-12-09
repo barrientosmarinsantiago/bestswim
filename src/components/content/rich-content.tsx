@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowLeft, Clock, FileText, Search, Waves } from "lucide-react";
+import { ArrowLeft, Clock, Search, Waves } from "lucide-react";
 import {
   getContentAccessLimit,
   getLockedContentVariant,
@@ -13,9 +13,18 @@ import {
 } from "@/components/content/content-access";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import type { ContentBlock, ImportedChallenge, ImportedDocument, ImportedSection, RichRun, TableCell } from "@/content/types";
+import type {
+  ChallengeFamily,
+  ChallengeLevelGroup,
+  ChallengeLevelKey,
+  ContentBlock,
+  ImportedChallenge,
+  ImportedDocument,
+  ImportedSection,
+  RichRun,
+  TableCell
+} from "@/content/types";
 import type { Locale } from "@/i18n/config";
 import { colorForZoneToken, zoneLegend, zoneTextColor, zoneTokenPattern } from "@/content/zones";
 import { cn } from "@/lib/utils";
@@ -30,6 +39,8 @@ const contentLabels = {
   es: {
     swimming: "Natación",
     challenge: "Reto",
+    chooseLevel: "Elige tu nivel",
+    levelsCount: "niveles",
     sessions: "Sesiones",
     sessionsLower: "sesiones",
     collapsibleSessions: "sesiones colapsables",
@@ -44,6 +55,8 @@ const contentLabels = {
   en: {
     swimming: "Swimming",
     challenge: "Challenge",
+    chooseLevel: "Choose your level",
+    levelsCount: "levels",
     sessions: "Sessions",
     sessionsLower: "sessions",
     collapsibleSessions: "collapsible sessions",
@@ -63,6 +76,8 @@ const contentLabels = {
   pt: {
     swimming: "Natação",
     challenge: "Desafio",
+    chooseLevel: "Escolhe o teu nível",
+    levelsCount: "níveis",
     sessions: "Sessões",
     sessionsLower: "sessões",
     collapsibleSessions: "sessões colapsáveis",
@@ -803,20 +818,119 @@ export function TrainingSectionPage({
   );
 }
 
-export function ChallengePage({
+/** "7 km", "3×1,5 km": la distancia solo se muestra si es una cifra (no "3 sesiones"). */
+function isPlainDistance(value?: string): value is string {
+  return Boolean(value && /^[\d\s×x.,-]+km$/i.test(value.trim()));
+}
+
+function ChallengeVersion({
   challenge,
-  locale,
+  showTitle,
+  openIntro,
   watermark,
-  accessLevel
+  locale,
+  accessLimit,
+  lockedVariant
 }: {
   challenge: ImportedChallenge;
+  showTitle: boolean;
+  openIntro: boolean;
+  watermark: string;
+  locale: Locale;
+  accessLimit: number;
+  lockedVariant: LockedContentVariant | null;
+}) {
+  const labels = contentLabels[locale];
+
+  return (
+    <div className="grid min-w-0 gap-4">
+      {showTitle ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-lg font-semibold text-swim-white">{challenge.title}</h3>
+          {isPlainDistance(challenge.distance) ? (
+            <span className="rounded-md bg-white/[0.12] px-2.5 py-1 text-xs font-semibold text-swim-white">{challenge.distance}</span>
+          ) : null}
+        </div>
+      ) : null}
+      {challenge.intro ? (
+        <SessionDisclosure document={challenge.intro} watermark={watermark} locale={locale} defaultOpen={openIntro} coachCredit={false} />
+      ) : null}
+      {challenge.sessions.length ? (
+        <div className="grid gap-3">
+          <p className="text-sm font-semibold text-swim-steel">
+            {labels.sessions} · {challenge.sessions.length} {labels.collapsibleSessions}
+          </p>
+          {challenge.sessions.map((document, index) => (
+            <SessionDisclosure
+              key={document.id}
+              document={document}
+              watermark={watermark}
+              locale={locale}
+              lockedVariant={getLockedVariantForPosition(index + 1, accessLimit, lockedVariant)}
+            />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * Página de un reto con todos sus niveles. Cada nivel es un desplegable; se abre el que
+ * pide la URL (?nivel=…) o, si no pide ninguno, el primero. Los botones de la
+ * cabecera abren el nivel y bajan hasta él.
+ */
+export function ChallengeFamilyPage({
+  family,
+  locale,
+  watermark,
+  accessLevel,
+  initialLevel
+}: {
+  family: ChallengeFamily;
   locale: Locale;
   watermark: string;
   accessLevel: ContentAccessLevel;
+  initialLevel?: ChallengeLevelKey;
 }) {
   const labels = contentLabels[locale];
   const accessLimit = getContentAccessLimit(accessLevel);
   const lockedVariant = getLockedContentVariant(accessLevel);
+  const firstLevel = family.levels.find((level) => level.key === initialLevel)?.key ?? family.levels[0]?.key;
+  const [openLevels, setOpenLevels] = useState<ChallengeLevelKey[]>(firstLevel ? [firstLevel] : []);
+
+  // Si la URL pide un nivel (?nivel=…, p. ej. desde la antigua página de ese nivel), se baja
+  // hasta él: ya viene abierto desde el servidor.
+  useEffect(() => {
+    if (initialLevel && family.levels.length > 1) {
+      document.getElementById(`nivel-${initialLevel}`)?.scrollIntoView({ block: "start" });
+    }
+  }, [family.levels.length, initialLevel]);
+
+  function setLevelOpen(key: ChallengeLevelKey, open: boolean) {
+    setOpenLevels((current) => {
+      if (open === current.includes(key)) return current;
+      return open ? [...current, key] : current.filter((item) => item !== key);
+    });
+  }
+
+  function goToLevel(key: ChallengeLevelKey) {
+    setLevelOpen(key, true);
+    // La URL recuerda el nivel (compartir o recargar lo abre), sin navegar.
+    window.history.replaceState(null, "", `?nivel=${key}`);
+    window.requestAnimationFrame(() => {
+      document.getElementById(`nivel-${key}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  const levelSummary = (level: ChallengeLevelGroup) =>
+    level.challenges
+      .map((challenge) =>
+        [isPlainDistance(challenge.distance) ? challenge.distance : null, `${challenge.sessions.length} ${labels.sessionsLower}`]
+          .filter(Boolean)
+          .join(" · ")
+      )
+      .join("  |  ");
 
   return (
     <main className="min-h-screen bg-swim-navy text-swim-white">
@@ -824,58 +938,83 @@ export function ChallengePage({
         <div className="absolute inset-0 bg-grid-lines bg-[length:42px_42px] opacity-[0.2]" />
         <div className="section-shell relative py-10">
           <Button variant="secondary" asChild>
-            <Link href={`/${locale}`}>
+            <Link href={`/${locale}#desafios`}>
               <ArrowLeft className="h-4 w-4" />
               Best Swim
             </Link>
           </Button>
           <div className="py-12">
-            <div>
-              <Badge>{challenge.level || labels.challenge}</Badge>
-              <h1 className="mt-5 max-w-4xl text-4xl font-semibold tracking-normal sm:text-6xl">{challenge.title}</h1>
-              {challenge.distance ? <p className="mt-4 text-2xl font-semibold text-swim-cyan">{challenge.distance}</p> : null}
+            <Badge>{labels.challenge}</Badge>
+            <h1 className="mt-5 max-w-4xl text-4xl font-semibold tracking-normal sm:text-6xl">{family.title}</h1>
+            {family.distance ? <p className="mt-4 text-2xl font-semibold text-swim-cyan">{family.distance}</p> : null}
+            {family.goal ? <p className="mt-5 max-w-3xl text-lg leading-8 text-swim-steel">{family.goal}</p> : null}
+
+            <div className="mt-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-swim-aqua">
+                {labels.chooseLevel} · {family.levels.length} {labels.levelsCount}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                {family.levels.map((level) => (
+                  <button
+                    key={level.key}
+                    type="button"
+                    onClick={() => goToLevel(level.key)}
+                    aria-controls={`nivel-${level.key}`}
+                    className={cn(
+                      "rounded-lg border px-4 py-3 text-left transition hover:border-swim-cyan/60",
+                      openLevels.includes(level.key) ? "border-swim-cyan/60 bg-swim-cyan/[0.12]" : "border-white/15 bg-white/[0.05]"
+                    )}
+                  >
+                    <span className="block text-base font-semibold text-swim-white">{level.label}</span>
+                    <span className="block text-xs text-swim-steel">{levelSummary(level)}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="section-shell grid gap-8 py-12">
+      <div className="section-shell grid gap-6 py-12">
         <ZoneLegend locale={locale} />
-        {challenge.intro ? (
-          <Card className="glass-panel">
-            <CardHeader>
-              <FileText className="mb-4 h-7 w-7 text-swim-cyan" />
-              <CardTitle>{challenge.intro.title}</CardTitle>
-              <CardDescription>{challenge.intro.summary}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <SessionDisclosure document={challenge.intro} watermark={watermark} defaultOpen coachCredit={false} />
-            </CardContent>
-          </Card>
-        ) : null}
-
-        {challenge.sessions.length ? (
-          <section className="rounded-lg border border-white/10 bg-swim-ink/[0.52] p-4 sm:p-6">
-            <div className="mb-5 flex items-center gap-3">
-              <Waves className="h-6 w-6 text-swim-cyan" />
-              <div>
-                <h2 className="text-2xl font-semibold">{labels.sessions}</h2>
-                <p className="text-sm text-swim-steel">{challenge.sessions.length} {labels.collapsibleSessions}</p>
+        {family.levels.map((level) => (
+          <details
+            key={level.key}
+            id={`nivel-${level.key}`}
+            open={openLevels.includes(level.key)}
+            onToggle={(event) => setLevelOpen(level.key, event.currentTarget.open)}
+            className="group/level min-w-0 scroll-mt-6 rounded-lg border border-swim-cyan/[0.18] bg-swim-ink/[0.58] shadow-lift open:border-swim-cyan/[0.36]"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5">
+              <div className="flex min-w-0 items-start gap-3">
+                <Waves className="mt-1 h-6 w-6 flex-none text-swim-cyan" />
+                <div className="min-w-0">
+                  <h2 className="break-words text-xl font-semibold text-swim-white [overflow-wrap:anywhere] sm:text-2xl">
+                    {family.title} · {level.label}
+                  </h2>
+                  <p className="mt-1 text-sm text-swim-steel">{levelSummary(level)}</p>
+                </div>
               </div>
-            </div>
-            <div className="grid gap-4">
-              {challenge.sessions.map((document, index) => (
-                <SessionDisclosure
-                  key={document.id}
-                  document={document}
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-md border border-white/10 text-swim-cyan transition group-open/level:rotate-45">
+                +
+              </span>
+            </summary>
+            <div className="grid gap-8 border-t border-white/10 px-4 py-5 sm:px-5">
+              {level.challenges.map((challenge, index) => (
+                <ChallengeVersion
+                  key={challenge.id}
+                  challenge={challenge}
+                  showTitle={level.challenges.length > 1}
+                  openIntro={index === 0}
                   watermark={watermark}
                   locale={locale}
-                  lockedVariant={getLockedVariantForPosition(index + 1, accessLimit, lockedVariant)}
+                  accessLimit={accessLimit}
+                  lockedVariant={lockedVariant}
                 />
               ))}
             </div>
-          </section>
-        ) : null}
+          </details>
+        ))}
       </div>
     </main>
   );

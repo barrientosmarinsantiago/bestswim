@@ -60,3 +60,21 @@ export type ImportedChallenge = {
   intro?: ImportedDocument;
   sessions: ImportedDocument[];
 };
+
+export type ChallengeLevelKey = "principiante" | "intermedio" | "avanzado";
+
+/** Las versiones de un reto para un nivel (Triple Corona principiante tiene dos). */
+export type ChallengeLevelGroup = {
+  key: ChallengeLevelKey;
+  label: string;
+  challenges: ImportedChallenge[];
+};
+
+/** Un reto con todos sus niveles: lo que muestra su página. */
+export type ChallengeFamily = {
+  href: string;
+  title: string;
+  distance: string;
+  goal: string;
+  levels: ChallengeLevelGroup[];
+};

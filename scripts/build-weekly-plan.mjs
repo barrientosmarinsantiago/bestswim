@@ -18,6 +18,8 @@
 //   node scripts/build-weekly-plan.mjs --sql          -> SQL idempotente para Supabase
 //   node scripts/build-weekly-plan.mjs --sql --json   -> además, las filas en .dev-logs/plan-semanal.json
 //   node scripts/build-weekly-plan.mjs --weeks 8      -> horizonte (por defecto 12)
+//   node scripts/build-weekly-plan.mjs --sql --block-only -> solo el bloque de competición
+//                                                         (.dev-logs/plan-bloque-competicion.sql)
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { translatePlain } from "../src/content/content-i18n.mjs";
@@ -32,6 +34,9 @@ const wArg = process.argv.indexOf("--weeks");
 const WEEKS = wArg > -1 && process.argv[wArg + 1] ? Number(process.argv[wArg + 1]) : 12;
 const EMIT_SQL = process.argv.includes("--sql");
 const EMIT_JSON = process.argv.includes("--json"); // filas para cargar con supabase-js
+// Solo el bloque de competición (etiqueta bloque-competicion): añadirlo a un plan ya cargado
+// sin tocar el resto, que puede tener ya sesiones completadas por los clientes.
+const BLOCK_ONLY = process.argv.includes("--block-only");
 
 const BASE_MONDAY = "2026-01-05"; // lunes ancla; el portal desplaza según el alta del cliente
 const START_WEEK = 3; // semanas 1-2 = onboarding
@@ -123,10 +128,37 @@ const SLOTS = [
 const VOLUME_CAP_M = { principiante: 2000, intermedio: 5000, avanzado: 8000 };
 const withinCap = (level, s) => s.volumeM == null || s.volumeM <= VOLUME_CAP_M[level];
 
+// Las sesiones del bloque de competición no entran en los slots: van juntas al final.
 const poolFor = (level) =>
-  catalog.filter((s) => (s.level === level || s.level === "todos") && !s.isTest && withinCap(level, s));
+  catalog.filter((s) => (s.level === level || s.level === "todos") && !s.isTest && !s.block && withinCap(level, s));
 const overCap = (level) =>
   catalog.filter((s) => (s.level === level || s.level === "todos") && !s.isTest && !withinCap(level, s));
+
+/**
+ * Bloque de competición (dic. 2026, SESIONES TAPER): las 20 sesiones del nivel, en el orden
+ * del entrenador, a 4 por semana y en los mismos días que el plan (lunes, miércoles,
+ * viernes, sábado), justo después del último mesociclo. Son 5 semanas: ritmo de
+ * resistencia → series rotas → series simuladoras → taper, que termina la víspera de la
+ * prueba. Acabado el bloque, el portal vuelve a empezar el plan (nuevo ciclo).
+ */
+const BLOCK_DAYS = [1, 3, 5, 6];
+const blockSessionsFor = (level) =>
+  catalog.filter((s) => s.block === "competicion" && s.level === level && withinCap(level, s)).sort(byCoachOrder);
+const BLOCK_WEEKS = Math.max(0, ...LEVELS.map((l) => Math.ceil(blockSessionsFor(l).length / BLOCK_DAYS.length)));
+const TOTAL_WEEKS = WEEKS + BLOCK_WEEKS;
+const isBlockWeek = (w) => w > WEEKS;
+/** Fase de una semana del bloque: la última es la del taper. */
+const blockPhaseOf = (w) => (w === TOTAL_WEEKS ? "taper" : "competicion");
+
+function buildBlock(level) {
+  return blockSessionsFor(level).map((session, i) => {
+    const week = WEEKS + 1 + Math.floor(i / BLOCK_DAYS.length);
+    return { week, day: BLOCK_DAYS[i % BLOCK_DAYS.length], slot: "competicion", session };
+  });
+}
+
+const weekPhase = (w) => (isBlockWeek(w) ? blockPhaseOf(w) : phaseOf(w));
+const weekMesocycle = (w) => (isBlockWeek(w) ? Math.ceil(WEEKS / 4) + 1 : mesocycleOf(w));
 
 /**
  * Tres tests por nivel, uno por descarga: el de referencia en el primer mesociclo y los
@@ -223,7 +255,7 @@ function buildLevel(level) {
       loadWeeks.forEach((w, i) => rows.push({ week: w, day: slot.day, slot: slot.key, session: picks[i] ?? null }));
     }
   }
-  return rows.sort((a, b) => a.week - b.week || a.day - b.day);
+  return [...rows, ...buildBlock(level)].sort((a, b) => a.week - b.week || a.day - b.day);
 }
 
 // --- Textos del portal en los tres idiomas ------------------------------------------
@@ -233,7 +265,8 @@ const SLOT_LABELS = {
   calidad: { es: "Calidad · aeróbico intensivo", en: "Quality · intensive aerobic", pt: "Qualidade · aeróbio intensivo" },
   acondicionamiento: { es: "Acondicionamiento / fuerza-resistencia", en: "Conditioning / strength endurance", pt: "Condicionamento / força-resistência" },
   volumen: { es: "Volumen / ritmo de prueba", en: "Volume / race pace", pt: "Volume / ritmo de prova" },
-  test: { es: "Test de control", en: "Benchmark test", pt: "Teste de controlo" }
+  test: { es: "Test de control", en: "Benchmark test", pt: "Teste de controlo" },
+  competicion: { es: "Bloque de competición", en: "Competition block", pt: "Bloco de competição" }
 };
 const METHOD_LABELS = {
   "continuo-extensivo": { es: "continuo extensivo", en: "extensive continuous", pt: "contínuo extensivo" },
@@ -252,13 +285,19 @@ const METHOD_LABELS = {
   fartlek: { es: "fartlek", en: "fartlek", pt: "fartlek" },
   "fuerza-resistencia": { es: "fuerza-resistencia", en: "strength endurance", pt: "força-resistência" },
   combinada: { es: "todas las zonas", en: "all zones", pt: "todas as zonas" },
+  "ritmo-resistencia": { es: "ritmo de resistencia", en: "endurance pace", pt: "ritmo de resistência" },
+  "series-rotas": { es: "ritmo de competición · series rotas", en: "race pace · broken sets", pt: "ritmo de competição · séries partidas" },
+  "series-simuladoras": { es: "ritmo de competición · series simuladoras", en: "race pace · simulation sets", pt: "ritmo de competição · séries simuladoras" },
+  taper: { es: "taper", en: "taper", pt: "taper" },
   test: { es: "test", en: "test", pt: "teste" }
 };
 const PHASE_LABELS = {
   introduccion: { es: "introducción", en: "introduction", pt: "introdução" },
   carga: { es: "carga", en: "load", pt: "carga" },
   pico: { es: "pico", en: "peak", pt: "pico" },
-  descarga: { es: "descarga", en: "deload", pt: "descarga" }
+  descarga: { es: "descarga", en: "deload", pt: "descarga" },
+  competicion: { es: "preparación de la prueba", en: "race preparation", pt: "preparação da prova" },
+  taper: { es: "semana de la prueba", en: "race week", pt: "semana da prova" }
 };
 const ZONE_LABELS = { MIXTA: { es: "MIXTA", en: "MIXED", pt: "MISTA" } };
 
@@ -274,7 +313,7 @@ function localizedTexts(row) {
       SLOT_LABELS[row.slot][locale],
       ZONE_LABELS[s.zone]?.[locale] ?? s.zone,
       METHOD_LABELS[method]?.[locale] ?? method,
-      PHASE_LABELS[phaseOf(row.week)][locale]
+      PHASE_LABELS[weekPhase(row.week)][locale]
     ].join(" · ");
   }
   return out;
@@ -297,15 +336,15 @@ function main() {
     }
     const rows = plans[level];
     console.log("\n" + "=".repeat(86));
-    console.log("NIVEL " + level.toUpperCase() + "  ·  " + WEEKS + " semanas x 4 sesiones = " + rows.length + " slots");
+    console.log("NIVEL " + level.toUpperCase() + "  ·  " + TOTAL_WEEKS + " semanas x 4 sesiones = " + rows.length + " slots");
     console.log("=".repeat(86));
-    for (let w = 1; w <= WEEKS; w++) {
+    for (let w = 1; w <= TOTAL_WEEKS; w++) {
       const week = rows.filter((r) => r.week === w);
       const vol = week.reduce((n, r) => n + (r.session?.volumeM || 0), 0);
       const aei = week.filter((r) => r.session?.zone === "AEI" && !r.session.isTest).length;
       console.log(
-        "\n  Semana " + String(w).padStart(2) + " · mesociclo " + mesocycleOf(w) + " · " +
-          phaseOf(w).padEnd(12) + " · volumen " + (vol ? (vol / 1000).toFixed(1) + " km" : "-") + " · AEI " + aei
+        "\n  Semana " + String(w).padStart(2) + " · mesociclo " + weekMesocycle(w) + " · " +
+          weekPhase(w).padEnd(12) + " · volumen " + (vol ? (vol / 1000).toFixed(1) + " km" : "-") + " · AEI " + aei
       );
       for (const r of week) {
         const s = r.session;
@@ -354,12 +393,14 @@ function main() {
   const records = [];
   for (const level of LEVELS) {
     for (const r of plans[level]) {
+      if (BLOCK_ONLY && !r.session.block) continue;
       const week = START_WEEK + r.week - 1;
       const date = addDays(BASE_MONDAY, (week - 1) * 7 + (r.day - 1));
       const method = r.session.isTest ? "test" : r.session.method;
       const tags = [
         "plan-semanal", "plan-week-" + week, "plan-day-" + r.day, "slot-" + r.slot,
-        "mesociclo-" + mesocycleOf(r.week), phaseOf(r.week), level, method, r.session.zone.toLowerCase()
+        "mesociclo-" + weekMesocycle(r.week), weekPhase(r.week), level, method, r.session.zone.toLowerCase(),
+        ...(r.session.block ? ["bloque-" + r.session.block] : [])
       ];
       const { title, body } = localizedTexts(r);
       records.push({
@@ -374,10 +415,13 @@ function main() {
     }
   }
 
+  // Lo que se borra y se vuelve a insertar: todo el plan, o solo el bloque.
+  const scope = BLOCK_ONLY ? "bloque-competicion" : "plan-semanal";
   const sql = [
-    "-- Plan semanal automatizado Best Swim · 4 sesiones/semana · " + WEEKS + " semanas · es/en/pt",
+    (BLOCK_ONLY ? "-- SOLO el bloque de competición (sesiones Taper) del plan semanal. " : "") +
+    "-- Plan semanal automatizado Best Swim · 4 sesiones/semana · " + WEEKS + " semanas + " + BLOCK_WEEKS + " de bloque de competición · es/en/pt",
     "-- Generado por scripts/build-weekly-plan.mjs - idempotente y reversible.",
-    "-- Reversion:  delete from training_sessions where 'plan-semanal' = any(tags);",
+    "-- Reversion:  delete from training_sessions where '" + scope + "' = any(tags);",
     "begin;",
     "",
     "-- Las completadas cuelgan de training_sessions con ON DELETE CASCADE: regenerar el",
@@ -387,15 +431,15 @@ function main() {
     "  if exists (",
     "    select 1 from training_session_completions c",
     "      join training_sessions ts on ts.id = c.training_session_id",
-    "     where 'plan-semanal' = any(ts.tags)",
+    "     where '" + scope + "' = any(ts.tags)",
     "  ) then",
-    "    raise exception 'Hay sesiones del plan semanal completadas por clientes: no se regenera.';",
+    "    raise exception 'Hay sesiones (" + scope + ") completadas por clientes: no se regenera.';",
     "  end if;",
     "end $$;",
     "",
     "delete from training_session_groups",
-    " where training_session_id in (select id from training_sessions where 'plan-semanal' = any(tags));",
-    "delete from training_sessions where 'plan-semanal' = any(tags);",
+    " where training_session_id in (select id from training_sessions where '" + scope + "' = any(tags));",
+    "delete from training_sessions where '" + scope + "' = any(tags);",
     "",
     "insert into training_sessions",
     "  (source_key, program_slug, session_date, difficulty, title, body, tags, access_scope, published)",
@@ -407,7 +451,7 @@ function main() {
     "select ts.id, cg.id",
     "  from training_sessions ts",
     "  join content_groups cg on cg.slug = 'nivel-' || ts.difficulty",
-    " where 'plan-semanal' = any(ts.tags)",
+    " where '" + scope + "' = any(ts.tags)",
     "on conflict do nothing;",
     "",
     "commit;",
@@ -415,7 +459,7 @@ function main() {
   ].join("\n");
 
   mkdirSync(join(ROOT, ".dev-logs"), { recursive: true });
-  const out = join(ROOT, ".dev-logs", "plan-semanal.sql");
+  const out = join(ROOT, ".dev-logs", BLOCK_ONLY ? "plan-bloque-competicion.sql" : "plan-semanal.sql");
   writeFileSync(out, sql);
   if (EMIT_JSON) writeFileSync(join(ROOT, ".dev-logs", "plan-semanal.json"), JSON.stringify(records, null, 1) + "\n");
   console.log("\n✓ SQL escrito en " + out + " (" + values.length + " sesiones)\n");

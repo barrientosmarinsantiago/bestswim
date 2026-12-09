@@ -85,7 +85,7 @@ export function Challenges({ dictionary, locale }: { dictionary: Dictionary; loc
                     )}
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="mb-4 flex items-center gap-2">
+                    <div className="mb-4 flex flex-wrap items-center gap-2">
                       <Badge>{challenge.level}</Badge>
                       <span className="rounded-md bg-white/[0.12] px-2.5 py-1 text-xs font-semibold text-swim-white">
                         {challenge.distance}
